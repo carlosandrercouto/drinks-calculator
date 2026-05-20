@@ -47,9 +47,25 @@ jobs:
         run: flutter pub get
 
       # Step 5: Validação da formatação do código Dart.
-      # O comando falhará se qualquer arquivo não estiver formatado conforme as regras do SDK.
+      # Coleta os arquivos divergentes e exibe uma mensagem de erro clara antes de falhar.
       - name: Verify Formatting
-        run: dart format --output=none --set-exit-if-changed .
+        run: |
+          UNFORMATTED=$(dart format --output=none --set-exit-if-changed . 2>&1 || true)
+          FILES=$(echo "$UNFORMATTED" | grep "^Changed " | sed 's/^Changed //')
+          if [ -n "$FILES" ]; then
+            echo ""
+            echo "❌ Falha na formatação do código Dart!"
+            echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+            echo "Os seguintes arquivos precisam ser formatados:"
+            echo ""
+            echo "$FILES" | while IFS= read -r file; do
+              echo "  • $file"
+            done
+            echo ""
+            echo "Execute localmente: dart format ."
+            echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+            exit 1
+          fi
 
       # Step 6: Análise estática do linter com regras estritas.
       # As flags '--fatal-infos' e '--fatal-warnings' garantem que qualquer aviso ou

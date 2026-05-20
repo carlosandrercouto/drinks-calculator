@@ -9,6 +9,8 @@ trigger: always_on
 - **AAA (Arrange, Act, Assert):** Estrutura obrigatória para clareza.
 - **Matchers:** Use específicos (`isTrue`, `isNull`, `isEmpty`, `isA<T>`) em vez de `equals()`.
 - **Match de Blocs:** Use sempre `blocTest` com a seção `verify:` para side effects.
+- **Legibilidade e Veracidade:** Os testes unitários devem ser o mais próximos possíveis do que um humano escreveria, extremamente legíveis, e de fato testar comportamentos reais e relevantes. Nunca crie testes redundantes ou falso-positivos (testes vazios ou puramente tautológicos criados apenas para aumentar a cobertura de linhas sem validar regras de negócio reais).
+
 
 ## 2. Organização e Nomenclatura
 - **Estrutura:** Espelhe a pasta `/lib` dentro de `/test`.
@@ -46,6 +48,7 @@ trigger: always_on
 - [ ] Usou `verifyNoMoreInteractions()` para garantir limpeza?
 - [ ] Usou `isA<Type>()` em Blocs em vez de instâncias específicas?
 - [ ] `tearDown` possui os `reset()` necessários?
+- [ ] Os testes são legíveis, realistas e validam regras de negócio reais (sem testes tautológicos ou falso-positivos)?
 
 ---
 **Nota:** Este arquivo é complementar às [Regras de Documentação](documentation_rules.md).

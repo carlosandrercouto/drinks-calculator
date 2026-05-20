@@ -1,4 +1,4 @@
-import 'package:flutter_template/core/helpers/secure_storage_helper/secure_storage_helper.dart';
+import 'package:flutter_template/core/services/secure_storage_service/secure_storage_service.dart';
 import 'package:flutter_template/core/helpers/session_helper.dart';
 import 'package:flutter_template/features/login/domain/entities/user_login_data.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -7,18 +7,18 @@ import 'package:mocktail/mocktail.dart';
 
 // 1. Definição da Classe de Mock
 // Esta classe estende 'Mock' (do pacote mocktail) e implementa a sua classe real.
-// Isso diz ao Dart: "Crie um objeto que se pareça com o SecureStorageHelper,
+// Isso diz ao Dart: "Crie um objeto que se pareça com o SecureStorageService,
 // mas que eu possa controlar o que ele responde".
-class MockSecureStorageHelper extends Mock implements SecureStorageHelper {}
+class MockSecureStorageService extends Mock implements SecureStorageService {}
 
 void main() {
   // Variáveis que serão usadas nos testes
   late SessionHelper sessionHelper;
-  late MockSecureStorageHelper mockSecureStorageHelper;
+  late MockSecureStorageService mockSecureStorageHelper;
   final getIt = GetIt.instance;
 
   setUpAll(() {
-    registerFallbackValue(SecureStorageHelperKeys.userToken);
+    registerFallbackValue(SecureStorageServiceKeys.userToken);
   });
 
   // O setUp roda antes de CADA teste individualmente
@@ -27,11 +27,11 @@ void main() {
     getIt.reset();
 
     // 2. Instanciamos o Mock que definimos lá no topo
-    mockSecureStorageHelper = MockSecureStorageHelper();
+    mockSecureStorageHelper = MockSecureStorageService();
 
     // 3. Registramos o Mock no GetIt
-    // Quando o SessionHelper pedir um SecureStorageHelper, o GetIt entregará o Mock.
-    getIt.registerSingleton<SecureStorageHelper>(mockSecureStorageHelper);
+    // Quando o SessionHelper pedir um SecureStorageService, o GetIt entregará o Mock.
+    getIt.registerSingleton<SecureStorageService>(mockSecureStorageHelper);
 
     // 4. Instanciamos a classe que queremos testar
     sessionHelper = SessionHelper();
@@ -64,7 +64,7 @@ void main() {
       // Verificamos se o SessionHelper realmente chamou o método de salvar o TOKEN
       verify(
         () => mockSecureStorageHelper.saveData(
-          key: SecureStorageHelperKeys.userToken,
+          key: SecureStorageServiceKeys.userToken,
           value: 'meu_token_jwt',
         ),
       ).called(1);
@@ -72,7 +72,7 @@ void main() {
       // Verificamos se ele também salvou o USER ID
       verify(
         () => mockSecureStorageHelper.saveData(
-          key: SecureStorageHelperKeys.userId,
+          key: SecureStorageServiceKeys.userId,
           value: '12345',
         ),
       ).called(1);

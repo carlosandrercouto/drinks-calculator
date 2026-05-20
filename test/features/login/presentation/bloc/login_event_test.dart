@@ -5,7 +5,10 @@ void main() {
   group('LoginEvent', () {
     group('RequestLoginEvent', () {
       test('supports value assignments correcty', () {
-        const event = RequestLoginEvent(email: 'test@email.com', password: '123');
+        const event = RequestLoginEvent(
+          email: 'test@email.com',
+          password: '123',
+        );
         expect(event.email, 'test@email.com');
         expect(event.password, '123');
       });

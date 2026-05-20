@@ -27,42 +27,51 @@ void main() {
       expect(mockHelper.shouldMockRoute('/unregistered/route'), isFalse);
     });
 
-    test('call should return ApiResponseStatus.errorGeneric for unknown endpoint', () async {
-      // Act
-      final result = await mockHelper.call(endpoint: '/unknown');
+    test(
+      'call should return ApiResponseStatus.errorGeneric for unknown endpoint',
+      () async {
+        // Act
+        final result = await mockHelper.call(endpoint: '/unknown');
 
-      // Assert
-      expect(result.status, ApiResponseStatus.errorGeneric);
-    });
+        // Assert
+        expect(result.status, ApiResponseStatus.errorGeneric);
+      },
+    );
 
-    test('call should return success for /auth/login with valid credentials', () async {
-      // Act
-      final result = await mockHelper.call(
-        endpoint: '/auth/login',
-        body: {'email': 'user@test.com', 'password': '123456'},
-      );
+    test(
+      'call should return success for /auth/login with valid credentials',
+      () async {
+        // Act
+        final result = await mockHelper.call(
+          endpoint: '/auth/login',
+          body: {'email': 'user@test.com', 'password': '123456'},
+        );
 
-      // Assert
-      expect(result.status, ApiResponseStatus.success);
-      expect(result.result, isA<Map<String, dynamic>>());
-      final resultMap = result.result as Map<String, dynamic>;
-      expect(resultMap['token'], isNotEmpty);
-      expect(resultMap['userId'], 'user-001');
-    });
+        // Assert
+        expect(result.status, ApiResponseStatus.success);
+        expect(result.result, isA<Map<String, dynamic>>());
+        final resultMap = result.result as Map<String, dynamic>;
+        expect(resultMap['token'], isNotEmpty);
+        expect(resultMap['userId'], 'user-001');
+      },
+    );
 
-    test('call should return success but with error message for /auth/login with invalid credentials', () async {
-      // Act
-      final result = await mockHelper.call(
-        endpoint: '/auth/login',
-        body: {'email': 'wrong@test.com', 'password': 'wrong'},
-      );
+    test(
+      'call should return success but with error message for /auth/login with invalid credentials',
+      () async {
+        // Act
+        final result = await mockHelper.call(
+          endpoint: '/auth/login',
+          body: {'email': 'wrong@test.com', 'password': 'wrong'},
+        );
 
-      // Assert
-      expect(result.status, ApiResponseStatus.success);
-      final resultMap = result.result as Map<String, dynamic>;
-      expect(resultMap['error'], 'Usuário ou Senha Inválidos');
-      expect(resultMap['token'], isEmpty);
-    });
+        // Assert
+        expect(result.status, ApiResponseStatus.success);
+        final resultMap = result.result as Map<String, dynamic>;
+        expect(resultMap['error'], 'Usuário ou Senha Inválidos');
+        expect(resultMap['token'], isEmpty);
+      },
+    );
 
     test('call should return success for /auth/reset-password', () async {
       // Act
@@ -74,30 +83,39 @@ void main() {
       // Assert
       expect(result.status, ApiResponseStatus.success);
       final resultMap = result.result as Map<String, dynamic>;
-      expect(resultMap['message'], 'E-mail de recuperação enviado com sucesso.');
+      expect(
+        resultMap['message'],
+        'E-mail de recuperação enviado com sucesso.',
+      );
     });
 
-    test('call should return success and correct data for /home/transactions', () async {
-      // Act
-      final result = await mockHelper.call(endpoint: '/home/transactions');
+    test(
+      'call should return success and correct data for /home/transactions',
+      () async {
+        // Act
+        final result = await mockHelper.call(endpoint: '/home/transactions');
 
-      // Assert
-      expect(result.status, ApiResponseStatus.success);
-      final resultMap = result.result as Map<String, dynamic>;
-      expect(resultMap['balance'], isNotNull);
-      expect(resultMap['transactions'], isA<List>());
-      expect((resultMap['transactions'] as List).length, 7);
-    });
+        // Assert
+        expect(result.status, ApiResponseStatus.success);
+        final resultMap = result.result as Map<String, dynamic>;
+        expect(resultMap['balance'], isNotNull);
+        expect(resultMap['transactions'], isA<List>());
+        expect((resultMap['transactions'] as List).length, 7);
+      },
+    );
 
-    test('call should return success and correct data for /mass-data', () async {
-      // Act
-      final result = await mockHelper.call(endpoint: '/mass-data');
+    test(
+      'call should return success and correct data for /mass-data',
+      () async {
+        // Act
+        final result = await mockHelper.call(endpoint: '/mass-data');
 
-      // Assert
-      expect(result.status, ApiResponseStatus.success);
-      final resultMap = result.result as Map<String, dynamic>;
-      expect(resultMap['data'], isA<List>());
-      expect((resultMap['data'] as List).length, 2);
-    });
+        // Assert
+        expect(result.status, ApiResponseStatus.success);
+        final resultMap = result.result as Map<String, dynamic>;
+        expect(resultMap['data'], isA<List>());
+        expect((resultMap['data'] as List).length, 2);
+      },
+    );
   });
 }

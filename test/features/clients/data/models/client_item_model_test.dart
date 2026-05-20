@@ -42,15 +42,18 @@ void main() {
       expect(result, tClientItemModel);
     });
 
-    test('deve retornar um model valido com valores padrao quando os campos do JSON estiverem ausentes', () {
-      final Map<String, dynamic> jsonMap = {};
+    test(
+      'deve retornar um model valido com valores padrao quando os campos do JSON estiverem ausentes',
+      () {
+        final Map<String, dynamic> jsonMap = {};
 
-      final result = ClientItemModel.fromMap(jsonMap);
+        final result = ClientItemModel.fromMap(jsonMap);
 
-      expect(result.id, '');
-      expect(result.index, 0);
-      expect(result.isActive, false);
-      expect(result.tags, isEmpty);
-    });
+        expect(result.id, '');
+        expect(result.index, 0);
+        expect(result.isActive, false);
+        expect(result.tags, isEmpty);
+      },
+    );
   });
 }

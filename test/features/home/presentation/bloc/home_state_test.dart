@@ -44,14 +44,22 @@ void main() {
     group('ErrorLoadHomeTransactionsState', () {
       test('supports value equality', () {
         expect(
-          ErrorLoadHomeTransactionsState(errorStateType: ErrorStateType.timeout),
-          equals(ErrorLoadHomeTransactionsState(errorStateType: ErrorStateType.timeout)),
+          ErrorLoadHomeTransactionsState(
+            errorStateType: ErrorStateType.timeout,
+          ),
+          equals(
+            ErrorLoadHomeTransactionsState(
+              errorStateType: ErrorStateType.timeout,
+            ),
+          ),
         );
       });
 
       test('props are correct', () {
         expect(
-          ErrorLoadHomeTransactionsState(errorStateType: ErrorStateType.timeout).props,
+          ErrorLoadHomeTransactionsState(
+            errorStateType: ErrorStateType.timeout,
+          ).props,
           equals([ErrorStateType.timeout]),
         );
       });

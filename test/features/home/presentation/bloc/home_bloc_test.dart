@@ -24,7 +24,11 @@ void main() {
   });
 
   group('HomeBloc', () {
-    const tBalance = BalanceEntity(available: 1000, incomes: 500, expenses: 200);
+    const tBalance = BalanceEntity(
+      available: 1000,
+      incomes: 500,
+      expenses: 200,
+    );
     const tHomeData = HomeDataEntity(balance: tBalance, transactionsList: []);
 
     test('initial state is HomeInitialState', () {
@@ -42,7 +46,11 @@ void main() {
       act: (bloc) => bloc.add(const LoadHomeTransactionsEvent()),
       expect: () => [
         isA<LoadingHomeTransactionsState>(),
-        isA<LoadedHomeTranactionsState>().having((state) => state.homeData, 'homeData', tHomeData),
+        isA<LoadedHomeTranactionsState>().having(
+          (state) => state.homeData,
+          'homeData',
+          tHomeData,
+        ),
       ],
     );
 

@@ -7,6 +7,8 @@ import 'package:flutter_template/features/clients/data/datasources/clients_datas
 import 'package:flutter_template/features/clients/data/models/clients_model.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../../../core/helpers/helpers_test_utils.dart';
+
 class MockApiService implements ApiService {
   ApiResponse? result;
   String? lastEndpoint;
@@ -28,6 +30,10 @@ class MockApiService implements ApiService {
 void main() {
   late MockApiService mockApiService;
   late ClientsDatasource datasource;
+
+  setUpAll(() async {
+    await HelpersTestUtils.setupFirebaseMocks();
+  });
 
   setUp(() {
     mockApiService = MockApiService();

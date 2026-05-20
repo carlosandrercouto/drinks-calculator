@@ -37,8 +37,9 @@ void main() {
     blocTest<ClientsBloc, ClientsState>(
       'deve emitir [LoadingClientsListState, LoadedClientsListState] quando LoadClientsListEvent for chamado com sucesso',
       build: () {
-        when(() => mockRepository.getClientsList())
-            .thenAnswer((_) async => const Right(tClientsEntity));
+        when(
+          () => mockRepository.getClientsList(),
+        ).thenAnswer((_) async => const Right(tClientsEntity));
         return bloc;
       },
       act: (bloc) => bloc.add(const LoadClientsListEvent()),
@@ -49,7 +50,7 @@ void main() {
       verify: (bloc) {
         verify(() => mockRepository.getClientsList()).called(1);
         verifyNoMoreInteractions(mockRepository);
-        
+
         final lastState = bloc.state as LoadedClientsListState;
         expect(lastState.clientsEntity, equals(tClientsEntity));
       },
@@ -58,8 +59,9 @@ void main() {
     blocTest<ClientsBloc, ClientsState>(
       'deve emitir [LoadingClientsListState, ErrorLoadClientsListState] com timeout quando repositorio retornar TimeoutFailure',
       build: () {
-        when(() => mockRepository.getClientsList())
-            .thenAnswer((_) async => Left(TimeoutFailure()));
+        when(
+          () => mockRepository.getClientsList(),
+        ).thenAnswer((_) async => Left(TimeoutFailure()));
         return bloc;
       },
       act: (bloc) => bloc.add(const LoadClientsListEvent()),
@@ -69,7 +71,7 @@ void main() {
       ],
       verify: (bloc) {
         verify(() => mockRepository.getClientsList()).called(1);
-        
+
         final lastState = bloc.state as ErrorLoadClientsListState;
         expect(lastState.errorStateType, ErrorStateType.timeout);
       },
@@ -78,8 +80,9 @@ void main() {
     blocTest<ClientsBloc, ClientsState>(
       'deve emitir [LoadingClientsListState, ErrorLoadClientsListState] com sessionExpired quando repositorio retornar SessionExpiredFailure',
       build: () {
-        when(() => mockRepository.getClientsList())
-            .thenAnswer((_) async => Left(SessionExpiredFailure()));
+        when(
+          () => mockRepository.getClientsList(),
+        ).thenAnswer((_) async => Left(SessionExpiredFailure()));
         return bloc;
       },
       act: (bloc) => bloc.add(const LoadClientsListEvent()),
@@ -89,7 +92,7 @@ void main() {
       ],
       verify: (bloc) {
         verify(() => mockRepository.getClientsList()).called(1);
-        
+
         final lastState = bloc.state as ErrorLoadClientsListState;
         expect(lastState.errorStateType, ErrorStateType.sessionExpired);
       },
@@ -98,8 +101,9 @@ void main() {
     blocTest<ClientsBloc, ClientsState>(
       'deve emitir [LoadingClientsListState, ErrorLoadClientsListState] com genericError quando repositorio retornar outra Failure',
       build: () {
-        when(() => mockRepository.getClientsList())
-            .thenAnswer((_) async => const Left(null)); // null acts as generic error
+        when(() => mockRepository.getClientsList()).thenAnswer(
+          (_) async => const Left(null),
+        ); // null acts as generic error
         return bloc;
       },
       act: (bloc) => bloc.add(const LoadClientsListEvent()),
@@ -109,7 +113,7 @@ void main() {
       ],
       verify: (bloc) {
         verify(() => mockRepository.getClientsList()).called(1);
-        
+
         final lastState = bloc.state as ErrorLoadClientsListState;
         expect(lastState.errorStateType, ErrorStateType.genericError);
       },

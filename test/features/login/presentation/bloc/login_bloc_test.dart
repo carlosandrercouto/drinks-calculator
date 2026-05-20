@@ -20,8 +20,7 @@ class _MockLoginRepository implements LoginRepository {
   Future<Either<Failure?, UserLoginData>> postRequestLogin({
     required String email,
     required String password,
-  }) async =>
-      result ?? const Left(null);
+  }) async => result ?? const Left(null);
 }
 
 class _MockSessionHelper implements SessionHelper {
@@ -99,8 +98,9 @@ void main() {
           sessionHelper: mockSessionHelper,
         );
       },
-      act: (bloc) =>
-          bloc.add(const RequestLoginEvent(email: _tEmail, password: _tPassword)),
+      act: (bloc) => bloc.add(
+        const RequestLoginEvent(email: _tEmail, password: _tPassword),
+      ),
       expect: () => [
         isA<RequestingLoginState>(),
         isA<RequestedLoginState>().having(
@@ -124,8 +124,9 @@ void main() {
           sessionHelper: mockSessionHelper,
         );
       },
-      act: (bloc) =>
-          bloc.add(const RequestLoginEvent(email: _tEmail, password: _tPassword)),
+      act: (bloc) => bloc.add(
+        const RequestLoginEvent(email: _tEmail, password: _tPassword),
+      ),
       expect: () => [
         isA<RequestingLoginState>(),
         isA<ErrorRequestLoginState>().having(
@@ -145,8 +146,9 @@ void main() {
           sessionHelper: mockSessionHelper,
         );
       },
-      act: (bloc) =>
-          bloc.add(const RequestLoginEvent(email: _tEmail, password: _tPassword)),
+      act: (bloc) => bloc.add(
+        const RequestLoginEvent(email: _tEmail, password: _tPassword),
+      ),
       expect: () => [
         isA<RequestingLoginState>(),
         isA<ErrorRequestLoginState>().having(
@@ -166,8 +168,9 @@ void main() {
           sessionHelper: mockSessionHelper,
         );
       },
-      act: (bloc) =>
-          bloc.add(const RequestLoginEvent(email: _tEmail, password: _tPassword)),
+      act: (bloc) => bloc.add(
+        const RequestLoginEvent(email: _tEmail, password: _tPassword),
+      ),
       expect: () => [
         isA<RequestingLoginState>(),
         isA<ErrorRequestLoginState>().having(
@@ -196,8 +199,9 @@ void main() {
           sessionHelper: mockSessionHelper,
         );
       },
-      act: (bloc) =>
-          bloc.add(const RequestLoginEvent(email: _tEmail, password: _tPassword)),
+      act: (bloc) => bloc.add(
+        const RequestLoginEvent(email: _tEmail, password: _tPassword),
+      ),
       expect: () => [
         isA<RequestingLoginState>(),
         isA<ErrorRequestLoginState>().having(

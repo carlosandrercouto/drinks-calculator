@@ -7,6 +7,8 @@ import 'package:flutter_template/features/login/domain/entities/user_login_data.
 import 'package:flutter_template/features/login/domain/usecases/post_request_login_usecase.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../../../core/helpers/helpers_test_utils.dart';
+
 // ---------------------------------------------------------------------------
 // Fakes
 // ---------------------------------------------------------------------------
@@ -65,6 +67,10 @@ PostRequestLoginUseCase _buildUseCase(FirebaseAuthHelper authHelper) {
 // ---------------------------------------------------------------------------
 
 void main() {
+  setUpAll(() async {
+    await HelpersTestUtils.setupFirebaseMocks();
+  });
+
   group('PostRequestLoginUseCase', () {
     test(
       'should return Right(UserLoginData) when login succeeds',

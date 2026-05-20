@@ -34,7 +34,7 @@ void main() {
           equals(const RequestedLoginState(user: tUser)),
         );
       });
-      
+
       test('props are correct', () {
         expect(
           const RequestedLoginState(user: tUser).props,

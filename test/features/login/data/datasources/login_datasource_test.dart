@@ -4,6 +4,8 @@ import 'package:flutter_template/core/helpers/firebase_auth_helper.dart';
 import 'package:flutter_template/features/login/data/datasources/login_datasource.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../../../core/helpers/helpers_test_utils.dart';
+
 // ---------------------------------------------------------------------------
 // Fakes de FirebaseAuth
 // ---------------------------------------------------------------------------
@@ -60,6 +62,10 @@ class _FakeFirebaseAuthHelper extends FirebaseAuthHelper {
 // ---------------------------------------------------------------------------
 
 void main() {
+  setUpAll(() async {
+    await HelpersTestUtils.setupFirebaseMocks();
+  });
+
   group('LoginDatasource', () {
     test(
       'should return Right(UserLoginData) when Firebase returns a valid credential',

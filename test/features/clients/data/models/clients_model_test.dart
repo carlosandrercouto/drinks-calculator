@@ -28,28 +28,31 @@ void main() {
       expect(tClientsModel, isA<ClientsEntity>());
     });
 
-    test('deve retornar um model valido quando o fromMapList receber uma lista valida', () {
-      final List<dynamic> listMap = [
-        {
-          '_id': '1',
-          'index': 0,
-          'guid': 'guid1',
-          'isActive': true,
-          'balance': '100',
-          'name': 'Client 1',
-          'picture': 'pic1.png',
-          'age': 30,
-          'about': 'About',
-          'registered': 'date',
-          'tags': ['tag1'],
-        }
-      ];
+    test(
+      'deve retornar um model valido quando o fromMapList receber uma lista valida',
+      () {
+        final List<dynamic> listMap = [
+          {
+            '_id': '1',
+            'index': 0,
+            'guid': 'guid1',
+            'isActive': true,
+            'balance': '100',
+            'name': 'Client 1',
+            'picture': 'pic1.png',
+            'age': 30,
+            'about': 'About',
+            'registered': 'date',
+            'tags': ['tag1'],
+          },
+        ];
 
-      final result = ClientsModel.fromMapList(listMap);
+        final result = ClientsModel.fromMapList(listMap);
 
-      expect(result, tClientsModel);
-      expect(result.clientsLength, 1);
-    });
+        expect(result, tClientsModel);
+        expect(result.clientsLength, 1);
+      },
+    );
 
     test('deve retornar model com lista vazia quando a entrada for vazia', () {
       final result = ClientsModel.fromMapList([]);

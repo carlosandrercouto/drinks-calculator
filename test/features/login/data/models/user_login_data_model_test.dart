@@ -16,9 +16,9 @@ class _FakeUser extends Fake implements User {
     required String uid,
     String? displayName,
     String? email,
-  })  : _uid = uid,
-        _displayName = displayName,
-        _email = email;
+  }) : _uid = uid,
+       _displayName = displayName,
+       _email = email;
 
   @override
   String get uid => _uid;

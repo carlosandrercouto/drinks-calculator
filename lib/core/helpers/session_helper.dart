@@ -1,6 +1,6 @@
 import 'dart:developer';
 
-import 'package:flutter_template/core/helpers/secure_storage_helper/secure_storage_helper.dart';
+import 'package:flutter_template/core/services/secure_storage_service/secure_storage_service.dart';
 import 'package:get_it/get_it.dart' show GetIt;
 
 import '../../features/login/domain/entities/user_login_data.dart';
@@ -17,11 +17,11 @@ import '../../features/login/domain/entities/user_login_data.dart';
 /// final token = GetIt.instance<SessionHelper>().token;
 /// ```
 class SessionHelper {
-  final SecureStorageHelper _secureStorageHelper;
+  final SecureStorageService _secureStorageHelper;
 
-  SessionHelper({SecureStorageHelper? secureStorageHelper})
+  SessionHelper({SecureStorageService? secureStorageHelper})
     : _secureStorageHelper =
-          secureStorageHelper ?? GetIt.instance<SecureStorageHelper>();
+          secureStorageHelper ?? GetIt.instance<SecureStorageService>();
 
   late UserLoginData _userLoginData;
 
@@ -50,11 +50,11 @@ class SessionHelper {
   void initUserLoginData({required UserLoginData userLoginData}) {
     _userLoginData = userLoginData;
     _secureStorageHelper.saveData(
-      key: SecureStorageHelperKeys.userToken,
+      key: SecureStorageServiceKeys.userToken,
       value: _userLoginData.token,
     );
     _secureStorageHelper.saveData(
-      key: SecureStorageHelperKeys.userId,
+      key: SecureStorageServiceKeys.userId,
       value: _userLoginData.userId,
     );
 

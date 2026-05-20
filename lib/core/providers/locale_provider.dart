@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get_it/get_it.dart';
-import 'package:flutter_template/core/helpers/shared_preferences_helper/shared_preferences_helper.dart';
+import 'package:flutter_template/core/services/shared_preferences_service/shared_preferences_service.dart';
 import 'package:flutter_template/core/localization/app_localizations.dart';
 
 /// Provider responsável por gerenciar o locale da aplicação.
@@ -23,10 +23,10 @@ class LocaleProvider extends ChangeNotifier {
     // Recarrega as strings de acordo com o novo locale.
     await GetIt.I<AppLocalizations>().load(locale: setNewLocale);
     // Persiste a escolha.
-    final sharedPreferencesHelper = GetIt.I<SharedPreferencesHelper>();
+    final sharedPreferencesHelper = GetIt.I<SharedPreferencesService>();
     final localeKey = setNewLocale.languageCode; // 'en' ou 'pt'
     await sharedPreferencesHelper.saveStringValue(
-      key: SharedPreferencesHelperKeys.currentLanguage,
+      key: SharedPreferencesServiceKeys.currentLanguage,
       value: localeKey,
     );
 

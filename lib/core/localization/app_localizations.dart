@@ -4,7 +4,7 @@ import 'dart:ui';
 import 'package:flutter/services.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:get_it/get_it.dart';
-import 'package:flutter_template/core/helpers/shared_preferences_helper/shared_preferences_helper.dart';
+import 'package:flutter_template/core/services/shared_preferences_service/shared_preferences_service.dart';
 
 class AppLocalizations {
   Map<String, String> _localizedStrings = {};
@@ -88,9 +88,9 @@ class AppLocalizations {
 
   /// Recupera o idioma salvo no SharedPreferences, ou retorna null.
   Locale? _getSavedLocale() {
-    final sharedPrererencesHelper = GetIt.I<SharedPreferencesHelper>();
+    final sharedPrererencesHelper = GetIt.I<SharedPreferencesService>();
     final String? savedLang = sharedPrererencesHelper.getStringValue(
-      key: SharedPreferencesHelperKeys.currentLanguage,
+      key: SharedPreferencesServiceKeys.currentLanguage,
     );
     if (savedLang == null) {
       return null;

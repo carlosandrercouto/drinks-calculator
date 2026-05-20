@@ -17,8 +17,7 @@ class HomeDataModel extends HomeDataEntity {
       balance: BalanceModel.fromMap(map: balanceMap),
       transactionsList: transactionsList
           .map(
-            (item) =>
-                TransactionModel.fromMap(map: item as Map<String, dynamic>),
+            (item) => TransactionModel.fromMap(map: item as Map<String, dynamic>),
           )
           .toList(),
     );

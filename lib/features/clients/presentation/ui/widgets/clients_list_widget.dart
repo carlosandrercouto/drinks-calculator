@@ -31,8 +31,7 @@ class ClientsListWidget extends StatelessWidget {
         ),
         SliverList.builder(
           itemCount: clients.length,
-          itemBuilder: (context, index) =>
-              ClientItemWidget(client: clients[index]),
+          itemBuilder: (context, index) => ClientItemWidget(client: clients[index]),
         ),
       ],
     );

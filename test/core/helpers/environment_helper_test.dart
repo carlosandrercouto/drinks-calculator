@@ -43,25 +43,28 @@ void main() {
     },
   );
 
-  test('deve lançar Exception e tratá-la quando uma chave env estiver faltando', () async {
-    // Arrange
-    when(
-      () => mockDotEnv.load(fileName: any(named: 'fileName')),
-    ).thenAnswer((_) async {});
-    when(
-      () => mockDotEnv.maybeGet('API_BASE_URL', fallback: null),
-    ).thenReturn(null);
-    when(
-      () => mockDotEnv.maybeGet('USE_MOCK', fallback: null),
-    ).thenReturn('false');
+  test(
+    'deve lançar Exception e tratá-la quando uma chave env estiver faltando',
+    () async {
+      // Arrange
+      when(
+        () => mockDotEnv.load(fileName: any(named: 'fileName')),
+      ).thenAnswer((_) async {});
+      when(
+        () => mockDotEnv.maybeGet('API_BASE_URL', fallback: null),
+      ).thenReturn(null);
+      when(
+        () => mockDotEnv.maybeGet('USE_MOCK', fallback: null),
+      ).thenReturn('false');
 
-    // Act
-    await environmentHelper.init();
+      // Act
+      await environmentHelper.init();
 
-    // Assert
-    verify(() => mockDotEnv.load(fileName: '.env')).called(1);
-    // Since it catches the exception and logs it, it will return an empty string
-    expect(environmentHelper.apiBaseUrl, '');
-    expect(environmentHelper.useMock, isFalse);
-  });
+      // Assert
+      verify(() => mockDotEnv.load(fileName: '.env')).called(1);
+      // Since it catches the exception and logs it, it will return an empty string
+      expect(environmentHelper.apiBaseUrl, '');
+      expect(environmentHelper.useMock, isFalse);
+    },
+  );
 }

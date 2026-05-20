@@ -40,8 +40,7 @@ void main() {
 
         // Assert
         verify(
-          () =>
-              mockFlutterSecureStorage.write(key: tKey.keyName, value: tValue),
+          () => mockFlutterSecureStorage.write(key: tKey.keyName, value: tValue),
         ).called(1);
         verifyNoMoreInteractions(mockFlutterSecureStorage);
       },

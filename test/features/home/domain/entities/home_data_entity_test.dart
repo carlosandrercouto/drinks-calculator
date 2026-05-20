@@ -20,7 +20,11 @@ void main() {
         transactionsList: transactions,
       );
 
-      const differentBalance = BalanceEntity(available: 99, incomes: 20, expenses: 5);
+      const differentBalance = BalanceEntity(
+        available: 99,
+        incomes: 20,
+        expenses: 5,
+      );
       final differentEntity = HomeDataEntity(
         balance: differentBalance,
         transactionsList: transactions,

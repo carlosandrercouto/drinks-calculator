@@ -13,8 +13,7 @@ class SharedPreferencesService {
   ///
   /// É possível injetar uma instância pré-existente de [SharedPreferences] para testes.
   Future<void> init({SharedPreferences? sharedPreferences}) async {
-    _sharedPreferences =
-        sharedPreferences ?? await SharedPreferences.getInstance();
+    _sharedPreferences = sharedPreferences ?? await SharedPreferences.getInstance();
   }
 
   // Métodos de Gravação (Save)

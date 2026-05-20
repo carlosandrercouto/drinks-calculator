@@ -12,9 +12,7 @@ class ClientsModel extends ClientsEntity {
   ///
   /// Este método é pesado e deve ser chamado dentro de um Isolate.
   factory ClientsModel.fromMapList(List<dynamic> list) {
-    final clientsList = list
-        .map((item) => ClientItemModel.fromMap(item as Map<String, dynamic>))
-        .toList();
+    final clientsList = list.map((item) => ClientItemModel.fromMap(item as Map<String, dynamic>)).toList();
 
     return ClientsModel(
       clientsLength: clientsList.length,

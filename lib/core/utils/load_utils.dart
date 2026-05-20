@@ -79,8 +79,7 @@ class LoadUtils {
     } else {
       SnackBarUtils.showSnackBarBlack(
         context: context,
-        message:
-            'Aguarde mais $secondsRemaining segundos antes de atualizar novamente.',
+        message: 'Aguarde mais $secondsRemaining segundos antes de atualizar novamente.',
       );
 
       await Future.delayed(const Duration(seconds: 3));

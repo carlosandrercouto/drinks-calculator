@@ -24,9 +24,11 @@ class LoginDatasource extends LoginRepository {
   final FirebaseAuthHelper _authHelper;
   final FirebaseCrashlytics _firebaseCrashlytics;
 
-  LoginDatasource({FirebaseAuthHelper? authHelper, FirebaseCrashlytics? firebaseCrashlytics})
-    : _authHelper = authHelper ?? FirebaseAuthHelper.instance,
-      _firebaseCrashlytics = firebaseCrashlytics ?? FirebaseCrashlytics.instance;
+  LoginDatasource({
+    FirebaseAuthHelper? authHelper,
+    FirebaseCrashlytics? firebaseCrashlytics,
+  }) : _authHelper = authHelper ?? FirebaseAuthHelper.instance,
+       _firebaseCrashlytics = firebaseCrashlytics ?? FirebaseCrashlytics.instance;
 
   @override
   Future<Either<Failure?, UserLoginData>> postRequestLogin({

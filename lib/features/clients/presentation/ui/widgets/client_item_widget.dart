@@ -22,12 +22,8 @@ class ClientItemWidget extends StatelessWidget {
     return ListTile(
       leading: CircleAvatar(
         backgroundColor: backgroundColors?.surface,
-        backgroundImage: client.picture.isNotEmpty
-            ? CachedNetworkImageProvider(client.picture)
-            : null,
-        child: client.picture.isEmpty
-            ? Icon(Icons.person, color: textColors?.general)
-            : null,
+        backgroundImage: client.picture.isNotEmpty ? CachedNetworkImageProvider(client.picture) : null,
+        child: client.picture.isEmpty ? Icon(Icons.person, color: textColors?.general) : null,
       ),
       title: Text(
         client.name,

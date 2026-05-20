@@ -88,8 +88,7 @@ class _LoginFormWidgetState extends State<LoginFormWidget> {
             keyboardType: TextInputType.emailAddress,
             inputAction: TextInputAction.next,
             validator: _validateEmail,
-            onFieldSubmitted: (_) =>
-                FocusScope.of(context).requestFocus(_passwordFocus),
+            onFieldSubmitted: (_) => FocusScope.of(context).requestFocus(_passwordFocus),
             formatters: [FilteringTextInputFormatter.deny(RegExp(r'\s'))],
           ),
           const SizedBox(height: 16),
@@ -106,14 +105,11 @@ class _LoginFormWidgetState extends State<LoginFormWidget> {
             onFieldSubmitted: (_) => _onTapLogin(),
             suffixIcon: IconButton(
               icon: Icon(
-                _obscurePassword
-                    ? Icons.visibility_outlined
-                    : Icons.visibility_off_outlined,
+                _obscurePassword ? Icons.visibility_outlined : Icons.visibility_off_outlined,
                 color: textColors?.secondary,
                 size: 20,
               ),
-              onPressed: () =>
-                  setState(() => _obscurePassword = !_obscurePassword),
+              onPressed: () => setState(() => _obscurePassword = !_obscurePassword),
             ),
           ),
           const SizedBox(height: 32),

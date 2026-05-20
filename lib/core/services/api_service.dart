@@ -64,21 +64,15 @@ class ApiService {
     if (_envHelper.useMock && _mockHelper.shouldMockRoute(endpoint)) {
       return _mockHelper.call(
         endpoint: endpoint,
-        body: request.body is Map<String, dynamic>
-            ? request.body as Map<String, dynamic>
-            : {},
+        body: request.body is Map<String, dynamic> ? request.body as Map<String, dynamic> : {},
       );
     }
 
     final url = Uri.parse('${_envHelper.apiBaseUrl}$endpoint').replace(
-      queryParameters: request.params?.isNotEmpty == true
-          ? request.params
-          : null,
+      queryParameters: request.params?.isNotEmpty == true ? request.params : null,
     );
 
-    final String? sessionToken = _sessionHelper.isAuthenticated
-        ? _sessionHelper.token
-        : null;
+    final String? sessionToken = _sessionHelper.isAuthenticated ? _sessionHelper.token : null;
 
     final Map<String, String> resolvedHeaders = {
       'Content-Type': 'application/json',
@@ -99,9 +93,7 @@ class ApiService {
       final dynamic decoded = useIsolateForDecode
           ? await Isolate.run(() => jsonDecode(response.body))
           : jsonDecode(response.body);
-      final Map<String, dynamic> result = decoded is Map<String, dynamic>
-          ? decoded
-          : {'data': decoded};
+      final Map<String, dynamic> result = decoded is Map<String, dynamic> ? decoded : {'data': decoded};
 
       if (response.statusCode == 200 || response.statusCode == 201) {
         dev.log('Success', name: devLog);
@@ -161,13 +153,9 @@ class ApiService {
       case ApiRequestType.GET:
         return _httpClient.get(url, headers: headers).timeout(duration);
       case ApiRequestType.POST:
-        return _httpClient
-            .post(url, headers: headers, body: encodedBody)
-            .timeout(duration);
+        return _httpClient.post(url, headers: headers, body: encodedBody).timeout(duration);
       case ApiRequestType.PUT:
-        return _httpClient
-            .put(url, headers: headers, body: encodedBody)
-            .timeout(duration);
+        return _httpClient.put(url, headers: headers, body: encodedBody).timeout(duration);
     }
   }
 }

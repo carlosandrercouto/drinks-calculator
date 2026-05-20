@@ -10,8 +10,7 @@ import 'package:flutter_template/core/enums/app_theme_type_enum.dart';
 class ThemeProvider extends ChangeNotifier {
   AppThemeType _currentTheme;
 
-  ThemeProvider({required AppThemeType initialTheme})
-    : _currentTheme = initialTheme;
+  ThemeProvider({required AppThemeType initialTheme}) : _currentTheme = initialTheme;
 
   /// Tema atual selecionado pelo usuário.
   AppThemeType get currentTheme => _currentTheme;

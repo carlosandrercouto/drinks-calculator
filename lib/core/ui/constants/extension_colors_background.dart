@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
-class BackgroundExtensionColors
-    extends ThemeExtension<BackgroundExtensionColors> {
+class BackgroundExtensionColors extends ThemeExtension<BackgroundExtensionColors> {
   final Color background;
   final Color onBackground;
   final Color surface;

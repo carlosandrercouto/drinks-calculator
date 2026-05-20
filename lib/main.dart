@@ -29,8 +29,7 @@ void main() async {
       // Inicialização firebase e crashlytics
       await Firebase.initializeApp();
 
-      FlutterError.onError =
-          FirebaseCrashlytics.instance.recordFlutterFatalError;
+      FlutterError.onError = FirebaseCrashlytics.instance.recordFlutterFatalError;
 
       PlatformDispatcher.instance.onError = (error, stack) {
         FirebaseCrashlytics.instance.recordError(error, stack, fatal: true);
@@ -77,8 +76,7 @@ void main() async {
         // LocaleProvider — aguarda SharedPreferencesService para iniciar com o locale correto.
         getIt.registerSingletonAsync<LocaleProvider>(
           () async {
-            final Locale recoverDeviceLocale = GetIt.I<AppLocalizations>()
-                .recoverDeviceLocale();
+            final Locale recoverDeviceLocale = GetIt.I<AppLocalizations>().recoverDeviceLocale();
             return LocaleProvider(initialLocale: recoverDeviceLocale);
           },
           dependsOn: [SharedPreferencesService, AppLocalizations],

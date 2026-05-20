@@ -20,8 +20,7 @@ class ThemeSelectorWidget extends StatelessWidget {
         final isAutomatic = currentTheme == AppThemeType.System;
         final isDarkMode =
             currentTheme == AppThemeType.MonDark ||
-            (isAutomatic &&
-                MediaQuery.platformBrightnessOf(context) == Brightness.dark);
+            (isAutomatic && MediaQuery.platformBrightnessOf(context) == Brightness.dark);
 
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -58,9 +57,7 @@ class ThemeSelectorWidget extends StatelessWidget {
                   // Se desligar automático, mantém o tema que estava aparecendo visualmente
                   final brightness = MediaQuery.platformBrightnessOf(context);
                   themeProvider.setTheme(
-                    brightness == Brightness.dark
-                        ? AppThemeType.MonDark
-                        : AppThemeType.MonLight,
+                    brightness == Brightness.dark ? AppThemeType.MonDark : AppThemeType.MonLight,
                   );
                 }
               },

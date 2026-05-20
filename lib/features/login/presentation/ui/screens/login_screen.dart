@@ -85,9 +85,7 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: Theme.of(context).brightness == Brightness.dark
-          ? SystemUiOverlayStyle.light
-          : SystemUiOverlayStyle.dark,
+      value: Theme.of(context).brightness == Brightness.dark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark,
       child: Scaffold(
         backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         body: SafeArea(
@@ -98,9 +96,7 @@ class _LoginScreenState extends State<LoginScreen> {
               child: BlocConsumer<LoginBloc, LoginState>(
                 bloc: _loginBloc,
                 listener: _handleState,
-                buildWhen: (previous, current) =>
-                    current is LoginInitialState ||
-                    current is ErrorRequestLoginState,
+                buildWhen: (previous, current) => current is LoginInitialState || current is ErrorRequestLoginState,
                 builder: (context, state) {
                   // Como a UI da tela de login será quase sempre a mesma
                   // independentemente do estado (sendo apenas sobreposta por diálogos de loading),

@@ -95,8 +95,6 @@ class AppLocalizations {
     if (savedLang == null) {
       return null;
     }
-    return savedLang == 'pt'
-        ? const Locale('pt', 'BR')
-        : const Locale('en', 'US');
+    return savedLang == 'pt' ? const Locale('pt', 'BR') : const Locale('en', 'US');
   }
 }

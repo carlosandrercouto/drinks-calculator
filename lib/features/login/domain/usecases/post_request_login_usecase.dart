@@ -9,8 +9,7 @@ import '../repositories/login_repository.dart';
 ///
 /// Segue o padrão de DTOs: recebe um objeto [PostRequestLoginParams]
 /// com os dados necessários e delega ao repositório.
-class PostRequestLoginUseCase
-    implements UseCase<UserLoginData, PostRequestLoginParams> {
+class PostRequestLoginUseCase implements UseCase<UserLoginData, PostRequestLoginParams> {
   final LoginRepository repository;
 
   PostRequestLoginUseCase({required this.repository});

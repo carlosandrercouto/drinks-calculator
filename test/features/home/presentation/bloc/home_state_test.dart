@@ -18,11 +18,14 @@ void main() {
     });
 
     group('LoadingHomeTransactionsState', () {
-      test('deve ser diferente devido ao identityHashCode (via classe base)', () {
-        final state1 = LoadingHomeTransactionsState();
-        final state2 = LoadingHomeTransactionsState();
-        expect(state1, isNot(equals(state2)));
-      });
+      test(
+        'deve ser diferente devido ao identityHashCode (via classe base)',
+        () {
+          final state1 = LoadingHomeTransactionsState();
+          final state2 = LoadingHomeTransactionsState();
+          expect(state1, isNot(equals(state2)));
+        },
+      );
     });
 
     group('LoadedHomeTranactionsState', () {

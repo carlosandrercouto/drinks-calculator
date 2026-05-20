@@ -28,9 +28,7 @@ class ClientItemModel extends ClientItemEntity {
       age: map['age'] as int? ?? 0,
       about: map['about'] as String? ?? '',
       registered: map['registered'] as String? ?? '',
-      tags:
-          (map['tags'] as List<dynamic>?)?.map((e) => e as String).toList() ??
-          [],
+      tags: (map['tags'] as List<dynamic>?)?.map((e) => e as String).toList() ?? [],
     );
   }
 }

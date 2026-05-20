@@ -10,8 +10,7 @@ import 'package:flutter_template/core/localization/app_localizations.dart';
 class LocaleProvider extends ChangeNotifier {
   Locale _currentLocale;
 
-  LocaleProvider({required Locale initialLocale})
-    : _currentLocale = initialLocale;
+  LocaleProvider({required Locale initialLocale}) : _currentLocale = initialLocale;
 
   /// Locale atual da aplicação.
   Locale get locale => _currentLocale;

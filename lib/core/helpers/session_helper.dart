@@ -20,8 +20,7 @@ class SessionHelper {
   final SecureStorageService _secureStorageHelper;
 
   SessionHelper({SecureStorageService? secureStorageHelper})
-    : _secureStorageHelper =
-          secureStorageHelper ?? GetIt.instance<SecureStorageService>();
+    : _secureStorageHelper = secureStorageHelper ?? GetIt.instance<SecureStorageService>();
 
   late UserLoginData _userLoginData;
 

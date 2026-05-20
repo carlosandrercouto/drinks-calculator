@@ -24,9 +24,11 @@ class HomeDatasource extends HomeRepository {
   final ApiService _apiService;
   final FirebaseCrashlytics _firebaseCrashlytics;
 
-  HomeDatasource({ApiService? apiService, FirebaseCrashlytics? firebaseCrashlytics})
-    : _apiService = apiService ?? ApiService(),
-      _firebaseCrashlytics = firebaseCrashlytics ?? FirebaseCrashlytics.instance;
+  HomeDatasource({
+    ApiService? apiService,
+    FirebaseCrashlytics? firebaseCrashlytics,
+  }) : _apiService = apiService ?? ApiService(),
+       _firebaseCrashlytics = firebaseCrashlytics ?? FirebaseCrashlytics.instance;
 
   @override
   Future<Either<Failure?, HomeDataEntity>> getHomeTransactonsData() async {

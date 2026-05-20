@@ -22,9 +22,11 @@ import '../models/models_export.dart';
 ///   à API ainda utilizam [ApiService] se necessário em outros datasources.
 class LoginDatasource extends LoginRepository {
   final FirebaseAuthHelper _authHelper;
+  final FirebaseCrashlytics _firebaseCrashlytics;
 
-  LoginDatasource({FirebaseAuthHelper? authHelper})
-    : _authHelper = authHelper ?? FirebaseAuthHelper.instance;
+  LoginDatasource({FirebaseAuthHelper? authHelper, FirebaseCrashlytics? firebaseCrashlytics})
+    : _authHelper = authHelper ?? FirebaseAuthHelper.instance,
+      _firebaseCrashlytics = firebaseCrashlytics ?? FirebaseCrashlytics.instance;
 
   @override
   Future<Either<Failure?, UserLoginData>> postRequestLogin({
@@ -32,11 +34,10 @@ class LoginDatasource extends LoginRepository {
     required String password,
   }) async {
     try {
-      final UserCredential credential = await _authHelper
-          .signInWithEmailAndPassword(
-            email: email,
-            password: password,
-          );
+      final UserCredential credential = await _authHelper.signInWithEmailAndPassword(
+        email: email,
+        password: password,
+      );
 
       final idToken = await _authHelper.getIdToken();
 
@@ -71,7 +72,7 @@ class LoginDatasource extends LoginRepository {
         name: 'LoginDatasource: postRequestLogin',
         stackTrace: stackTrace,
       );
-      FirebaseCrashlytics.instance.recordError(error, stackTrace);
+      _firebaseCrashlytics.recordError(error, stackTrace);
       return const Left(null);
     }
   }

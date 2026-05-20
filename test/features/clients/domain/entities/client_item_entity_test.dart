@@ -1,9 +1,10 @@
 import 'package:flutter_template/features/clients/domain/entities/client_item_entity.dart';
 import 'package:flutter_test/flutter_test.dart';
+import '../../../../core/helpers/helpers_test_utils.dart';
 
 void main() {
   group('ClientItemEntity', () {
-    test('deve suportar comparação de valor via Equatable corretamente', () {
+    test('deve suportar comparação de valor via Equatable', () {
       const entity1 = ClientItemEntity(
         id: '1',
         index: 0,
@@ -32,7 +33,7 @@ void main() {
         tags: ['tag1'],
       );
 
-      const entityDiferente = ClientItemEntity(
+      const differentEntity = ClientItemEntity(
         id: '2',
         index: 1,
         guid: 'guid2',
@@ -46,8 +47,11 @@ void main() {
         tags: ['tag2'],
       );
 
-      expect(entity1, equals(entity2));
-      expect(entity1, isNot(equals(entityDiferente)));
+      HelpersTestUtils.testObjectEquality(
+        baseObject: entity1,
+        equalObject: entity2,
+        differentObject: differentEntity,
+      );
     });
   });
 }

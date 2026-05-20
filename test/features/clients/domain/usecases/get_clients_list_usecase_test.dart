@@ -37,7 +37,7 @@ void main() {
 
   group('GetClientsListUseCase', () {
     test(
-      'deve retornar ClientsModel (Sucesso) quando datasource obtiver os dados',
+      'deve retornar ClientsModel quando datasource retorna os dados com sucesso',
       () async {
         mockApiService.result = ApiResponse(
           status: ApiResponseStatus.success,
@@ -74,7 +74,7 @@ void main() {
     );
 
     test(
-      'deve retornar TimeoutFailure (Timeout) quando houver demora na requisicao',
+      'deve retornar TimeoutFailure quando ocorrer timeout',
       () async {
         mockApiService.result = ApiResponse(
           status: ApiResponseStatus.errorTimeout,
@@ -91,7 +91,7 @@ void main() {
     );
 
     test(
-      'deve retornar SessionExpiredFailure (Sessão Expirada) quando a sessao acabar',
+      'deve retornar SessionExpiredFailure quando a sessão expirar',
       () async {
         mockApiService.result = ApiResponse(
           status: ApiResponseStatus.errorSessionExpired,
@@ -108,7 +108,7 @@ void main() {
     );
 
     test(
-      'deve retornar null (Erro Genérico) quando ocorrer outro erro',
+      'deve retornar null (Falha Generica) quando um erro inesperado ocorrer',
       () async {
         mockApiService.result = ApiResponse(
           status: ApiResponseStatus.errorGeneric,
@@ -125,7 +125,7 @@ void main() {
     );
 
     test(
-      'deve lidar com Offline simulado retornando erro (Offline)',
+      'deve retornar null (Falha Generica) quando offline for simulado',
       () async {
         // No momento ClientsDatasource não intercepta offline de forma explícita,
         // mas devemos validar o comportamento genérico.

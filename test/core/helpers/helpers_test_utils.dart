@@ -1,7 +1,10 @@
+import 'package:equatable/equatable.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_core_platform_interface/test.dart';
+import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mocktail/mocktail.dart';
 
 /// Classe mock personalizada do FirebaseApp para ser usada em testes unitários.
 ///
@@ -73,14 +76,33 @@ abstract class HelpersTestUtils {
     const MethodChannel crashlyticsChannel = MethodChannel(
       'plugins.flutter.io/firebase_crashlytics',
     );
-    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-        .setMockMethodCallHandler(
-          crashlyticsChannel,
-          (MethodCall methodCall) async {
-            return null;
-          },
-        );
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(
+      crashlyticsChannel,
+      (MethodCall methodCall) async {
+        return null;
+      },
+    );
 
     await Firebase.initializeApp();
+  }
+
+  /// Valida a igualdade de valor e comportamento de objetos Equatable.
+  ///
+  /// Testa a igualdade de instâncias idênticas, instâncias equivalentes e
+  /// garante a desigualdade com objetos de outras classes ou propriedades diferentes,
+  /// além de verificar a consistência dos hashCodes e props.
+  static void testObjectEquality<T extends Equatable>({
+    required T baseObject,
+    required T equalObject,
+    required T differentObject,
+  }) {
+    expect(baseObject, equals(baseObject));
+    expect(baseObject, equals(equalObject));
+    expect(baseObject, isNot(equals(differentObject)));
+    expect(baseObject, isNot(equals(null)));
+    expect(baseObject, isNot(equals(Object())));
+    expect(baseObject.hashCode, equals(equalObject.hashCode));
+    expect(baseObject.hashCode, isNot(equals(differentObject.hashCode)));
+    expect(baseObject.props, isNotEmpty);
   }
 }

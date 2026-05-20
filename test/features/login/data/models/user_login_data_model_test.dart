@@ -47,7 +47,7 @@ void main() {
   group('UserLoginDataModel', () {
     group('fromFirebase', () {
       test(
-        'should map UserCredential and idToken correctly',
+        'deve mapear UserCredential e idToken corretamente',
         () {
           final fakeCredential = _FakeUserCredential(
             user: _FakeUser(
@@ -72,7 +72,7 @@ void main() {
       );
 
       test(
-        'should use empty string as fallback for null displayName and email',
+        'deve usar string vazia como fallback para displayName e email nulos',
         () {
           final fakeCredential = _FakeUserCredential(
             user: _FakeUser(
@@ -96,7 +96,7 @@ void main() {
 
     group('fromFirebaseError', () {
       test(
-        'should map known Firebase error code to correct LoginErrorType',
+        'deve mapear código de erro Firebase conhecido para LoginErrorType correto',
         () {
           final model = UserLoginDataModel.fromFirebaseError(
             error: 'invalid-credential',
@@ -110,7 +110,7 @@ void main() {
       );
 
       test(
-        'should map user-not-found to LoginErrorType.userNotFound',
+        'deve mapear user-not-found para LoginErrorType.userNotFound',
         () {
           final model = UserLoginDataModel.fromFirebaseError(
             error: 'user-not-found',
@@ -121,7 +121,7 @@ void main() {
       );
 
       test(
-        'should map user-disabled to LoginErrorType.inactiveUser',
+        'deve mapear user-disabled para LoginErrorType.inactiveUser',
         () {
           final model = UserLoginDataModel.fromFirebaseError(
             error: 'user-disabled',
@@ -132,7 +132,7 @@ void main() {
       );
 
       test(
-        'should fallback to LoginErrorType.genericError for unknown error codes',
+        'deve retornar LoginErrorType.genericError para códigos de erro desconhecidos',
         () {
           final model = UserLoginDataModel.fromFirebaseError(
             error: 'unknown-code',
@@ -143,7 +143,7 @@ void main() {
       );
 
       test(
-        'should fallback to LoginErrorType.genericError when error is null',
+        'deve retornar LoginErrorType.genericError quando error for nulo',
         () {
           final model = UserLoginDataModel.fromFirebaseError(error: null);
 

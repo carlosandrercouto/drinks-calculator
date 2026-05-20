@@ -5,7 +5,7 @@ trigger: always_on
 # Regras de Testes Unitários
 
 ## 1. Princípios de Escrita
-- **Idioma:** Títulos em Inglês (ex: *"should return user..."*); Doc comments em Português para helpers/fixtures.
+- **Idioma:** Títulos em Português (Brasil) (ex: *"deve retornar o usuário..."*); código (nomes de classes, variáveis, métodos) em Inglês.
 - **AAA (Arrange, Act, Assert):** Estrutura obrigatória para clareza.
 - **Matchers:** Use específicos (`isTrue`, `isNull`, `isEmpty`, `isA<T>`) em vez de `equals()`.
 - **Match de Blocs:** Use sempre `blocTest` com a seção `verify:` para side effects.

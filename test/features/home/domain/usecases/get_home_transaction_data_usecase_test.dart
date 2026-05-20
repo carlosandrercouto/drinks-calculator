@@ -26,7 +26,7 @@ void main() {
   });
 
   test(
-    'deve obter os dados de home a partir do repositorio de maneira correta',
+    'deve retornar os dados de transação do repositório',
     () async {
       const tBalance = BalanceEntity(
         available: 100,

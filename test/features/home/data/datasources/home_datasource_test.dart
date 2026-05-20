@@ -7,6 +7,8 @@ import 'package:flutter_template/core/entities/api_response.dart';
 import 'package:flutter_template/features/home/data/datasources/home_datasource.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../../../test_utils/firebase_crashlytics_mock.dart';
+
 class MockApiService implements ApiService {
   ApiResponse? result;
   String? lastEndpoint;
@@ -28,10 +30,17 @@ class MockApiService implements ApiService {
 void main() {
   late MockApiService mockApiService;
   late HomeDatasource datasource;
+  late FirebaseCrashlyticsMock firebaseCrashlyticsMock;
 
   setUp(() {
     mockApiService = MockApiService();
-    datasource = HomeDatasource(apiService: mockApiService);
+    firebaseCrashlyticsMock = FirebaseCrashlyticsMock();
+    datasource = HomeDatasource(
+      apiService: mockApiService,
+      firebaseCrashlytics: firebaseCrashlyticsMock,
+    );
+
+    FirebaseCrashlyticsMock.setupDefaults(firebaseCrashlyticsMock);
   });
 
   group('HomeDatasource', () {

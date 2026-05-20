@@ -4,7 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   group('HomeEvent', () {
     group('LoadHomeTransactionsEvent', () {
-      test('can be instantiated', () {
+      test('pode ser instanciado', () {
         const event = LoadHomeTransactionsEvent();
         expect(event, isNotNull);
       });

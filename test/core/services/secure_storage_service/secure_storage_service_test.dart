@@ -25,7 +25,7 @@ void main() {
     const tValue = 'test-token';
 
     test(
-      'should call write on FlutterSecureStorage when saveData is called',
+      'deve chamar write no FlutterSecureStorage quando saveData for chamado',
       () async {
         // Arrange
         when(
@@ -48,7 +48,7 @@ void main() {
     );
 
     test(
-      'should call read on FlutterSecureStorage and return data when getData is called',
+      'deve chamar read no FlutterSecureStorage e retornar dado quando getData for chamado',
       () async {
         // Arrange
         when(
@@ -68,7 +68,7 @@ void main() {
     );
 
     test(
-      'should call delete on FlutterSecureStorage when deleteData is called',
+      'deve chamar delete no FlutterSecureStorage quando deleteData for chamado',
       () async {
         // Arrange
         when(

@@ -10,25 +10,25 @@ void main() {
   });
 
   group('MockHelper', () {
-    test('should return the same instance (Singleton)', () {
+    test('deve retornar a mesma instância (Singleton)', () {
       final instance1 = MockHelper.instance;
       final instance2 = MockHelper.instance;
       expect(identical(instance1, instance2), isTrue);
     });
 
-    test('shouldMockRoute should return true for registered routes', () {
+    test('shouldMockRoute deve retornar true para rotas registradas', () {
       expect(mockHelper.shouldMockRoute('/auth/login'), isTrue);
       expect(mockHelper.shouldMockRoute('/auth/reset-password'), isTrue);
       expect(mockHelper.shouldMockRoute('/home/transactions'), isTrue);
       expect(mockHelper.shouldMockRoute('/mass-data'), isTrue);
     });
 
-    test('shouldMockRoute should return false for unregistered routes', () {
+    test('shouldMockRoute deve retornar false para rotas não registradas', () {
       expect(mockHelper.shouldMockRoute('/unregistered/route'), isFalse);
     });
 
     test(
-      'call should return ApiResponseStatus.errorGeneric for unknown endpoint',
+      'call deve retornar ApiResponseStatus.errorGeneric para endpoint desconhecido',
       () async {
         // Act
         final result = await mockHelper.call(endpoint: '/unknown');
@@ -39,7 +39,7 @@ void main() {
     );
 
     test(
-      'call should return success for /auth/login with valid credentials',
+      'call deve retornar sucesso para /auth/login com credenciais válidas',
       () async {
         // Act
         final result = await mockHelper.call(
@@ -57,7 +57,7 @@ void main() {
     );
 
     test(
-      'call should return success but with error message for /auth/login with invalid credentials',
+      'call deve retornar sucesso mas com mensagem de erro para /auth/login com credenciais inválidas',
       () async {
         // Act
         final result = await mockHelper.call(
@@ -73,7 +73,7 @@ void main() {
       },
     );
 
-    test('call should return success for /auth/reset-password', () async {
+    test('call deve retornar sucesso para /auth/reset-password', () async {
       // Act
       final result = await mockHelper.call(
         endpoint: '/auth/reset-password',
@@ -90,7 +90,7 @@ void main() {
     });
 
     test(
-      'call should return success and correct data for /home/transactions',
+      'call deve retornar sucesso e dados corretos para /home/transactions',
       () async {
         // Act
         final result = await mockHelper.call(endpoint: '/home/transactions');
@@ -105,7 +105,7 @@ void main() {
     );
 
     test(
-      'call should return success and correct data for /mass-data',
+      'call deve retornar sucesso e dados corretos para /mass-data',
       () async {
         // Act
         final result = await mockHelper.call(endpoint: '/mass-data');

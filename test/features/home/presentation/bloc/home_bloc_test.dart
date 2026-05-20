@@ -38,7 +38,7 @@ void main() {
     });
 
     blocTest<HomeBloc, HomeState>(
-      'should emit [LoadingHomeTransactionsState, LoadedHomeTranactionsState] on success',
+      'deve emitir [LoadingHomeTransactionsState, LoadedHomeTranactionsState] com sucesso',
       build: () {
         mockHomeRepository.result = const Right(tHomeData);
         return HomeBloc(homeRepository: mockHomeRepository);
@@ -55,7 +55,7 @@ void main() {
     );
 
     blocTest<HomeBloc, HomeState>(
-      'should emit [LoadingHomeTransactionsState, ErrorLoadHomeTransactionsState] on TimeoutFailure',
+      'deve emitir [LoadingHomeTransactionsState, ErrorLoadHomeTransactionsState] ao receber TimeoutFailure',
       build: () {
         mockHomeRepository.result = Left(TimeoutFailure());
         return HomeBloc(homeRepository: mockHomeRepository);
@@ -72,7 +72,7 @@ void main() {
     );
 
     blocTest<HomeBloc, HomeState>(
-      'should emit [LoadingHomeTransactionsState, ErrorLoadHomeTransactionsState] on SessionExpiredFailure',
+      'deve emitir [LoadingHomeTransactionsState, ErrorLoadHomeTransactionsState] ao receber SessionExpiredFailure',
       build: () {
         mockHomeRepository.result = Left(SessionExpiredFailure());
         return HomeBloc(homeRepository: mockHomeRepository);
@@ -89,7 +89,7 @@ void main() {
     );
 
     blocTest<HomeBloc, HomeState>(
-      'should emit [LoadingHomeTransactionsState, ErrorLoadHomeTransactionsState] on generic failure',
+      'deve emitir [LoadingHomeTransactionsState, ErrorLoadHomeTransactionsState] em falha genérica',
       build: () {
         mockHomeRepository.result = const Left(null);
         return HomeBloc(homeRepository: mockHomeRepository);

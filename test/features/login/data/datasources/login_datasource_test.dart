@@ -5,6 +5,7 @@ import 'package:flutter_template/features/login/data/datasources/login_datasourc
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../../../core/helpers/helpers_test_utils.dart';
+import '../../../../test_utils/firebase_crashlytics_mock.dart';
 
 // ---------------------------------------------------------------------------
 // Fakes de FirebaseAuth
@@ -62,19 +63,26 @@ class _FakeFirebaseAuthHelper extends FirebaseAuthHelper {
 // ---------------------------------------------------------------------------
 
 void main() {
+  late FirebaseCrashlyticsMock firebaseCrashlyticsMock;
+
   setUpAll(() async {
+    firebaseCrashlyticsMock = FirebaseCrashlyticsMock();
+    FirebaseCrashlyticsMock.setupDefaults(firebaseCrashlyticsMock);
     await HelpersTestUtils.setupFirebaseMocks();
   });
 
   group('LoginDatasource', () {
     test(
-      'should return Right(UserLoginData) when Firebase returns a valid credential',
+      'deve retornar Right(UserLoginData) quando Firebase retornar credencial válida',
       () async {
         final authHelper = _FakeFirebaseAuthHelper(
           credential: _FakeUserCredential(),
           idToken: 'fake-token',
         );
-        final datasource = LoginDatasource(authHelper: authHelper);
+        final datasource = LoginDatasource(
+          authHelper: authHelper,
+          firebaseCrashlytics: firebaseCrashlyticsMock,
+        );
 
         final result = await datasource.postRequestLogin(
           email: 'fake@test.com',
@@ -97,13 +105,16 @@ void main() {
     );
 
     test(
-      'should return Left(null) when idToken is null after login',
+      'deve retornar Left(null) quando idToken for nulo após o login',
       () async {
         final authHelper = _FakeFirebaseAuthHelper(
           credential: _FakeUserCredential(),
           idToken: null,
         );
-        final datasource = LoginDatasource(authHelper: authHelper);
+        final datasource = LoginDatasource(
+          authHelper: authHelper,
+          firebaseCrashlytics: firebaseCrashlyticsMock,
+        );
 
         final result = await datasource.postRequestLogin(
           email: 'fake@test.com',
@@ -119,14 +130,17 @@ void main() {
     );
 
     test(
-      'should return Right with invalid-credential error on FirebaseAuthException',
+      'deve retornar Right com erro invalid-credential ao receber FirebaseAuthException',
       () async {
         final authHelper = _FakeFirebaseAuthHelper(
           credential: null,
           idToken: null,
           throwError: FirebaseAuthException(code: 'invalid-credential'),
         );
-        final datasource = LoginDatasource(authHelper: authHelper);
+        final datasource = LoginDatasource(
+          authHelper: authHelper,
+          firebaseCrashlytics: firebaseCrashlyticsMock,
+        );
 
         final result = await datasource.postRequestLogin(
           email: 'fake@test.com',
@@ -145,14 +159,17 @@ void main() {
     );
 
     test(
-      'should return Right with user-not-found error on FirebaseAuthException',
+      'deve retornar Right com erro user-not-found ao receber FirebaseAuthException',
       () async {
         final authHelper = _FakeFirebaseAuthHelper(
           credential: null,
           idToken: null,
           throwError: FirebaseAuthException(code: 'user-not-found'),
         );
-        final datasource = LoginDatasource(authHelper: authHelper);
+        final datasource = LoginDatasource(
+          authHelper: authHelper,
+          firebaseCrashlytics: firebaseCrashlyticsMock,
+        );
 
         final result = await datasource.postRequestLogin(
           email: 'notfound@test.com',
@@ -168,14 +185,17 @@ void main() {
     );
 
     test(
-      'should return Right with user-disabled error on FirebaseAuthException',
+      'deve retornar Right com erro user-disabled ao receber FirebaseAuthException',
       () async {
         final authHelper = _FakeFirebaseAuthHelper(
           credential: null,
           idToken: null,
           throwError: FirebaseAuthException(code: 'user-disabled'),
         );
-        final datasource = LoginDatasource(authHelper: authHelper);
+        final datasource = LoginDatasource(
+          authHelper: authHelper,
+          firebaseCrashlytics: firebaseCrashlyticsMock,
+        );
 
         final result = await datasource.postRequestLogin(
           email: 'disabled@test.com',
@@ -191,10 +211,13 @@ void main() {
     );
 
     test(
-      'should return Left(null) on unexpected generic exception',
+      'deve retornar Left(null) em exceção genérica inesperada',
       () async {
         final authHelper = _UnexpectedErrorAuthHelper();
-        final datasource = LoginDatasource(authHelper: authHelper);
+        final datasource = LoginDatasource(
+          authHelper: authHelper,
+          firebaseCrashlytics: firebaseCrashlyticsMock,
+        );
 
         final result = await datasource.postRequestLogin(
           email: 'fake@test.com',

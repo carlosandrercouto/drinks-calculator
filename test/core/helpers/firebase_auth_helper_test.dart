@@ -3,7 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   group('FirebaseAuthHelper', () {
-    test('should return the same instance (Singleton)', () {
+    test('deve retornar a mesma instância (Singleton)', () {
       // Act
       final instance1 = FirebaseAuthHelper.instance;
       final instance2 = FirebaseAuthHelper.instance;

@@ -9,7 +9,7 @@ void main() {
     const tHomeData = HomeDataEntity(balance: tBalance, transactionsList: []);
 
     group('HomeInitialState', () {
-      test('supports value equality (via identityHashCode in base class)', () {
+      test('deve ser diferente devido ao identityHashCode (via classe base)', () {
         // By design in our project, some states use identityHashCode to always trigger rebuilds
         final state1 = HomeInitialState();
         final state2 = HomeInitialState();
@@ -18,7 +18,7 @@ void main() {
     });
 
     group('LoadingHomeTransactionsState', () {
-      test('supports value equality (via identityHashCode in base class)', () {
+      test('deve ser diferente devido ao identityHashCode (via classe base)', () {
         final state1 = LoadingHomeTransactionsState();
         final state2 = LoadingHomeTransactionsState();
         expect(state1, isNot(equals(state2)));
@@ -26,14 +26,14 @@ void main() {
     });
 
     group('LoadedHomeTranactionsState', () {
-      test('supports value equality', () {
+      test('deve suportar igualdade de valor', () {
         expect(
           LoadedHomeTranactionsState(homeData: tHomeData),
           equals(LoadedHomeTranactionsState(homeData: tHomeData)),
         );
       });
 
-      test('props are correct', () {
+      test('props devem estar corretas', () {
         expect(
           LoadedHomeTranactionsState(homeData: tHomeData).props,
           equals([tHomeData]),
@@ -42,7 +42,7 @@ void main() {
     });
 
     group('ErrorLoadHomeTransactionsState', () {
-      test('supports value equality', () {
+      test('deve suportar igualdade de valor', () {
         expect(
           ErrorLoadHomeTransactionsState(
             errorStateType: ErrorStateType.timeout,
@@ -55,7 +55,7 @@ void main() {
         );
       });
 
-      test('props are correct', () {
+      test('props devem estar corretas', () {
         expect(
           ErrorLoadHomeTransactionsState(
             errorStateType: ErrorStateType.timeout,

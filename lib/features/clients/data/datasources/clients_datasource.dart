@@ -16,9 +16,13 @@ import '../models/clients_model.dart';
 /// Datasource responsável por obter e processar a lista de clientes.
 class ClientsDatasource extends ClientsRepository {
   final ApiService _apiService;
+  final FirebaseCrashlytics _firebaseCrashlytics;
 
-  ClientsDatasource({ApiService? apiService})
-    : _apiService = apiService ?? ApiService();
+  ClientsDatasource({
+    ApiService? apiService,
+    FirebaseCrashlytics? firebaseCrashlytics,
+  }) : _apiService = apiService ?? ApiService(),
+       _firebaseCrashlytics = firebaseCrashlytics ?? FirebaseCrashlytics.instance;
 
   @override
   Future<Either<Failure?, ClientsModel>> getClientsList() async {
@@ -34,8 +38,7 @@ class ClientsDatasource extends ClientsRepository {
 
     if (apiResponse.status == ApiResponseStatus.success) {
       try {
-        final List<dynamic> dataList =
-            apiResponse.result!['data'] as List<dynamic>? ?? [];
+        final List<dynamic> dataList = apiResponse.result!['data'] as List<dynamic>? ?? [];
 
         // Realizamos o parse do JSON Map -> Model dentro de outro Isolate
         // Para não travar a UI ao mapear mais de 1.6M de objetos
@@ -50,7 +53,7 @@ class ClientsDatasource extends ClientsRepository {
           name: 'ClientsDatasource: getClientsList',
         );
 
-        FirebaseCrashlytics.instance.recordError(error, stackTrace);
+        _firebaseCrashlytics.recordError(error, stackTrace);
         return const Left(null);
       }
     } else if (apiResponse.status == ApiResponseStatus.errorTimeout) {

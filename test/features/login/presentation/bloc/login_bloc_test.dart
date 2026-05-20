@@ -80,7 +80,7 @@ void main() {
   });
 
   group('LoginBloc', () {
-    test('initial state should be LoginInitialState', () {
+    test('estado inicial deve ser LoginInitialState', () {
       final bloc = LoginBloc(
         loginRepository: mockLoginRepository,
         sessionHelper: mockSessionHelper,
@@ -90,7 +90,7 @@ void main() {
     });
 
     blocTest<LoginBloc, LoginState>(
-      'should emit [RequestingLoginState, RequestedLoginState] on success',
+      'deve emitir [RequestingLoginState, RequestedLoginState] com sucesso',
       build: () {
         mockLoginRepository.result = const Right(_tUserLoginData);
         return LoginBloc(
@@ -116,7 +116,7 @@ void main() {
     );
 
     blocTest<LoginBloc, LoginState>(
-      'should emit [RequestingLoginState, ErrorRequestLoginState] on TimeoutFailure',
+      'deve emitir [RequestingLoginState, ErrorRequestLoginState] ao receber TimeoutFailure',
       build: () {
         mockLoginRepository.result = Left(TimeoutFailure());
         return LoginBloc(
@@ -138,7 +138,7 @@ void main() {
     );
 
     blocTest<LoginBloc, LoginState>(
-      'should emit [RequestingLoginState, ErrorRequestLoginState] on SessionExpiredFailure',
+      'deve emitir [RequestingLoginState, ErrorRequestLoginState] ao receber SessionExpiredFailure',
       build: () {
         mockLoginRepository.result = Left(SessionExpiredFailure());
         return LoginBloc(
@@ -160,7 +160,7 @@ void main() {
     );
 
     blocTest<LoginBloc, LoginState>(
-      'should emit [RequestingLoginState, ErrorRequestLoginState] on generic Left(null)',
+      'deve emitir [RequestingLoginState, ErrorRequestLoginState] com Left(null) genérico',
       build: () {
         mockLoginRepository.result = const Left(null);
         return LoginBloc(
@@ -182,8 +182,8 @@ void main() {
     );
 
     blocTest<LoginBloc, LoginState>(
-      'should emit [RequestingLoginState, ErrorRequestLoginState] '
-      'when UserLoginData has a LoginErrorType error',
+      'deve emitir [RequestingLoginState, ErrorRequestLoginState] '
+      'quando UserLoginData tiver um erro do tipo LoginErrorType',
       build: () {
         mockLoginRepository.result = const Right(
           UserLoginData(
@@ -213,7 +213,7 @@ void main() {
     );
 
     blocTest<LoginBloc, LoginState>(
-      'should emit [LoginInitialState] on ResetLoginEvent',
+      'deve emitir [LoginInitialState] ao receber ResetLoginEvent',
       build: () => LoginBloc(
         loginRepository: mockLoginRepository,
         sessionHelper: mockSessionHelper,

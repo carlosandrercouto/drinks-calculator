@@ -22,9 +22,11 @@ import '../models/models_export.dart';
 ///   trata [ApiResponseStatus] → mapeia com o model
 class HomeDatasource extends HomeRepository {
   final ApiService _apiService;
+  final FirebaseCrashlytics _firebaseCrashlytics;
 
-  HomeDatasource({ApiService? apiService})
-    : _apiService = apiService ?? ApiService();
+  HomeDatasource({ApiService? apiService, FirebaseCrashlytics? firebaseCrashlytics})
+    : _apiService = apiService ?? ApiService(),
+      _firebaseCrashlytics = firebaseCrashlytics ?? FirebaseCrashlytics.instance;
 
   @override
   Future<Either<Failure?, HomeDataEntity>> getHomeTransactonsData() async {
@@ -50,7 +52,7 @@ class HomeDatasource extends HomeRepository {
           name: 'HomeDatasource: getHomeTransactonsData',
         );
 
-        FirebaseCrashlytics.instance.recordError(error, stackTrace);
+        _firebaseCrashlytics.recordError(error, stackTrace);
         return const Left(null);
       }
     } else if (apiResponse.status == ApiResponseStatus.errorTimeout) {

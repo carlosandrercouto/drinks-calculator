@@ -4,7 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   group('LoginEvent', () {
     group('RequestLoginEvent', () {
-      test('supports value assignments correcty', () {
+      test('suporta atribuição de valores corretamente', () {
         const event = RequestLoginEvent(
           email: 'test@email.com',
           password: '123',
@@ -15,7 +15,7 @@ void main() {
     });
 
     group('ResetLoginEvent', () {
-      test('can be instantiated', () {
+      test('pode ser instanciado', () {
         const event = ResetLoginEvent();
         expect(event, isNotNull);
       });

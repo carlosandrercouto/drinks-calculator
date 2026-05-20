@@ -7,7 +7,7 @@ import 'package:flutter_template/features/clients/data/datasources/clients_datas
 import 'package:flutter_template/features/clients/data/models/clients_model.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../../../core/helpers/helpers_test_utils.dart';
+import '../../../../test_utils/firebase_crashlytics_mock.dart';
 
 class MockApiService implements ApiService {
   ApiResponse? result;
@@ -29,15 +29,19 @@ class MockApiService implements ApiService {
 
 void main() {
   late MockApiService mockApiService;
+  late FirebaseCrashlyticsMock firebaseCrashlyticsMock;
   late ClientsDatasource datasource;
-
-  setUpAll(() async {
-    await HelpersTestUtils.setupFirebaseMocks();
-  });
 
   setUp(() {
     mockApiService = MockApiService();
-    datasource = ClientsDatasource(apiService: mockApiService);
+
+    firebaseCrashlyticsMock = FirebaseCrashlyticsMock();
+    FirebaseCrashlyticsMock.setupDefaults(firebaseCrashlyticsMock);
+
+    datasource = ClientsDatasource(
+      apiService: mockApiService,
+      firebaseCrashlytics: firebaseCrashlyticsMock,
+    );
   });
 
   group('ClientsDatasource', () {
@@ -97,8 +101,7 @@ void main() {
         // Actually if fromMap is robust it just uses defaults. Let's send something that causes error
         mockApiService.result = ApiResponse(
           status: ApiResponseStatus.success,
-          result:
-              null, // this will throw since it tries to get ['data'] on null
+          result: null, // this will throw since it tries to get ['data'] on null
         );
 
         final result = await datasource.getClientsList();

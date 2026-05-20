@@ -73,7 +73,7 @@ void main() {
 
   group('PostRequestLoginUseCase', () {
     test(
-      'should return Right(UserLoginData) when login succeeds',
+      'deve retornar Right(UserLoginData) quando o login for bem-sucedido',
       () async {
         final authHelper = _FakeAuthHelper(
           credential: _FakeUserCredential(),
@@ -102,7 +102,7 @@ void main() {
     );
 
     test(
-      'should return Right with error when FirebaseAuthException is thrown',
+      'deve retornar Right com erro quando FirebaseAuthException for lançado',
       () async {
         final authHelper = _FakeAuthHelper(
           credential: null,
@@ -130,7 +130,7 @@ void main() {
     );
 
     test(
-      'should return Left(null) when idToken is null after login',
+      'deve retornar Left(null) quando idToken for nulo após o login',
       () async {
         final authHelper = _FakeAuthHelper(
           credential: _FakeUserCredential(),
@@ -154,7 +154,7 @@ void main() {
     );
 
     test(
-      'should return Left(null) on unexpected generic exception',
+      'deve retornar Left(null) em exceção genérica inesperada',
       () async {
         final authHelper = _FakeAuthHelper(
           credential: null,

@@ -12,7 +12,7 @@ void main() {
     );
 
     group('LoginInitialState', () {
-      test('should not be equal due to identityHashCode', () {
+      test('não deve ser igual devido ao identityHashCode', () {
         final state1 = LoginInitialState();
         final state2 = LoginInitialState();
         expect(state1, isNot(equals(state2)));
@@ -20,7 +20,7 @@ void main() {
     });
 
     group('RequestingLoginState', () {
-      test('should not be equal due to identityHashCode', () {
+      test('não deve ser igual devido ao identityHashCode', () {
         final state1 = RequestingLoginState();
         final state2 = RequestingLoginState();
         expect(state1, isNot(equals(state2)));
@@ -28,14 +28,14 @@ void main() {
     });
 
     group('RequestedLoginState', () {
-      test('supports value equality', () {
+      test('deve suportar igualdade de valor', () {
         expect(
           const RequestedLoginState(user: tUser),
           equals(const RequestedLoginState(user: tUser)),
         );
       });
 
-      test('props are correct', () {
+      test('props devem estar corretas', () {
         expect(
           const RequestedLoginState(user: tUser).props,
           equals([tUser]),
@@ -44,14 +44,14 @@ void main() {
     });
 
     group('ErrorRequestLoginState', () {
-      test('supports value equality', () {
+      test('deve suportar igualdade de valor', () {
         expect(
           const ErrorRequestLoginState(errorStateMessage: 'error'),
           equals(const ErrorRequestLoginState(errorStateMessage: 'error')),
         );
       });
 
-      test('props are correct', () {
+      test('props devem estar corretas', () {
         expect(
           const ErrorRequestLoginState(errorStateMessage: 'error').props,
           equals(['error']),

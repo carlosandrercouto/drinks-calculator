@@ -1,0 +1,14 @@
+{
+  "servers": {
+    "vexp": {
+      "type": "stdio",
+      "command": "/Applications/Antigravity IDE.app/Contents/Frameworks/Antigravity IDE Helper (Plugin).app/Contents/MacOS/Antigravity IDE Helper (Plugin)",
+      "args": [
+        "/Users/carlosandrecouto/.antigravity-ide/extensions/vexp.vexp-vscode-2.0.17-darwin-arm64/dist/mcp-server.cjs"
+      ],
+      "env": {
+        "VEXP_WORKSPACE": "/Users/carlosandrecouto/Development/personal/flutter-template"
+      }
+    }
+  }
+}

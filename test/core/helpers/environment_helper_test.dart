@@ -19,7 +19,7 @@ void main() {
   });
 
   test(
-    'should load env file and set variables correctly when init is called',
+    'deve carregar o arquivo env e configurar as variáveis corretamente quando init for chamado',
     () async {
       // Arrange
       when(
@@ -43,7 +43,7 @@ void main() {
     },
   );
 
-  test('should throw Exception and handle it if env key is missing', () async {
+  test('deve lançar Exception e tratá-la quando uma chave env estiver faltando', () async {
     // Arrange
     when(
       () => mockDotEnv.load(fileName: any(named: 'fileName')),

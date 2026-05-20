@@ -15,7 +15,9 @@ class ClientItemWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final textColors = Theme.of(context).extension<TextColors>();
-    final backgroundColors = Theme.of(context).extension<BackgroundExtensionColors>();
+    final backgroundColors = Theme.of(
+      context,
+    ).extension<BackgroundExtensionColors>();
 
     return ListTile(
       leading: CircleAvatar(

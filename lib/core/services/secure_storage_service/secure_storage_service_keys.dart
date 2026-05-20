@@ -12,8 +12,7 @@ enum SecureStorageServiceKeys {
   userToken('token'),
 
   /// O Identificador único do usuário.
-  userId('userId'),
-  ;
+  userId('userId');
 
   /// O nome real da chave física persistida.
   final String keyName;

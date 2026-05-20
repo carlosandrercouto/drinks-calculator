@@ -30,16 +30,16 @@ class ClientItemEntity extends Equatable {
 
   @override
   List<Object?> get props => [
-        id,
-        index,
-        guid,
-        isActive,
-        balance,
-        name,
-        picture,
-        age,
-        about,
-        registered,
-        tags,
-      ];
+    id,
+    index,
+    guid,
+    isActive,
+    balance,
+    name,
+    picture,
+    age,
+    about,
+    registered,
+    tags,
+  ];
 }

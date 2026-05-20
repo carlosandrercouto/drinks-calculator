@@ -107,7 +107,10 @@ class BalanceCardWidget extends StatelessWidget {
           children: [
             Text(
               label,
-              style: AppStyles.regular12().copyWith(color: Colors.white60, fontSize: 11),
+              style: AppStyles.regular12().copyWith(
+                color: Colors.white60,
+                fontSize: 11,
+              ),
             ),
             Text(
               value,

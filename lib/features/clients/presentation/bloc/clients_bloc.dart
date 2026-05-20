@@ -19,8 +19,8 @@ class ClientsBloc extends Bloc<ClientsEvent, ClientsState> {
   final ClientsRepository _clientsRepository;
 
   ClientsBloc({ClientsRepository? clientsRepository})
-      : _clientsRepository = clientsRepository ?? ClientsDatasource(),
-        super(ClientsInitialState()) {
+    : _clientsRepository = clientsRepository ?? ClientsDatasource(),
+      super(ClientsInitialState()) {
     on<LoadClientsListEvent>(_onLoadClientsList);
   }
 

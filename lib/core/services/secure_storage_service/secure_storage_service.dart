@@ -13,7 +13,7 @@ class SecureStorageService {
   ///
   /// É possível injetar um mock de [FlutterSecureStorage] para testes.
   SecureStorageService({FlutterSecureStorage? secureStorage})
-      : _secureStorage = secureStorage ?? const FlutterSecureStorage();
+    : _secureStorage = secureStorage ?? const FlutterSecureStorage();
 
   /// Grava uma string de forma criptografada associada a uma [key].
   Future<void> saveData({

@@ -23,8 +23,7 @@ enum LoginErrorType {
   genericError(
     errorMessage: 'error_login_generic',
     firebaseAuthErrorMessage: '',
-  )
-  ;
+  );
 
   final String errorMessage;
   final String firebaseAuthErrorMessage;

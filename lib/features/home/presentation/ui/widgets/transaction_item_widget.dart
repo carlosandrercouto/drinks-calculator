@@ -23,7 +23,10 @@ class TransactionItemWidget extends StatelessWidget {
       decoration: BoxDecoration(
         color: bgColors?.surface,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: bgColors?.onBackground ?? Colors.transparent, width: 1),
+        border: Border.all(
+          color: bgColors?.onBackground ?? Colors.transparent,
+          width: 1,
+        ),
       ),
       child: Row(
         children: [

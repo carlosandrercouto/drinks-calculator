@@ -158,13 +158,18 @@ class _LoginFormWidgetState extends State<LoginFormWidget> {
           obscureText: obscureText,
           keyboardType: keyboardType,
           textInputAction: inputAction,
-          style: AppStyles.regular16().copyWith(color: textColors?.general, fontSize: 15),
+          style: AppStyles.regular16().copyWith(
+            color: textColors?.general,
+            fontSize: 15,
+          ),
           inputFormatters: formatters,
           onFieldSubmitted: onFieldSubmitted,
           validator: validator,
           decoration: InputDecoration(
             hintText: hint,
-            hintStyle: AppStyles.regular16().copyWith(color: textColors?.secondary),
+            hintStyle: AppStyles.regular16().copyWith(
+              color: textColors?.secondary,
+            ),
             prefixIcon: Icon(icon, color: textColors?.secondary, size: 20),
             suffixIcon: suffixIcon,
           ),

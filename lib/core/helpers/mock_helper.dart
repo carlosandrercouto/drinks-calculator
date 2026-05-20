@@ -203,8 +203,8 @@ class MockHelper {
             "about": "Mock description 2",
             "registered": "Sun Mar 23 2014",
             "tags": ["mock"],
-          }
-        ]
+          },
+        ],
       },
     );
   }

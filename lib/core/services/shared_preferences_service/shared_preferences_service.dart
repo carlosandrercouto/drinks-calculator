@@ -79,7 +79,9 @@ class SharedPreferencesService {
   }
 
   /// Obtém a lista de strings para a [key].
-  List<String>? getListStringValue({required SharedPreferencesServiceKeys key}) {
+  List<String>? getListStringValue({
+    required SharedPreferencesServiceKeys key,
+  }) {
     return _sharedPreferences.getStringList(key.keyName);
   }
 

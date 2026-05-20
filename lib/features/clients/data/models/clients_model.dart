@@ -9,7 +9,7 @@ class ClientsModel extends ClientsEntity {
   });
 
   /// Realiza o parse da lista de mapas para o modelo principal.
-  /// 
+  ///
   /// Este método é pesado e deve ser chamado dentro de um Isolate.
   factory ClientsModel.fromMapList(List<dynamic> list) {
     final clientsList = list

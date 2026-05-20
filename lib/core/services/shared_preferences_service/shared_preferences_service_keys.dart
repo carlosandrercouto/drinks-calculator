@@ -6,8 +6,7 @@ enum SharedPreferencesServiceKeys {
   currentLanguage('currentLanguage'),
 
   /// O tema corrente selecionado na aplicação.
-  currentTheme('currentTheme'),
-  ;
+  currentTheme('currentTheme');
 
   /// O nome real da chave física persistida.
   final String keyName;

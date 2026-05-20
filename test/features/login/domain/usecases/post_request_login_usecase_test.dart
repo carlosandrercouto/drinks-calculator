@@ -8,6 +8,7 @@ import 'package:flutter_template/features/login/domain/usecases/post_request_log
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../../../core/helpers/helpers_test_utils.dart';
+import '../../../../test_utils/firebase_crashlytics_mock.dart';
 
 // ---------------------------------------------------------------------------
 // Fakes
@@ -58,7 +59,12 @@ class _FakeAuthHelper extends FirebaseAuthHelper {
 // ---------------------------------------------------------------------------
 
 PostRequestLoginUseCase _buildUseCase(FirebaseAuthHelper authHelper) {
-  final datasource = LoginDatasource(authHelper: authHelper);
+  FirebaseCrashlyticsMock firebaseCrashlyticsMock = FirebaseCrashlyticsMock();
+  FirebaseCrashlyticsMock.setupDefaults(firebaseCrashlyticsMock);
+  final datasource = LoginDatasource(
+    authHelper: authHelper,
+    firebaseCrashlytics: firebaseCrashlyticsMock,
+  );
   return PostRequestLoginUseCase(repository: datasource);
 }
 

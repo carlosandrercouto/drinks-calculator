@@ -1,3 +1,4 @@
+import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter_template/core/enums/api_response_status_enum.dart';
 import 'package:flutter_template/core/errors/errors_export.dart';
 import 'package:flutter_template/core/services/api_service.dart';
@@ -6,6 +7,11 @@ import 'package:flutter_template/features/clients/data/datasources/clients_datas
 import 'package:flutter_template/features/clients/data/models/clients_model.dart';
 import 'package:flutter_template/features/clients/domain/usecases/get_clients_list_usecase.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mocktail/mocktail.dart';
+
+import '../../../../core/helpers/helpers_test_utils.dart';
+
+class _MockFirebaseCrashlytics extends Mock implements FirebaseCrashlytics {}
 
 class MockApiService implements ApiService {
   ApiResponse? result;
@@ -25,14 +31,27 @@ class MockApiService implements ApiService {
 
 void main() {
   late MockApiService mockApiService;
+  late _MockFirebaseCrashlytics mockCrashlytics;
   late ClientsDatasource datasource;
   late GetClientsListUseCase usecase;
 
+  setUpAll(() async {
+    await HelpersTestUtils.setupFirebaseMocks();
+  });
+
   setUp(() {
     mockApiService = MockApiService();
-    // Injeta o mock do ApiService diretamente no DataSource (regra de testar o datasource direto no usecase)
-    datasource = ClientsDatasource(apiService: mockApiService);
+    mockCrashlytics = _MockFirebaseCrashlytics();
+    // Injeta o mock do ApiService e do Crashlytics diretamente no DataSource
+    datasource = ClientsDatasource(
+      apiService: mockApiService,
+      firebaseCrashlytics: mockCrashlytics,
+    );
     usecase = GetClientsListUseCase(datasource);
+  });
+
+  tearDown(() {
+    reset(mockCrashlytics);
   });
 
   group('GetClientsListUseCase', () {

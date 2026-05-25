@@ -11,10 +11,10 @@ Este repositório é um **Template de Arquitetura** para aceleração e padroniz
 - **FVM (Flutter Version Manager):** Garantia de consistência da versão do Flutter.
 - **Environment Configuration (.env):** Gerenciamento de variáveis sensíveis e chaveamento Prod/Dev.
 - **Sistema Centralizado de Mocks:** Desenvolvimento offline sem dependência de APIs.
-- **Integração com IA (Antigravity):** Regras de arquitetura e Workflows耦合 ao projeto.
+- **Integração com IA (Antigravity):** Regras de arquitetura e Workflows acoplados ao projeto.
 - ** flutter_secure_storage:** Armazenamento seguro de dados sensíveis.
 - **sqflite:** Banco de dados local SQLite.
-- **Provider:**輔佐 ao BLoC para provider de estado global.
+- **Provider:** Auxilia o BLoC para provimento de estado global.
 - **cached_network_image:** Cache de imagens para performance.
 
 ---
@@ -101,17 +101,33 @@ O `MockHelper` intercepta requisições quando `USE_MOCK=true`:
 
 ---
 
-## Automação e IA (Agentes)
+## 🧪 Estratégia de Testes Unitários Padronizada
 
-Projeto pré-configurado paraLLMs como **Deepmind Antigravity** e ferramentas Cursor/Cline.
+O projeto adota uma arquitetura de testes robusta e limpa baseada em **Mocktail** e no padrão **AAA (Arrange, Act, Assert)**, focando em testar a responsabilidade certa no lugar certo para evitar sobre-engenharia:
 
-- **.agents/rules/:** Guias de System Design, testes unitários, Doc comments
-- **.agents/workflows/:** Rotinas automatizadas via slash commands:
-  - `/check_dependencies` - Audita pubspec.yaml
-  - `/flutter_clean_full` - Limpa metadados e pods
-  - `/prepare_build_release` - Script de bump version
-  - `/validate_requirements` - Reflexão contra over-engineering
+- **DataSources (Integração & Tratamento):** Testam a integração com serviços e payloads de rede. Utilizam stubs centralizados (`ApiServiceMock.setupCall`, `FirebaseAuthHelperMock` e `FirebaseCrashlyticsMock`), validando o mapeamento exato e cobrindo rigorosamente **5 cenários obrigatórios** (Sucesso, Erro de Parser/JSON nulo, Timeout/Conexão, Sessão Expirada e Erros Genéricos).
+- **Models (Parsing & Conversão):** Validam a corretude do parse de dados externos (JSON/Map) para objetos Dart, certificando-se de herdar da Entidade e checando tipagem de atributos (`Check type and if not null`) e valores mapeados (`Check returned data`).
+- **Entities (Contratos de Dados):** Focadas puramente na validação de tipos de dados de negócio expostos (`Check type`) e na igualdade de valor estrutural (`Equatable`).
+- **UseCases (Regras de Fluxo):** Mocks diretos do `Repository` via Mocktail para verificar as decisões de fluxo de negócio básicas (Sucesso e Erro), sem duplicar a complexidade de rede e parser.
 
 ---
 
-Feito com extrema atenção aos detalhes para construção de projetos robustos. Bom desenvolvimento!
+## 🤖 Automação e IA (Agentes)
+
+Este projeto é pré-configurado de fábrica para agentes inteligentes baseados em LLMs (como o **DeepMind Antigravity**) e assistentes de código, fornecendo diretrizes explícitas para garantir consistência arquitetural:
+
+- **`.agents/rules/`:** Regras obrigatórias injetadas no contexto do agente cobrindo especificações de Design System, padrões de código, documentação de APIs e arquitetura de testes (`unittests.md`).
+- **`.agents/workflows/`:** Rotinas estruturadas automatizadas invocáveis no chat através de *slash commands*:
+  - `/check_dependencies` - Audita e lista versões do `pubspec.yaml`.
+  - `/flutter_clean_full` - Executa a limpeza profunda de caches locais, pods e resolve pacotes.
+  - `/prepare_build_release` - Guia interativo para bumps de versão e builds nativas.
+  - `/validate_requirements` - Reflete e previne a criação de código complexo redundante.
+  - `/generate_datasource_test` `[NOVO]` - Gera o teste unitário completo de DataSource cobrindo os 5 cenários padrão do Mocktail.
+  - `/generate_model_test` `[NOVO]` - Gera o teste unitário de Model com fixtures de JSON e validações de tipos/dados.
+  - `/generate_entity_test` `[NOVO]` - Gera o esqueleto de teste de tipo e integridade de Entity.
+  - `/generate_usecase_test` `[NOVO]` - Gera o teste do fluxo de negócio do UseCase mockando a interface do repositório.
+  - `/verify_ci` `[NOVO]` - Pipeline local que valida formatação (`dart format`), linter (`flutter analyze`) e testes (`flutter test`) antes do envio.
+
+---
+
+Feito com extrema atenção aos detalhes para construção de projetos altamente profissionais, rápidos e escaláveis. Bom desenvolvimento!

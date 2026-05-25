@@ -13,10 +13,10 @@ class FakeUser extends Fake implements User {
     String? displayName = 'Fake User',
     String? email = 'fake@test.com',
     String? token = 'fake-token',
-  })  : _uid = uid,
-        _displayName = displayName,
-        _email = email,
-        _token = token;
+  }) : _uid = uid,
+       _displayName = displayName,
+       _email = email,
+       _token = token;
 
   @override
   String get uid => _uid;

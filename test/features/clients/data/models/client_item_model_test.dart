@@ -51,7 +51,12 @@ void main() {
       expect(model.age, allOf([equals(30)]));
       expect(model.about, allOf([equals('About')]));
       expect(model.registered, allOf([equals('2023-01-01')]));
-      expect(model.tags, allOf([equals(['tag1'])]));
+      expect(
+        model.tags,
+        allOf([
+          equals(['tag1']),
+        ]),
+      );
       expect(model.props, allOf([isA<List>()]));
     });
   });

@@ -3,6 +3,7 @@ import 'package:flutter_template/core/services/api_service.dart';
 import 'package:mocktail/mocktail.dart';
 
 class FakeApiRequest extends Fake implements ApiRequest {}
+
 class FakeStackTrace extends Fake implements StackTrace {}
 
 class ApiServiceMock extends Mock implements ApiService {

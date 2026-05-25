@@ -26,6 +26,17 @@ trigger: always_on
 - **DataSource Direto:** Teste o UseCase usando a implementação real do DataSource (injetando mocks no DataSource), em vez de mockar o Repository.
 - **Cenários Obrigatórios:** Sucesso, Erro Genérico, Offline, Timeout e Sessão Expirada.
 
+### DataSources
+- **Injeção de Mocks:** Use `ApiServiceMock` e `FirebaseCrashlyticsMock` configurados no `setUp`.
+- **Configuração de Retorno:** Use `apiServiceMock.setupCall(ApiResponse)` para definir o retorno HTTP stubbed.
+- **Asserções e Verificação:** Use `result.fold(...)` para validar o retorno do tipo `Either` e sempre use o `verify` do Mocktail para validar se a chamada foi feita com o endpoint correto e os parâmetros esperados.
+- **Cenários Obrigatórios:**
+  - Sucesso com mapeamento válido (`Right(Model)`).
+  - Erro de parser / JSON malformado ou nulo (`Left(null)` + registro de erro no Crashlytics).
+  - Timeout / SocketException da API (`Left(TimeoutFailure)`).
+  - Sessão expirada (`Left(SessionExpiredFailure)`).
+  - Erro genérico / Status code diferente de 200/201 (`Left(null)`).
+
 ### Blocs
 - **Template:** Use `blocTest` com `seed` (se necessário), `build`, `act`, `expect` e `verify`.
 - **Mocks:** Configure comportamentos no `build`, não no `setUp`.

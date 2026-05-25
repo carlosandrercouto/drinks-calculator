@@ -3,15 +3,9 @@ import 'package:mocktail/mocktail.dart';
 
 class FirebaseCrashlyticsMock extends Mock implements FirebaseCrashlytics {
   /// Configura comportamento padrão do mock
-  static void setupDefaults(FirebaseCrashlyticsMock mock) {
-    when(
-      () => mock.recordError(
-        any(),
-        any(),
-        fatal: any(named: 'fatal'),
-        reason: any(named: 'reason'),
-      ),
-    ).thenAnswer((_) async {});
+  void setupDefaults(FirebaseCrashlyticsMock mock) {
+    when(() => mock.recordError(any(), any())).thenAnswer((_) => Future.value());
+
     when(() => mock.setUserIdentifier(any())).thenAnswer((_) async {});
   }
 }

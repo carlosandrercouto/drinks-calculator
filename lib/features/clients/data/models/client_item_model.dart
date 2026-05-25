@@ -23,7 +23,7 @@ class ClientItemModel extends ClientItemEntity {
       guid: map['guid'] as String? ?? '',
       isActive: map['isActive'] as bool? ?? false,
       balance: map['balance'] as String? ?? '',
-      name: map['name'] as String? ?? '',
+      name: map['name'],
       picture: map['picture'] as String? ?? '',
       age: map['age'] as int? ?? 0,
       about: map['about'] as String? ?? '',

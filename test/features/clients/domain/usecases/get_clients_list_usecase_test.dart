@@ -7,7 +7,7 @@ import 'package:mocktail/mocktail.dart';
 
 class ClientsRepositoryMock extends Mock implements ClientsRepository {}
 
-main() {
+void main() {
   late GetClientsListUseCase useCase;
   late ClientsRepositoryMock repositoryMock;
 

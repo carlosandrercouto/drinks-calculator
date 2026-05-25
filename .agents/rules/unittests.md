@@ -23,8 +23,18 @@ trigger: always_on
 ## 3. Padrões por Tipo de Teste
 
 ### UseCases
-- **DataSource Direto:** Teste o UseCase usando a implementação real do DataSource (injetando mocks no DataSource), em vez de mockar o Repository.
-- **Cenários Obrigatórios:** Sucesso, Erro Genérico, Offline, Timeout e Sessão Expirada.
+- **Mock do Repositório:** Teste o UseCase mockando a interface do `Repository` correspondente usando o `Mocktail`. Como a lógica complexa (parser, HTTP, etc.) já está 100% coberta nos testes de `DataSource`, os testes do UseCase devem focar puramente em regras de fluxo.
+- **Cenários Básicos Obrigatórios:**
+  - **Sucesso (`Deve retornar sucesso`):** Configura o mock do repositório para retornar `Right(EntityMock)` e valida o resultado `Right`.
+  - **Falha (`Deve retornar erro`):** Configura o mock do repositório para retornar `Left(null)` ou a `Failure` apropriada e valida o resultado `Left`.
+
+### Entities
+- **Foco em Tipos:** O teste de Entity deve focar puramente na verificação de tipos de suas propriedades (assegurando o contrato de tipos da Entidade).
+- **Cenário Único (`Check type`):**
+  - A entidade de teste é instanciada e configurada com dados mockados fixos no `setUpAll`.
+  - Verifica se a classe é do tipo correto: `expect(entity, allOf([isA<SeuEntity>()]));`.
+  - Verifica o tipo exato de cada propriedade exposta (ex: `expect(entity.id, allOf([isA<String>()]));`).
+  - Verifica se `props` retorna uma lista: `expect(entity.props, allOf([isA<List>()]));`.
 
 ### DataSources
 - **Injeção de Mocks:** Use `ApiServiceMock` e `FirebaseCrashlyticsMock` configurados no `setUp`.
@@ -42,9 +52,13 @@ trigger: always_on
 - **Mocks:** Configure comportamentos no `build`, não no `setUp`.
 - **Verificação:** Use `verify(...).called(n)` e `verifyNoMoreInteractions(mock)`.
 
-### Models e Entities
-- **Models:** Teste `fromApi` com dados válidos e inválidos.
-- **Entities:** Use `HelpersTestUtils.testObjectEquality` para testar `Equatable` (props, ==, hashCode).
+### Models
+- **Foco em Mapeamento:** O teste de Model deve validar se o parsing de JSON/Map para o objeto Dart ocorre perfeitamente, garantindo tipos e valores corretos.
+- **Cenários Obrigatórios:**
+  - **Check type and if not null:** Garante que o Model herda da Entidade correspondente (`isA<SuaEntity>()`) e que todos os tipos de atributos e o `props` estão perfeitamente preservados após o parse.
+  - **Check returned data:** Valida se cada atributo do Model foi mapeado com o valor exato contido no JSON/Map de entrada.
+- **Fixtures:** Defina o mock JSON/Map diretamente como uma constante ou variável no arquivo de teste.
+- **Equality:** Use `HelpersTestUtils.testObjectEquality` para testar `Equatable` (props, ==, hashCode) em entities/models.
 - **Equality em Blocs:** Use `isA<State>()` no `expect` e verifique propriedades no `verify`.
 
 ## 4. Mocks

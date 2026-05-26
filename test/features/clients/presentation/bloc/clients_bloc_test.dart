@@ -11,8 +11,8 @@ import 'package:mocktail/mocktail.dart';
 class MockClientsRepository extends Mock implements ClientsRepository {}
 
 void main() {
-  late MockClientsRepository mockRepository;
   late ClientsBloc bloc;
+  late MockClientsRepository mockRepository;
 
   setUp(() {
     mockRepository = MockClientsRepository();
@@ -20,8 +20,8 @@ void main() {
   });
 
   tearDown(() {
-    reset(mockRepository);
     bloc.close();
+    reset(mockRepository);
   });
 
   group('ClientsBloc', () {
@@ -34,89 +34,94 @@ void main() {
       expect(bloc.state, isA<ClientsInitialState>());
     });
 
-    blocTest<ClientsBloc, ClientsState>(
-      'deve emitir [LoadingClientsListState, LoadedClientsListState] quando LoadClientsListEvent for chamado com sucesso',
-      build: () {
-        when(
-          () => mockRepository.getClientsList(),
-        ).thenAnswer((_) async => const Right(tClientsEntity));
-        return bloc;
-      },
-      act: (bloc) => bloc.add(const LoadClientsListEvent()),
-      expect: () => [
-        isA<LoadingClientsListState>(),
-        isA<LoadedClientsListState>(),
-      ],
-      verify: (bloc) {
-        verify(() => mockRepository.getClientsList()).called(1);
-        verifyNoMoreInteractions(mockRepository);
+    group('LoadClientsListEvent', () {
+      blocTest<ClientsBloc, ClientsState>(
+        'deve emitir [LoadingClientsListState, LoadedClientsListState] quando LoadClientsListEvent for chamado com sucesso',
+        setUp: () {
+          when(
+            () => mockRepository.getClientsList(),
+          ).thenAnswer((_) async => const Right(tClientsEntity));
+        },
+        build: () => bloc,
+        act: (bloc) => bloc.add(const LoadClientsListEvent()),
+        expect: () => [
+          isA<LoadingClientsListState>(),
+          isA<LoadedClientsListState>(),
+        ],
+        verify: (bloc) {
+          verify(() => mockRepository.getClientsList()).called(1);
+          verifyNoMoreInteractions(mockRepository);
 
-        final lastState = bloc.state as LoadedClientsListState;
-        expect(lastState.clientsEntity, equals(tClientsEntity));
-      },
-    );
+          final lastState = bloc.state as LoadedClientsListState;
+          expect(lastState.clientsEntity, equals(tClientsEntity));
+        },
+      );
 
-    blocTest<ClientsBloc, ClientsState>(
-      'deve emitir [LoadingClientsListState, ErrorLoadClientsListState] com timeout quando repositorio retornar TimeoutFailure',
-      build: () {
-        when(
-          () => mockRepository.getClientsList(),
-        ).thenAnswer((_) async => Left(TimeoutFailure()));
-        return bloc;
-      },
-      act: (bloc) => bloc.add(const LoadClientsListEvent()),
-      expect: () => [
-        isA<LoadingClientsListState>(),
-        isA<ErrorLoadClientsListState>(),
-      ],
-      verify: (bloc) {
-        verify(() => mockRepository.getClientsList()).called(1);
+      blocTest<ClientsBloc, ClientsState>(
+        'deve emitir [LoadingClientsListState, ErrorLoadClientsListState] com timeout quando repositorio retornar TimeoutFailure',
+        setUp: () {
+          when(
+            () => mockRepository.getClientsList(),
+          ).thenAnswer((_) async => Left(TimeoutFailure()));
+        },
+        build: () => bloc,
+        act: (bloc) => bloc.add(const LoadClientsListEvent()),
+        expect: () => [
+          isA<LoadingClientsListState>(),
+          isA<ErrorLoadClientsListState>(),
+        ],
+        verify: (bloc) {
+          verify(() => mockRepository.getClientsList()).called(1);
+          verifyNoMoreInteractions(mockRepository);
 
-        final lastState = bloc.state as ErrorLoadClientsListState;
-        expect(lastState.errorStateType, ErrorStateType.timeout);
-      },
-    );
+          final lastState = bloc.state as ErrorLoadClientsListState;
+          expect(lastState.errorStateType, equals(ErrorStateType.timeout));
+        },
+      );
 
-    blocTest<ClientsBloc, ClientsState>(
-      'deve emitir [LoadingClientsListState, ErrorLoadClientsListState] com sessionExpired quando repositorio retornar SessionExpiredFailure',
-      build: () {
-        when(
-          () => mockRepository.getClientsList(),
-        ).thenAnswer((_) async => Left(SessionExpiredFailure()));
-        return bloc;
-      },
-      act: (bloc) => bloc.add(const LoadClientsListEvent()),
-      expect: () => [
-        isA<LoadingClientsListState>(),
-        isA<ErrorLoadClientsListState>(),
-      ],
-      verify: (bloc) {
-        verify(() => mockRepository.getClientsList()).called(1);
+      blocTest<ClientsBloc, ClientsState>(
+        'deve emitir [LoadingClientsListState, ErrorLoadClientsListState] com sessionExpired quando repositorio retornar SessionExpiredFailure',
+        setUp: () {
+          when(
+            () => mockRepository.getClientsList(),
+          ).thenAnswer((_) async => Left(SessionExpiredFailure()));
+        },
+        build: () => bloc,
+        act: (bloc) => bloc.add(const LoadClientsListEvent()),
+        expect: () => [
+          isA<LoadingClientsListState>(),
+          isA<ErrorLoadClientsListState>(),
+        ],
+        verify: (bloc) {
+          verify(() => mockRepository.getClientsList()).called(1);
+          verifyNoMoreInteractions(mockRepository);
 
-        final lastState = bloc.state as ErrorLoadClientsListState;
-        expect(lastState.errorStateType, ErrorStateType.sessionExpired);
-      },
-    );
+          final lastState = bloc.state as ErrorLoadClientsListState;
+          expect(lastState.errorStateType, equals(ErrorStateType.sessionExpired));
+        },
+      );
 
-    blocTest<ClientsBloc, ClientsState>(
-      'deve emitir [LoadingClientsListState, ErrorLoadClientsListState] com genericError quando repositorio retornar outra Failure',
-      build: () {
-        when(() => mockRepository.getClientsList()).thenAnswer(
-          (_) async => const Left(null),
-        ); // null acts as generic error
-        return bloc;
-      },
-      act: (bloc) => bloc.add(const LoadClientsListEvent()),
-      expect: () => [
-        isA<LoadingClientsListState>(),
-        isA<ErrorLoadClientsListState>(),
-      ],
-      verify: (bloc) {
-        verify(() => mockRepository.getClientsList()).called(1);
+      blocTest<ClientsBloc, ClientsState>(
+        'deve emitir [LoadingClientsListState, ErrorLoadClientsListState] com genericError quando repositorio retornar outra Failure',
+        setUp: () {
+          when(() => mockRepository.getClientsList()).thenAnswer(
+            (_) async => const Left(null),
+          );
+        },
+        build: () => bloc,
+        act: (bloc) => bloc.add(const LoadClientsListEvent()),
+        expect: () => [
+          isA<LoadingClientsListState>(),
+          isA<ErrorLoadClientsListState>(),
+        ],
+        verify: (bloc) {
+          verify(() => mockRepository.getClientsList()).called(1);
+          verifyNoMoreInteractions(mockRepository);
 
-        final lastState = bloc.state as ErrorLoadClientsListState;
-        expect(lastState.errorStateType, ErrorStateType.genericError);
-      },
-    );
+          final lastState = bloc.state as ErrorLoadClientsListState;
+          expect(lastState.errorStateType, equals(ErrorStateType.genericError));
+        },
+      );
+    });
   });
 }

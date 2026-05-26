@@ -48,9 +48,15 @@ trigger: always_on
   - Erro genérico / Status code diferente de 200/201 (`Left(null)`).
 
 ### Blocs
-- **Template:** Use `blocTest` com `seed` (se necessário), `build`, `act`, `expect` e `verify`.
-- **Mocks:** Configure comportamentos no `build`, não no `setUp`.
-- **Verificação:** Use `verify(...).called(n)` e `verifyNoMoreInteractions(mock)`.
+- **Template:** Use `blocTest` com `build`, `act`, `expect` e `verify`.
+- **Mocks & Instanciação:** 
+  - Configure o comportamento dos mocks (ex: `when(...).thenAnswer(...)`) **dentro** do bloco `build`.
+  - **Sempre** retorne uma **nova instância** do BLoC no `build`, passando os mocks. Nunca instancie o BLoC no `setUp`, para garantir o isolamento estrito requerido pelo `bloc_test`.
+- **Asserções (Expect):**
+  - No bloco `expect`, valide **apenas** a sequência e o tipo dos estados usando `isA<SeuEstado>()`. Exemplo: `isA<LoadingState>(), isA<ErrorState>()`.
+- **Verificação (Verify):**
+  - Valide as chamadas aos mocks com `verify(...).called(n)` e finalize com `verifyNoMoreInteractions(mock)`.
+  - Recupere o último estado (`final lastState = bloc.state as SeuEstado;`) e valide as suas propriedades internas usando `expect(lastState.propriedade, equals(valor));`.
 
 ### Models
 - **Foco em Mapeamento:** O teste de Model deve validar se o parsing de JSON/Map para o objeto Dart ocorre perfeitamente, garantindo tipos e valores corretos.

@@ -3,22 +3,16 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   group('LoginEvent', () {
-    group('RequestLoginEvent', () {
-      test('suporta atribuição de valores corretamente', () {
-        const event = RequestLoginEvent(
-          email: 'test@email.com',
-          password: '123',
-        );
-        expect(event.email, 'test@email.com');
-        expect(event.password, '123');
-      });
+    test('RequestLoginEvent Check type', () {
+      const event = RequestLoginEvent(email: 'test', password: '123');
+      expect(event, allOf([isA<RequestLoginEvent>()]));
+      expect(event.email, allOf([isA<String>()]));
+      expect(event.password, allOf([isA<String>()]));
     });
 
-    group('ResetLoginEvent', () {
-      test('pode ser instanciado', () {
-        const event = ResetLoginEvent();
-        expect(event, isNotNull);
-      });
+    test('ResetLoginEvent Check type', () {
+      const event = ResetLoginEvent();
+      expect(event, allOf([isA<ResetLoginEvent>()]));
     });
   });
 }

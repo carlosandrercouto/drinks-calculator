@@ -3,11 +3,10 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   group('HomeEvent', () {
-    group('LoadHomeTransactionsEvent', () {
-      test('pode ser instanciado', () {
-        const event = LoadHomeTransactionsEvent();
-        expect(event, isNotNull);
-      });
+    test('LoadHomeTransactionsEvent Check type', () {
+      const event = LoadHomeTransactionsEvent();
+      expect(event, allOf([isA<LoadHomeTransactionsEvent>()]));
+      expect(event.props, allOf([isA<List>()]));
     });
   });
 }

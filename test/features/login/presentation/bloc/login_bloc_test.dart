@@ -8,49 +8,15 @@ import 'package:flutter_template/features/login/domain/entities/entities_export.
 import 'package:flutter_template/features/login/domain/repositories/login_repository.dart';
 import 'package:flutter_template/features/login/presentation/bloc/login_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mocktail/mocktail.dart';
 
 // ---------------------------------------------------------------------------
 // Mocks
 // ---------------------------------------------------------------------------
 
-class _MockLoginRepository implements LoginRepository {
-  Either<Failure?, UserLoginData>? result;
+class _MockLoginRepository extends Mock implements LoginRepository {}
 
-  @override
-  Future<Either<Failure?, UserLoginData>> postRequestLogin({
-    required String email,
-    required String password,
-  }) async => result ?? const Left(null);
-}
-
-class _MockSessionHelper implements SessionHelper {
-  UserLoginData? initializedData;
-
-  @override
-  void initUserLoginData({required UserLoginData userLoginData}) {
-    initializedData = userLoginData;
-  }
-
-  // Getters de SessionHelper que o mock não usa nos testes,
-  // mas devem estar presentes para satisfazer o contrato.
-  @override
-  UserLoginData get userLoginData => throw UnimplementedError();
-
-  @override
-  String get token => throw UnimplementedError();
-
-  @override
-  String get userId => throw UnimplementedError();
-
-  @override
-  String get userName => throw UnimplementedError();
-
-  @override
-  String get userEmail => throw UnimplementedError();
-
-  @override
-  bool get isAuthenticated => throw UnimplementedError();
-}
+class _MockSessionHelper extends Mock implements SessionHelper {}
 
 // ---------------------------------------------------------------------------
 // Constantes de teste
@@ -79,6 +45,11 @@ void main() {
     mockSessionHelper = _MockSessionHelper();
   });
 
+  tearDown(() {
+    reset(mockLoginRepository);
+    reset(mockSessionHelper);
+  });
+
   group('LoginBloc', () {
     test('estado inicial deve ser LoginInitialState', () {
       final bloc = LoginBloc(
@@ -92,7 +63,19 @@ void main() {
     blocTest<LoginBloc, LoginState>(
       'deve emitir [RequestingLoginState, RequestedLoginState] com sucesso',
       build: () {
-        mockLoginRepository.result = const Right(_tUserLoginData);
+        when(
+          () => mockLoginRepository.postRequestLogin(
+            email: _tEmail,
+            password: _tPassword,
+          ),
+        ).thenAnswer((_) async => const Right(_tUserLoginData));
+        
+        when(
+          () => mockSessionHelper.initUserLoginData(
+            userLoginData: _tUserLoginData,
+          ),
+        ).thenReturn(null);
+        
         return LoginBloc(
           loginRepository: mockLoginRepository,
           sessionHelper: mockSessionHelper,
@@ -103,22 +86,40 @@ void main() {
       ),
       expect: () => [
         isA<RequestingLoginState>(),
-        isA<RequestedLoginState>().having(
-          (s) => s.user,
-          'user',
-          _tUserLoginData,
-        ),
+        isA<RequestedLoginState>(),
       ],
-      verify: (_) {
-        expect(mockSessionHelper.initializedData?.token, 'abc');
-        expect(mockSessionHelper.initializedData?.userId, '1');
+      verify: (bloc) {
+        verify(
+          () => mockLoginRepository.postRequestLogin(
+            email: _tEmail,
+            password: _tPassword,
+          ),
+        ).called(1);
+        
+        verify(
+          () => mockSessionHelper.initUserLoginData(
+            userLoginData: _tUserLoginData,
+          ),
+        ).called(1);
+        
+        verifyNoMoreInteractions(mockLoginRepository);
+        verifyNoMoreInteractions(mockSessionHelper);
+
+        final lastState = bloc.state as RequestedLoginState;
+        expect(lastState.user, equals(_tUserLoginData));
       },
     );
 
     blocTest<LoginBloc, LoginState>(
       'deve emitir [RequestingLoginState, ErrorRequestLoginState] ao receber TimeoutFailure',
       build: () {
-        mockLoginRepository.result = Left(TimeoutFailure());
+        when(
+          () => mockLoginRepository.postRequestLogin(
+            email: _tEmail,
+            password: _tPassword,
+          ),
+        ).thenAnswer((_) async => Left(TimeoutFailure()));
+        
         return LoginBloc(
           loginRepository: mockLoginRepository,
           sessionHelper: mockSessionHelper,
@@ -129,18 +130,34 @@ void main() {
       ),
       expect: () => [
         isA<RequestingLoginState>(),
-        isA<ErrorRequestLoginState>().having(
-          (s) => s.errorStateMessage,
-          'message',
-          ErrorStateType.timeout.message,
-        ),
+        isA<ErrorRequestLoginState>(),
       ],
+      verify: (bloc) {
+        verify(
+          () => mockLoginRepository.postRequestLogin(
+            email: _tEmail,
+            password: _tPassword,
+          ),
+        ).called(1);
+        
+        verifyNoMoreInteractions(mockLoginRepository);
+        verifyNoMoreInteractions(mockSessionHelper);
+
+        final lastState = bloc.state as ErrorRequestLoginState;
+        expect(lastState.errorStateMessage, equals(ErrorStateType.timeout.message));
+      },
     );
 
     blocTest<LoginBloc, LoginState>(
       'deve emitir [RequestingLoginState, ErrorRequestLoginState] ao receber SessionExpiredFailure',
       build: () {
-        mockLoginRepository.result = Left(SessionExpiredFailure());
+        when(
+          () => mockLoginRepository.postRequestLogin(
+            email: _tEmail,
+            password: _tPassword,
+          ),
+        ).thenAnswer((_) async => Left(SessionExpiredFailure()));
+        
         return LoginBloc(
           loginRepository: mockLoginRepository,
           sessionHelper: mockSessionHelper,
@@ -151,18 +168,34 @@ void main() {
       ),
       expect: () => [
         isA<RequestingLoginState>(),
-        isA<ErrorRequestLoginState>().having(
-          (s) => s.errorStateMessage,
-          'message',
-          ErrorStateType.sessionExpired.message,
-        ),
+        isA<ErrorRequestLoginState>(),
       ],
+      verify: (bloc) {
+        verify(
+          () => mockLoginRepository.postRequestLogin(
+            email: _tEmail,
+            password: _tPassword,
+          ),
+        ).called(1);
+        
+        verifyNoMoreInteractions(mockLoginRepository);
+        verifyNoMoreInteractions(mockSessionHelper);
+
+        final lastState = bloc.state as ErrorRequestLoginState;
+        expect(lastState.errorStateMessage, equals(ErrorStateType.sessionExpired.message));
+      },
     );
 
     blocTest<LoginBloc, LoginState>(
       'deve emitir [RequestingLoginState, ErrorRequestLoginState] com Left(null) genérico',
       build: () {
-        mockLoginRepository.result = const Left(null);
+        when(
+          () => mockLoginRepository.postRequestLogin(
+            email: _tEmail,
+            password: _tPassword,
+          ),
+        ).thenAnswer((_) async => const Left(null));
+        
         return LoginBloc(
           loginRepository: mockLoginRepository,
           sessionHelper: mockSessionHelper,
@@ -173,27 +206,44 @@ void main() {
       ),
       expect: () => [
         isA<RequestingLoginState>(),
-        isA<ErrorRequestLoginState>().having(
-          (s) => s.errorStateMessage,
-          'message',
-          ErrorStateType.genericError.message,
-        ),
+        isA<ErrorRequestLoginState>(),
       ],
+      verify: (bloc) {
+        verify(
+          () => mockLoginRepository.postRequestLogin(
+            email: _tEmail,
+            password: _tPassword,
+          ),
+        ).called(1);
+        
+        verifyNoMoreInteractions(mockLoginRepository);
+        verifyNoMoreInteractions(mockSessionHelper);
+
+        final lastState = bloc.state as ErrorRequestLoginState;
+        expect(lastState.errorStateMessage, equals(ErrorStateType.genericError.message));
+      },
     );
 
     blocTest<LoginBloc, LoginState>(
-      'deve emitir [RequestingLoginState, ErrorRequestLoginState] '
-      'quando UserLoginData tiver um erro do tipo LoginErrorType',
+      'deve emitir [RequestingLoginState, ErrorRequestLoginState] quando UserLoginData tiver um erro do tipo LoginErrorType',
       build: () {
-        mockLoginRepository.result = const Right(
-          UserLoginData(
-            token: '',
-            userId: '',
-            name: '',
-            email: '',
-            error: LoginErrorType.invalidUserOrPassword,
+        when(
+          () => mockLoginRepository.postRequestLogin(
+            email: _tEmail,
+            password: _tPassword,
+          ),
+        ).thenAnswer(
+          (_) async => const Right(
+            UserLoginData(
+              token: '',
+              userId: '',
+              name: '',
+              email: '',
+              error: LoginErrorType.invalidUserOrPassword,
+            ),
           ),
         );
+        
         return LoginBloc(
           loginRepository: mockLoginRepository,
           sessionHelper: mockSessionHelper,
@@ -204,12 +254,22 @@ void main() {
       ),
       expect: () => [
         isA<RequestingLoginState>(),
-        isA<ErrorRequestLoginState>().having(
-          (s) => s.errorStateMessage,
-          'message',
-          LoginErrorType.invalidUserOrPassword.errorMessage,
-        ),
+        isA<ErrorRequestLoginState>(),
       ],
+      verify: (bloc) {
+        verify(
+          () => mockLoginRepository.postRequestLogin(
+            email: _tEmail,
+            password: _tPassword,
+          ),
+        ).called(1);
+        
+        verifyNoMoreInteractions(mockLoginRepository);
+        verifyNoMoreInteractions(mockSessionHelper);
+
+        final lastState = bloc.state as ErrorRequestLoginState;
+        expect(lastState.errorStateMessage, equals(LoginErrorType.invalidUserOrPassword.errorMessage));
+      },
     );
 
     blocTest<LoginBloc, LoginState>(

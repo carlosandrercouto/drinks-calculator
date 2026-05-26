@@ -89,7 +89,6 @@ class _LoginFormWidgetState extends State<LoginFormWidget> {
             inputAction: TextInputAction.next,
             validator: _validateEmail,
             onFieldSubmitted: (_) => FocusScope.of(context).requestFocus(_passwordFocus),
-            formatters: [FilteringTextInputFormatter.deny(RegExp(r'\s'))],
           ),
           const SizedBox(height: 16),
           _buildInputField(

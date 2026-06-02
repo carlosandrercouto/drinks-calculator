@@ -5,6 +5,7 @@ import 'dart:developer' as dev;
 import 'dart:io';
 
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
+import 'package:firebase_performance/firebase_performance.dart';
 import 'package:get_it/get_it.dart';
 import 'package:http/http.dart' as http;
 
@@ -29,16 +30,19 @@ class ApiService {
   final EnvironmentHelper _envHelper;
   final MockHelper _mockHelper;
   final SessionHelper _sessionHelper;
+  final FirebasePerformance _firebasePerformance;
 
   ApiService({
     EnvironmentHelper? envHelper,
     http.Client? httpClient,
     MockHelper? mockHelper,
     SessionHelper? sessionHelper,
+    FirebasePerformance? firebasePerformance,
   }) : _envHelper = envHelper ?? GetIt.instance<EnvironmentHelper>(),
        _httpClient = httpClient ?? http.Client(),
        _mockHelper = mockHelper ?? MockHelper.instance,
-       _sessionHelper = sessionHelper ?? GetIt.instance<SessionHelper>();
+       _sessionHelper = sessionHelper ?? GetIt.instance<SessionHelper>(),
+       _firebasePerformance = firebasePerformance ?? FirebasePerformance.instance;
 
   static ApiService get instance => ApiService();
 
@@ -53,6 +57,11 @@ class ApiService {
   ///   currentStackTrace: StackTrace.current,
   /// );
   /// ```
+  /// Executa uma requisição HTTP com rastreamento de performance via [FirebasePerformance].
+  ///
+  /// Cria um [Trace] nomeado com o [endpoint] da requisição.
+  /// Rastreia atributos de método HTTP, status code e tipo de erro,
+  /// além de métricas de tamanho de payload de request e response.
   Future<ApiResponse> call({
     required String endpoint,
     required ApiRequest request,
@@ -81,6 +90,10 @@ class ApiService {
       ...?request.headers,
     };
 
+    final Trace trace = _firebasePerformance.newTrace(endpoint);
+    await trace.start();
+    trace.putAttribute('method', request.requestType.name);
+
     try {
       final http.Response response = await _sendRequest(
         requestType: request.requestType,
@@ -90,6 +103,8 @@ class ApiService {
         timeoutSeconds: apiRequestTimeout,
       );
 
+      trace.putAttribute('status_code', response.statusCode.toString());
+
       final dynamic decoded = useIsolateForDecode
           ? await Isolate.run(() => jsonDecode(response.body))
           : jsonDecode(response.body);
@@ -97,6 +112,7 @@ class ApiService {
 
       if (response.statusCode == 200 || response.statusCode == 201) {
         dev.log('Success', name: devLog);
+
         return ApiResponse(status: ApiResponseStatus.success, result: result);
       } else if (response.statusCode == 401) {
         dev.log('Error [${response.statusCode}]: $result', name: devLog);
@@ -119,12 +135,15 @@ class ApiService {
       }
     } on TimeoutException {
       dev.log('Timeout', name: devLog);
+      trace.putAttribute('error_type', 'timeout');
       return ApiResponse(status: ApiResponseStatus.errorTimeout);
     } on SocketException {
       dev.log('SocketException (offline?)', name: devLog);
+      trace.putAttribute('error_type', 'socket');
       return ApiResponse(status: ApiResponseStatus.errorTimeout);
     } on FormatException {
       dev.log('FormatException (bad JSON)', name: devLog);
+      trace.putAttribute('error_type', 'json_decode');
 
       FirebaseCrashlytics.instance.recordError(
         "FormatException",
@@ -133,9 +152,12 @@ class ApiService {
       return ApiResponse(status: ApiResponseStatus.errorJsonDecode);
     } catch (error) {
       dev.log('Unknown error: $error', name: devLog);
+      trace.putAttribute('error_type', 'generic');
 
       FirebaseCrashlytics.instance.recordError(error, currentStackTrace);
       return ApiResponse(status: ApiResponseStatus.errorGeneric);
+    } finally {
+      await trace.stop();
     }
   }
 

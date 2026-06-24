@@ -19,7 +19,7 @@ void main() {
     test('RequestedLoginState Check type', () {
       const tUser = UserLoginData(token: '1', userId: '1', name: 'N', email: 'E');
       const state = RequestedLoginState(user: tUser);
-      
+
       expect(state, allOf([isA<RequestedLoginState>()]));
       expect(state.user, allOf([isA<UserLoginData>()]));
       expect(state.props, allOf([isA<List>()]));

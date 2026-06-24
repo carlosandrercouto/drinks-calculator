@@ -21,7 +21,7 @@ void main() {
       const tBalance = BalanceEntity(available: 1, incomes: 1, expenses: 1);
       const tHomeData = HomeDataEntity(balance: tBalance, transactionsList: []);
       final state = LoadedHomeTranactionsState(homeData: tHomeData);
-      
+
       expect(state, allOf([isA<LoadedHomeTranactionsState>()]));
       expect(state.homeData, allOf([isA<HomeDataEntity>()]));
       expect(state.props, allOf([isA<List>()]));

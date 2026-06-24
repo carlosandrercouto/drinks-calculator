@@ -38,8 +38,7 @@ void main() {
     blocTest<HomeBloc, HomeState>(
       'deve emitir [LoadingHomeTransactionsState, LoadedHomeTranactionsState] com sucesso',
       build: () {
-        when(() => mockHomeRepository.getHomeTransactonsData())
-            .thenAnswer((_) async => const Right(tHomeData));
+        when(() => mockHomeRepository.getHomeTransactonsData()).thenAnswer((_) async => const Right(tHomeData));
         return HomeBloc(homeRepository: mockHomeRepository);
       },
       act: (bloc) => bloc.add(const LoadHomeTransactionsEvent()),
@@ -59,8 +58,7 @@ void main() {
     blocTest<HomeBloc, HomeState>(
       'deve emitir [LoadingHomeTransactionsState, ErrorLoadHomeTransactionsState] ao receber TimeoutFailure',
       build: () {
-        when(() => mockHomeRepository.getHomeTransactonsData())
-            .thenAnswer((_) async => Left(TimeoutFailure()));
+        when(() => mockHomeRepository.getHomeTransactonsData()).thenAnswer((_) async => Left(TimeoutFailure()));
         return HomeBloc(homeRepository: mockHomeRepository);
       },
       act: (bloc) => bloc.add(const LoadHomeTransactionsEvent()),
@@ -80,8 +78,7 @@ void main() {
     blocTest<HomeBloc, HomeState>(
       'deve emitir [LoadingHomeTransactionsState, ErrorLoadHomeTransactionsState] ao receber SessionExpiredFailure',
       build: () {
-        when(() => mockHomeRepository.getHomeTransactonsData())
-            .thenAnswer((_) async => Left(SessionExpiredFailure()));
+        when(() => mockHomeRepository.getHomeTransactonsData()).thenAnswer((_) async => Left(SessionExpiredFailure()));
         return HomeBloc(homeRepository: mockHomeRepository);
       },
       act: (bloc) => bloc.add(const LoadHomeTransactionsEvent()),
@@ -101,8 +98,7 @@ void main() {
     blocTest<HomeBloc, HomeState>(
       'deve emitir [LoadingHomeTransactionsState, ErrorLoadHomeTransactionsState] em falha genérica',
       build: () {
-        when(() => mockHomeRepository.getHomeTransactonsData())
-            .thenAnswer((_) async => const Left(null));
+        when(() => mockHomeRepository.getHomeTransactonsData()).thenAnswer((_) async => const Left(null));
         return HomeBloc(homeRepository: mockHomeRepository);
       },
       act: (bloc) => bloc.add(const LoadHomeTransactionsEvent()),

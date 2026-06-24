@@ -69,13 +69,13 @@ void main() {
             password: _tPassword,
           ),
         ).thenAnswer((_) async => const Right(_tUserLoginData));
-        
+
         when(
           () => mockSessionHelper.initUserLoginData(
             userLoginData: _tUserLoginData,
           ),
         ).thenReturn(null);
-        
+
         return LoginBloc(
           loginRepository: mockLoginRepository,
           sessionHelper: mockSessionHelper,
@@ -95,13 +95,13 @@ void main() {
             password: _tPassword,
           ),
         ).called(1);
-        
+
         verify(
           () => mockSessionHelper.initUserLoginData(
             userLoginData: _tUserLoginData,
           ),
         ).called(1);
-        
+
         verifyNoMoreInteractions(mockLoginRepository);
         verifyNoMoreInteractions(mockSessionHelper);
 
@@ -119,7 +119,7 @@ void main() {
             password: _tPassword,
           ),
         ).thenAnswer((_) async => Left(TimeoutFailure()));
-        
+
         return LoginBloc(
           loginRepository: mockLoginRepository,
           sessionHelper: mockSessionHelper,
@@ -139,7 +139,7 @@ void main() {
             password: _tPassword,
           ),
         ).called(1);
-        
+
         verifyNoMoreInteractions(mockLoginRepository);
         verifyNoMoreInteractions(mockSessionHelper);
 
@@ -157,7 +157,7 @@ void main() {
             password: _tPassword,
           ),
         ).thenAnswer((_) async => Left(SessionExpiredFailure()));
-        
+
         return LoginBloc(
           loginRepository: mockLoginRepository,
           sessionHelper: mockSessionHelper,
@@ -177,7 +177,7 @@ void main() {
             password: _tPassword,
           ),
         ).called(1);
-        
+
         verifyNoMoreInteractions(mockLoginRepository);
         verifyNoMoreInteractions(mockSessionHelper);
 
@@ -195,7 +195,7 @@ void main() {
             password: _tPassword,
           ),
         ).thenAnswer((_) async => const Left(null));
-        
+
         return LoginBloc(
           loginRepository: mockLoginRepository,
           sessionHelper: mockSessionHelper,
@@ -215,7 +215,7 @@ void main() {
             password: _tPassword,
           ),
         ).called(1);
-        
+
         verifyNoMoreInteractions(mockLoginRepository);
         verifyNoMoreInteractions(mockSessionHelper);
 
@@ -243,7 +243,7 @@ void main() {
             ),
           ),
         );
-        
+
         return LoginBloc(
           loginRepository: mockLoginRepository,
           sessionHelper: mockSessionHelper,
@@ -263,7 +263,7 @@ void main() {
             password: _tPassword,
           ),
         ).called(1);
-        
+
         verifyNoMoreInteractions(mockLoginRepository);
         verifyNoMoreInteractions(mockSessionHelper);
 

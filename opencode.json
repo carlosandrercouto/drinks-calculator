@@ -1,7 +1,6 @@
 {
   "$schema": "https://opencode.ai/config.json",
   "instructions": [
-    ".agents/rules/vexp.md",
     ".agents/rules/general.md",
     ".agents/rules/unittests.md",
     ".agents/rules/documentation.md",

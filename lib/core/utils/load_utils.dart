@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_template/core/utils/snackbar_utils.dart';
+import 'package:drinks_calculator/core/utils/snackbar_utils.dart';
 
 class LoadUtils {
   /// Exemplo de uso:

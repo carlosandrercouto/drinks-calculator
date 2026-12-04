@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get_it/get_it.dart';
-import 'package:flutter_template/core/services/shared_preferences_service/shared_preferences_service.dart';
-import 'package:flutter_template/core/localization/app_localizations.dart';
+import 'package:drinks_calculator/core/services/shared_preferences_service/shared_preferences_service.dart';
+import 'package:drinks_calculator/core/localization/app_localizations.dart';
 
 /// Provider responsável por gerenciar o locale da aplicação.
 ///

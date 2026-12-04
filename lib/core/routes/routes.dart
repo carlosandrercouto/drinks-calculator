@@ -4,56 +4,52 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../features/home/presentation/bloc/home_bloc.dart';
-import '../../features/home/presentation/ui/screens/home_screen.dart';
-import '../../features/login/presentation/bloc/login_bloc.dart';
-import '../../features/login/presentation/ui/screens/login_screen.dart';
-import '../../features/clients/presentation/bloc/clients_bloc.dart';
-import '../../features/clients/presentation/ui/screens/clients_screen.dart';
+import '../../features/calculator/presentation/bloc/calculator_bloc.dart';
+import '../../features/calculator/presentation/ui/screens/comparison_result_screen.dart';
+import '../../features/settings/presentation/ui/screens/settings_screen.dart';
+import '../../features/settings/presentation/ui/screens/style_guide_screen.dart';
+import '../../features/shell/presentation/ui/screens/main_shell_screen.dart';
+import '../../features/table_counter/presentation/bloc/table_counter_bloc.dart';
 import 'routes_list.dart';
 
+/// Mapa de rotas nomeadas injetando os respectivos BLoCs na árvore de widgets.
 Map<String, dynamic> routes = <String, dynamic>{
-  // Feature Login
-  RoutesList.LoginScreen.routeName: (_) => BlocProvider(
-    create: (_) => LoginBloc(),
-    child: const LoginScreen(),
+  RoutesList.MainShellScreen.routeName: (_) => MultiBlocProvider(
+    providers: [
+      BlocProvider<CalculatorBloc>(create: (_) => CalculatorBloc()),
+      BlocProvider<TableCounterBloc>(create: (_) => TableCounterBloc()),
+    ],
+    child: const MainShellScreen(),
   ),
-
-  // Feature Home
-  RoutesList.HomeScreen.routeName: (_) => BlocProvider(
-    create: (_) => HomeBloc(),
-    child: const HomeScreen(),
-  ),
-
-  // Feature Clients
-  RoutesList.ClientsScreen.routeName: (_) => BlocProvider(
-    create: (_) => ClientsBloc(),
-    child: const ClientsScreen(),
-  ),
+  RoutesList.ComparisonResultScreen.routeName: (dynamic args) {
+    final safeArgs = args is ComparisonResultArgs
+        ? args
+        : const ComparisonResultArgs(categoryTitleKey: 'category_beer', ranking: []);
+    return ComparisonResultScreen(args: safeArgs);
+  },
+  RoutesList.SettingsScreen.routeName: (_) => const SettingsScreen(),
+  RoutesList.StyleGuideScreen.routeName: (_) => const StyleGuideScreen(),
 };
 
 List<String> routesRoutedByCupertino = [];
 List<String> animatedRoutes = [
-  RoutesList.LoginScreen.routeName,
-  RoutesList.HomeScreen.routeName,
+  RoutesList.MainShellScreen.routeName,
 ];
 
-Function router = (settings, screen) {
-  // Verifica se a rota possui animação customizada
+Function router = (RouteSettings settings, Widget screen) {
   if (animatedRoutes.contains(settings.name)) {
     return _buildAnimatedPageRoute(settings, screen);
   }
 
-  // Usa CupertinoPageRoute para rotas estilo iOS
   if (routesRoutedByCupertino.contains(settings.name)) {
     return _buildCupertinoPageRoute(settings, screen);
   }
 
-  // Padrão: MaterialPageRoute para the other routes
   return _buildMaterialPageRoute(settings, screen);
 };
 
-Route getRoute(RouteSettings settings) {
+/// Resolve um [RouteSettings] em uma [Route] válida ou tela de fallback.
+Route<dynamic> getRoute(RouteSettings settings) {
   if (routes.containsKey(settings.name)) {
     final routeName = settings.name;
 
@@ -63,12 +59,11 @@ Route getRoute(RouteSettings settings) {
       log('Route name is null or empty', name: 'Push routeName Error:');
     }
 
-    return router(settings, routes[settings.name](settings.arguments));
+    return router(settings, routes[settings.name](settings.arguments) as Widget) as Route<dynamic>;
   }
 
   log('Route ${settings.name} not found', name: 'Push routeName Error:');
 
-  // Rota de fallback padrão
   return _buildMaterialPageRoute(
     settings,
     const Scaffold(
@@ -79,36 +74,40 @@ Route getRoute(RouteSettings settings) {
   );
 }
 
-MaterialPageRoute _buildMaterialPageRoute(
+MaterialPageRoute<dynamic> _buildMaterialPageRoute(
   RouteSettings settings,
-  dynamic builder,
+  Widget builder,
 ) {
-  return MaterialPageRoute(settings: settings, builder: (context) => builder);
+  return MaterialPageRoute<dynamic>(
+    settings: settings,
+    builder: (_) => builder,
+  );
 }
 
-CupertinoPageRoute _buildCupertinoPageRoute(
+CupertinoPageRoute<dynamic> _buildCupertinoPageRoute(
   RouteSettings settings,
-  dynamic builder,
+  Widget builder,
 ) {
-  return CupertinoPageRoute(settings: settings, builder: (context) => builder);
+  return CupertinoPageRoute<dynamic>(
+    settings: settings,
+    builder: (_) => builder,
+  );
 }
 
-PageRouteBuilder _buildAnimatedPageRoute(
+PageRouteBuilder<dynamic> _buildAnimatedPageRoute(
   RouteSettings settings,
-  dynamic builder,
+  Widget builder,
 ) {
-  return PageRouteBuilder(
+  return PageRouteBuilder<dynamic>(
     settings: settings,
     pageBuilder: (context, animation, secondaryAnimation) => builder,
-    transitionDuration: const Duration(milliseconds: 700),
+    transitionDuration: const Duration(milliseconds: 350),
     transitionsBuilder: (context, animation, secondaryAnimation, child) {
-      var fadeAnimation = animation.drive(
-        Tween<double>(
-          begin: 0.0,
-          end: 1.0,
-        ).chain(CurveTween(curve: Curves.easeInOut)),
+      final fadeAnimation = animation.drive(
+        Tween<double>(begin: 0.0, end: 1.0).chain(
+          CurveTween(curve: Curves.easeInOut),
+        ),
       );
-
       return FadeTransition(opacity: fadeAnimation, child: child);
     },
   );

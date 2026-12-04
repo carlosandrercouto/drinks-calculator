@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get_it/get_it.dart';
-import 'package:flutter_template/core/services/shared_preferences_service/shared_preferences_service.dart';
-import 'package:flutter_template/core/enums/app_theme_type_enum.dart';
+import 'package:drinks_calculator/core/services/shared_preferences_service/shared_preferences_service.dart';
+import 'package:drinks_calculator/core/enums/app_theme_type_enum.dart';
 
 /// Provider responsável por gerenciar o tema da aplicação.
 ///

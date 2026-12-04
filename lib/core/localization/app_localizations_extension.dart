@@ -2,8 +2,8 @@ import 'package:flutter/widgets.dart';
 import 'package:provider/provider.dart';
 import 'package:get_it/get_it.dart';
 
-import 'package:flutter_template/core/localization/app_localizations.dart';
-import 'package:flutter_template/core/providers/locale_provider.dart';
+import 'package:drinks_calculator/core/localization/app_localizations.dart';
+import 'package:drinks_calculator/core/providers/locale_provider.dart';
 
 extension AppLocalizationsExtension on BuildContext {
   /// Traduz uma chave e faz o widget escutar mudanças de idioma automaticamente.

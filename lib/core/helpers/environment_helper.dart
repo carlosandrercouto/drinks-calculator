@@ -4,30 +4,19 @@ import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 /// Helper responsável pela leitura e disponibilização das variáveis de ambiente.
 ///
-/// Segue o padrão Singleton global:
-/// - Singleton acessível via [instance]
-/// - Inicializado uma única vez em [init], chamado no [main] antes do runApp
-/// - Expõe as variáveis via getters tipados
-///
 /// Arquivo de configuração: `.env` na raiz do projeto.
 class EnvironmentHelper {
   final DotEnv _dotEnv;
+
   EnvironmentHelper({DotEnv? dotEnv}) : _dotEnv = dotEnv ?? dotenv;
 
   late String _apiBaseUrl;
-  late bool _useMock;
 
   /// Inicializa o helper carregando o arquivo [envFile] (padrão: `.env`).
-  ///
-  /// Deve ser chamado no [main] antes do [runApp]:
-  /// ```dart
-  /// await EnvironmentHelper.instance.init();
-  /// ```
   Future<void> init({String? envFile, DotEnv? flutterDotEnv}) async {
     try {
       await _dotEnv.load(fileName: envFile ?? '.env');
       _apiBaseUrl = _getEnvData(fromKey: 'API_BASE_URL');
-      _useMock = _getEnvData(fromKey: 'USE_MOCK').toLowerCase() == 'true';
       dev.log('Successful', name: 'EnvironmentHelper: init');
     } catch (error, stackTrace) {
       dev.log('Error: ${error.toString()}', name: 'EnvironmentHelper: init');
@@ -35,14 +24,15 @@ class EnvironmentHelper {
     }
   }
 
-  /// URL base da API principal.
+  /// URL base da API principal (Mockoon local ou backend Express/Firebase).
   String get apiBaseUrl => _apiBaseUrl;
 
-  /// Quando [true], os datasources retornam dados mockados em vez de chamar a API.
-  bool get useMock => _useMock;
-
-  /// Indica se o ambiente é de desenvolvimento (URL contém "dev").
-  bool get isDevEnvironment => _apiBaseUrl.contains('dev');
+  /// Whether o ambiente é de desenvolvimento (`localhost`, `10.0.2.2`, `127.0.0.1` ou `dev`).
+  bool get isDevEnvironment =>
+      _apiBaseUrl.contains('dev') ||
+      _apiBaseUrl.contains('localhost') ||
+      _apiBaseUrl.contains('10.0.2.2') ||
+      _apiBaseUrl.contains('127.0.0.1');
 
   String _getEnvData({required String fromKey}) {
     String? result;

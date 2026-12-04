@@ -1,0 +1,178 @@
+{
+  "folders": [
+    {
+      "name": "Flutter App",
+      "path": "lib"
+    },
+    {
+      "name": "Tests",
+      "path": "test"
+    },
+    {
+      "name": "Assets",
+      "path": "assets"
+    },
+    {
+      "name": "Api Mocks",
+      "path": "mocks"
+    },
+    {
+      "name": "Root",
+      "path": "."
+    }
+  ],
+  "settings": {
+    "dart.flutterSdkPath": ".fvm/flutter_sdk",
+    "workbench.iconTheme": "material-icon-theme",
+    "material-icon-theme.folders.associations": {
+      "lib": "src",
+      "test": "test",
+      "android": "android",
+      "ios": "ios",
+      "assets": "resource",
+      "mocks": "mock",
+      "firebase": "firebase",
+      "docs": "docs"
+    },
+    "dart.lineLength": 80,
+    "dart.openDevTools": "flutter",
+    "dart.previewFlutterUiGuides": true,
+    "dart.previewFlutterUiGuidesCustomTracking": true,
+    "editor.formatOnSave": true,
+    "editor.codeActionsOnSave": {
+      "source.fixAll": "explicit",
+      "source.organizeImports": "explicit"
+    },
+    "explorer.fileNesting.enabled": true,
+    "explorer.fileNesting.patterns": {
+      "*.dart": "${capture}.g.dart, ${capture}.freezed.dart, ${capture}.mocks.dart",
+      "pubspec.yaml": "pubspec.lock, analysis_options.yaml, .fvmrc"
+    },
+    "files.exclude": {
+      "**/.dart_tool": true,
+      "**/build": true,
+      "lib": true,
+      "test": true,
+      "assets": true,
+      "mocks": true
+    },
+    "search.exclude": {
+      "**/.fvm": true,
+      "**/*.g.dart": true,
+      "**/*.freezed.dart": true
+    }
+  },
+  "launch": {
+    "version": "0.2.0",
+    "inputs": [
+      {
+        "id": "flutterBuildMode",
+        "type": "pickString",
+        "description": "Selecione o modo de build do Flutter",
+        "options": [
+          {
+            "label": "Debug (Hot Reload)",
+            "value": "debug"
+          },
+          {
+            "label": "Profile (Performance)",
+            "value": "profile"
+          },
+          {
+            "label": "Release (Produção)",
+            "value": "release"
+          }
+        ],
+        "default": "debug"
+      }
+    ],
+    "configurations": [
+      {
+        "name": "App: Escolher Modo de Build",
+        "request": "launch",
+        "type": "dart",
+        "cwd": "${workspaceFolder:Root}",
+        "program": "${workspaceFolder:Root}/lib/main.dart",
+        "flutterMode": "${input:flutterBuildMode}"
+      },
+      {
+        "name": "App: Debug",
+        "request": "launch",
+        "type": "dart",
+        "cwd": "${workspaceFolder:Root}",
+        "program": "${workspaceFolder:Root}/lib/main.dart",
+        "flutterMode": "debug"
+      },
+      {
+        "name": "App: Profile",
+        "request": "launch",
+        "type": "dart",
+        "cwd": "${workspaceFolder:Root}",
+        "program": "${workspaceFolder:Root}/lib/main.dart",
+        "flutterMode": "profile"
+      },
+      {
+        "name": "App: Release",
+        "request": "launch",
+        "type": "dart",
+        "cwd": "${workspaceFolder:Root}",
+        "program": "${workspaceFolder:Root}/lib/main.dart",
+        "flutterMode": "release"
+      },
+      {
+        "name": "Tests: All Unit & Widget Tests",
+        "request": "launch",
+        "type": "dart",
+        "cwd": "${workspaceFolder:Root}",
+        "program": "${workspaceFolder:Root}/test/"
+      }
+    ]
+  },
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "Flutter: Run Tests (Coverage)",
+        "type": "shell",
+        "command": "fvm flutter test --coverage",
+        "options": {
+          "cwd": "${workspaceFolder:Root}"
+        },
+        "group": {
+          "kind": "test",
+          "isDefault": true
+        },
+        "problemMatcher": []
+      },
+      {
+        "label": "Codegen: Build Runner (Build)",
+        "type": "shell",
+        "command": "fvm dart run build_runner build --delete-conflicting-outputs",
+        "options": {
+          "cwd": "${workspaceFolder:Root}"
+        },
+        "group": "build",
+        "problemMatcher": []
+      },
+      {
+        "label": "Codegen: Build Runner (Watch)",
+        "type": "shell",
+        "command": "fvm dart run build_runner watch --delete-conflicting-outputs",
+        "options": {
+          "cwd": "${workspaceFolder:Root}"
+        },
+        "isBackground": true,
+        "problemMatcher": []
+      }
+    ]
+  },
+  "extensions": {
+    "recommendations": [
+      "Dart-Code.dart-code",
+      "Dart-Code.flutter",
+      "FelixAngelov.bloc",
+      "usernamehw.errorlens",
+      "PKief.material-icon-theme"
+    ]
+  }
+}

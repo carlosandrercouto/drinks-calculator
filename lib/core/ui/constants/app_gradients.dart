@@ -1,41 +1,42 @@
 import 'package:flutter/material.dart';
+
 import 'app_colors.dart';
 
-/// Gradientes utilizados no app.
+/// Gradientes reutilizáveis alinhados ao Design System.
 class AppGradients {
   AppGradients._();
 
-  /// Gradiente primário (roxo para violeta).
+  /// Gradiente primário esmeralda.
   static const LinearGradient primary = LinearGradient(
     colors: [AppColors.primary, AppColors.primaryLight],
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
   );
 
-  /// Gradiente secundário (indigo para violeta).
+  /// Gradiente secundário âmbar.
   static const LinearGradient secondary = LinearGradient(
     colors: [AppColors.secondaryDark, AppColors.secondary],
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
   );
 
-  /// Gradiente de background para modo claro.
+  /// Gradiente de fundo para modo claro.
   static const LinearGradient backgroundLight = LinearGradient(
-    colors: [AppColors.backgroundLight, Color(0xFFEFF6FF)],
+    colors: [AppColors.backgroundLight, AppColors.surfaceLight],
     begin: Alignment.topCenter,
     end: Alignment.bottomCenter,
   );
 
-  /// Gradiente de background para modo escuro.
+  /// Gradiente de fundo para modo escuro.
   static const LinearGradient backgroundDark = LinearGradient(
-    colors: [AppColors.backgroundDark, Color(0xFF1E293B)],
+    colors: [AppColors.backgroundDark, AppColors.surfaceDark],
     begin: Alignment.topCenter,
     end: Alignment.bottomCenter,
   );
 
-  /// Gradiente de acento (cyan).
+  /// Gradiente de acento.
   static const LinearGradient accent = LinearGradient(
-    colors: [Color(0xFF06B6D4), AppColors.accent],
+    colors: [AppColors.primaryDark, AppColors.accent],
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
   );

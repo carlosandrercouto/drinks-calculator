@@ -4,7 +4,7 @@ import 'dart:ui';
 import 'package:flutter/services.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:get_it/get_it.dart';
-import 'package:flutter_template/core/services/shared_preferences_service/shared_preferences_service.dart';
+import 'package:drinks_calculator/core/services/shared_preferences_service/shared_preferences_service.dart';
 
 class AppLocalizations {
   Map<String, String> _localizedStrings = {};

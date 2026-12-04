@@ -1,4 +1,4 @@
-package com.carlos.dev.flutter_template
+package com.carlos.dev.drinks_calculator
 
 import io.flutter.embedding.android.FlutterActivity
 

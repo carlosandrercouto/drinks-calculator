@@ -58,7 +58,7 @@ trigger: always_on
 
 ## 8. Diversos
 - **Linhas:** Máximo de 120 caracteres. Use vírgulas para quebra de linha em funções longas.
-- **Git:** Nunca execute comandos git via terminal de agente.
+- **Git:** Somente comandos git de leitura (`git status`, `git diff`, `git log`, `git branch`, `git rev-parse`, `git merge-base`) são permitidos. Nunca execute `git commit`, `git push`, `git reset`, `git checkout` destrutivo, `git stash` ou alteração de branches sem autorização explícita do usuário.
 - **Warnings:** Use `ignore_for_file` apenas quando estritamente necessário.
 
 ---

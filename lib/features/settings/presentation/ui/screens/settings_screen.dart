@@ -7,6 +7,7 @@ import 'package:drinks_calculator/core/ui/constants/extension_colors_text.dart';
 import 'package:drinks_calculator/core/ui/widgets/locale_selector.dart';
 import 'package:drinks_calculator/core/ui/widgets/theme_selector_widget.dart';
 import 'package:drinks_calculator/core/utils/snackbar_utils.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:package_info_plus/package_info_plus.dart';
@@ -16,9 +17,13 @@ class SettingsScreen extends StatefulWidget {
   /// Loader opcional de versão do app para facilitar injeção em testes.
   final Future<String> Function()? versionLoader;
 
+  /// Sobrescreve o modo debug para exibir o Style Guide; usa [kDebugMode].
+  final bool? isDebugMode;
+
   const SettingsScreen({
     super.key,
     this.versionLoader,
+    this.isDebugMode,
   });
 
   @override
@@ -69,6 +74,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   Widget build(BuildContext context) {
     final textColors = Theme.of(context).extension<TextColors>();
     final bgColors = Theme.of(context).extension<BackgroundExtensionColors>();
+    final showStyleGuide = widget.isDebugMode ?? kDebugMode;
 
     return Scaffold(
       appBar: AppBar(
@@ -102,21 +108,23 @@ class _SettingsScreenState extends State<SettingsScreen> {
               ),
             ),
             const SizedBox(height: 16),
-            _SettingsSectionCard(
-              bgColors: bgColors,
-              child: ListTile(
-                leading: const Icon(Icons.palette_outlined, color: AppColors.primary),
-                title: Text(
-                  context.translate('view_style_guide'),
-                  style: AppStyles.semiBold16().copyWith(color: textColors?.general),
+            if (showStyleGuide) ...[
+              _SettingsSectionCard(
+                bgColors: bgColors,
+                child: ListTile(
+                  leading: const Icon(Icons.palette_outlined, color: AppColors.primary),
+                  title: Text(
+                    context.translate('view_style_guide'),
+                    style: AppStyles.semiBold16().copyWith(color: textColors?.general),
+                  ),
+                  trailing: Icon(Icons.chevron_right_rounded, color: textColors?.secondary),
+                  onTap: () {
+                    Navigator.of(context).pushNamed(RoutesList.StyleGuideScreen.routeName);
+                  },
                 ),
-                trailing: Icon(Icons.chevron_right_rounded, color: textColors?.secondary),
-                onTap: () {
-                  Navigator.of(context).pushNamed(RoutesList.StyleGuideScreen.routeName);
-                },
               ),
-            ),
-            const SizedBox(height: 16),
+              const SizedBox(height: 16),
+            ],
             _SettingsSectionCard(
               bgColors: bgColors,
               padding: const EdgeInsets.all(16),

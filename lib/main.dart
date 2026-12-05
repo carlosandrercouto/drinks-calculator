@@ -132,7 +132,6 @@ class DrinksCalculatorApp extends StatelessWidget {
 
     return MaterialApp(
       title: 'Calculadora de Bebidas',
-      debugShowCheckedModeBanner: false,
       locale: localeProvider.locale,
       supportedLocales: const [
         Locale('pt', 'BR'),

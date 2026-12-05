@@ -79,5 +79,6 @@
     "amount_per_person_label": "Valor por Pessoa:",
     "reset_table": "Resetar Mesa",
     "table_reset_success": "Mesa resetada com sucesso.",
+    "table_counter_zero_hint": "Adicione ao menos 1 item no +1 para calcular.",
     "route_not_found": "Rota não encontrada"
 }

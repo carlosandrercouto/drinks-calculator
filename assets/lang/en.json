@@ -79,5 +79,6 @@
     "amount_per_person_label": "Per Person:",
     "reset_table": "Reset Table",
     "table_reset_success": "Table reset successfully.",
+    "table_counter_zero_hint": "Add at least 1 item using +1 to calculate.",
     "route_not_found": "Route not found"
 }

@@ -56,3 +56,10 @@ fvm flutter analyze --fatal-infos --fatal-warnings
 fvm flutter test --coverage
 python3 .agents/skills/escrever-testes/scripts/coverage_report.py --html
 ```
+
+---
+
+## Licença
+
+Este projeto está licenciado sob a **Apache License 2.0**. Consulte o arquivo [LICENSE](LICENSE) para mais detalhes.
+

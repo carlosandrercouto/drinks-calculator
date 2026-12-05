@@ -82,9 +82,12 @@ class _CustomPackageCardWidgetState extends State<CustomPackageCardWidget> {
     final bgColors = Theme.of(context).extension<BackgroundExtensionColors>();
     final drinksColors = Theme.of(context).extension<DrinksThemeColors>();
     final isFilled = widget.input.isValidForCalculation;
+    final disableAnimations = MediaQuery.disableAnimationsOf(context);
     final titleSuffix = widget.customIndex > 1 ? ' #${widget.customIndex}' : '';
 
-    return Container(
+    return AnimatedContainer(
+      duration: disableAnimations ? Duration.zero : const Duration(milliseconds: 180),
+      curve: Curves.easeOutCubic,
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
       decoration: BoxDecoration(
         color: isFilled

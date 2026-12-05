@@ -27,6 +27,7 @@ class CircularDrinkCounterWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final textColors = Theme.of(context).extension<TextColors>();
     final bgColors = Theme.of(context).extension<BackgroundExtensionColors>();
+    final disableAnimations = MediaQuery.disableAnimationsOf(context);
     final progress = count == 0 ? 0.0 : ((count % 12) == 0 ? 1.0 : (count % 12) / 12.0);
 
     return Column(
@@ -38,22 +39,47 @@ class CircularDrinkCounterWidget extends StatelessWidget {
           child: Stack(
             alignment: Alignment.center,
             children: [
-              SizedBox(
-                width: 170,
-                height: 170,
-                child: CircularProgressIndicator(
-                  value: progress,
-                  strokeWidth: 10,
-                  backgroundColor: bgColors?.onSurface ?? AppColors.borderDark,
-                  valueColor: const AlwaysStoppedAnimation<Color>(AppColors.primary),
-                  strokeCap: StrokeCap.round,
-                ),
+              TweenAnimationBuilder<double>(
+                tween: Tween<double>(end: progress),
+                duration: disableAnimations ? Duration.zero : const Duration(milliseconds: 260),
+                curve: Curves.easeOutCubic,
+                builder: (context, animatedProgress, _) {
+                  return SizedBox(
+                    width: 170,
+                    height: 170,
+                    child: CircularProgressIndicator(
+                      value: animatedProgress,
+                      strokeWidth: 10,
+                      backgroundColor: bgColors?.onSurface ?? AppColors.borderDark,
+                      valueColor: const AlwaysStoppedAnimation<Color>(AppColors.primary),
+                      strokeCap: StrokeCap.round,
+                    ),
+                  );
+                },
               ),
-              Text(
-                count.toString(),
-                style: AppStyles.extraBold32().copyWith(
-                  fontSize: 46,
-                  color: textColors?.general,
+              AnimatedSwitcher(
+                duration: disableAnimations ? Duration.zero : const Duration(milliseconds: 160),
+                switchInCurve: Curves.easeOutCubic,
+                switchOutCurve: Curves.easeIn,
+                transitionBuilder: (child, animation) {
+                  if (disableAnimations) {
+                    return child;
+                  }
+                  return FadeTransition(
+                    opacity: animation,
+                    child: ScaleTransition(
+                      scale: Tween<double>(begin: 0.86, end: 1.0).animate(animation),
+                      child: child,
+                    ),
+                  );
+                },
+                child: Text(
+                  count.toString(),
+                  key: ValueKey<int>(count),
+                  style: AppStyles.extraBold32().copyWith(
+                    fontSize: 46,
+                    color: textColors?.general,
+                  ),
                 ),
               ),
             ],

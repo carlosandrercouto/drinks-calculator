@@ -54,9 +54,40 @@ class ComparisonResultScreen extends StatefulWidget {
   State<ComparisonResultScreen> createState() => _ComparisonResultScreenState();
 }
 
-class _ComparisonResultScreenState extends State<ComparisonResultScreen> {
+class _ComparisonResultScreenState extends State<ComparisonResultScreen> with SingleTickerProviderStateMixin {
   final GlobalKey _repaintBoundaryKey = GlobalKey();
+  late final AnimationController _entranceController;
+  bool _hasStartedEntrance = false;
   bool _isSharing = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _entranceController = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 380),
+    );
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final disableAnimations = MediaQuery.disableAnimationsOf(context);
+    if (disableAnimations) {
+      _entranceController.duration = Duration.zero;
+      _entranceController.value = 1.0;
+      _hasStartedEntrance = true;
+    } else if (!_hasStartedEntrance) {
+      _hasStartedEntrance = true;
+      _entranceController.forward();
+    }
+  }
+
+  @override
+  void dispose() {
+    _entranceController.dispose();
+    super.dispose();
+  }
 
   Future<Uint8List> _defaultCapturePng(GlobalKey key) async {
     final boundary = key.currentContext?.findRenderObject() as RenderRepaintBoundary?;
@@ -83,6 +114,11 @@ class _ComparisonResultScreenState extends State<ComparisonResultScreen> {
     final shareErrorMsg = context.translate('share_error', listen: false);
 
     try {
+      if (_entranceController.isAnimating || _entranceController.value < 1.0) {
+        _entranceController.value = 1.0;
+        await WidgetsBinding.instance.endOfFrame;
+      }
+
       final captureFn = widget.args.capturePngBytes ?? _defaultCapturePng;
       final Uint8List pngBytes = await captureFn(_repaintBoundaryKey);
       final caption = '$shareTitle — $categoryLabel';
@@ -162,17 +198,27 @@ class _ComparisonResultScreenState extends State<ComparisonResultScreen> {
                                   ),
                                 ),
                               ),
-                              BestOptionHighlightCardWidget(winner: ranking.first),
+                              _StaggeredRankingItem(
+                                animation: _entranceController,
+                                index: 0,
+                                child: BestOptionHighlightCardWidget(winner: ranking.first),
+                              ),
                               if (ranking.length > 1) ...[
                                 const SizedBox(height: 16),
-                                ...ranking
-                                    .skip(1)
-                                    .map(
-                                      (item) => Padding(
-                                        padding: const EdgeInsets.only(bottom: 10),
+                                ...List<Widget>.generate(
+                                  ranking.length - 1,
+                                  (i) {
+                                    final item = ranking[i + 1];
+                                    return Padding(
+                                      padding: const EdgeInsets.only(bottom: 10),
+                                      child: _StaggeredRankingItem(
+                                        animation: _entranceController,
+                                        index: i + 1,
                                         child: RankedOptionTileWidget(item: item),
                                       ),
-                                    ),
+                                    );
+                                  },
+                                ),
                               ],
                             ],
                           ),
@@ -201,6 +247,41 @@ class _ComparisonResultScreenState extends State<ComparisonResultScreen> {
                   ),
                 ],
               ),
+      ),
+    );
+  }
+}
+
+class _StaggeredRankingItem extends StatelessWidget {
+  final Animation<double> animation;
+  final int index;
+  final Widget child;
+
+  const _StaggeredRankingItem({
+    required this.animation,
+    required this.index,
+    required this.child,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final double begin = index == 0 ? 0.0 : (index * 0.08).clamp(0.0, 0.45);
+    final double end = index == 0 ? 0.60 : (begin + 0.55).clamp(0.0, 1.0);
+
+    final curved = CurvedAnimation(
+      parent: animation,
+      curve: Interval(begin, end, curve: Curves.easeOutCubic),
+    );
+    final slideAnimation = Tween<Offset>(
+      begin: const Offset(0.0, 0.05),
+      end: Offset.zero,
+    ).animate(curved);
+
+    return FadeTransition(
+      opacity: curved,
+      child: SlideTransition(
+        position: slideAnimation,
+        child: child,
       ),
     );
   }

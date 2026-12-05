@@ -1,6 +1,7 @@
 import 'package:drinks_calculator/core/providers/locale_provider.dart';
 import 'package:drinks_calculator/features/table_counter/presentation/bloc/table_counter_bloc.dart';
 import 'package:drinks_calculator/features/table_counter/presentation/ui/screens/table_counter_screen.dart';
+import 'package:drinks_calculator/features/table_counter/presentation/ui/widgets/circular_drink_counter_widget.dart';
 import 'package:drinks_calculator/features/table_counter/presentation/ui/widgets/table_summary_card_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -115,7 +116,7 @@ void main() {
 
         // Act CA-02: toca em +1 para incrementar para 1
         await tester.tap(find.text('+1'));
-        await tester.pump();
+        await tester.pumpAndSettle();
 
         // Assert CA-02: 1 * 450,00 + 10% = 495,00; por pessoa (4) = 123,75; orientação oculta
         expect(find.text('1'), findsOneWidget);
@@ -146,11 +147,11 @@ void main() {
 
         // Act: incrementa para 1 e depois decrementa para 0 via -1
         await tester.tap(find.text('+1'));
-        await tester.pump();
+        await tester.pumpAndSettle();
         expect(find.text('Adicione ao menos 1 item no +1 para calcular.'), findsNothing);
 
         await tester.tap(find.text('-1'));
-        await tester.pump();
+        await tester.pumpAndSettle();
 
         // Assert: orientação volta a ser exibida imediatamente
         expect(find.text('0'), findsOneWidget);
@@ -158,7 +159,7 @@ void main() {
 
         // Act: incrementa novamente para 1 e depois toca em Resetar Mesa
         await tester.tap(find.text('+1'));
-        await tester.pump();
+        await tester.pumpAndSettle();
         expect(find.text('Adicione ao menos 1 item no +1 para calcular.'), findsNothing);
 
         await tester.tap(find.text('Resetar Mesa'));
@@ -201,6 +202,83 @@ void main() {
         expect(find.text('Table Counter'), findsOneWidget);
         expect(find.text('Add at least 1 item using +1 to calculate.'), findsOneWidget);
         expect(find.byIcon(Icons.info_outline_rounded), findsOneWidget);
+      },
+    );
+
+    testWidgets(
+      'CA-06 e CA-07: deve animar escala tátil do botão +1 ao pressionar e respeitar disableAnimations',
+      (tester) async {
+        tester.view.physicalSize = const Size(430, 932);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(tester.view.reset);
+
+        await tester.pumpWidget(
+          WidgetTestPump.buildTestableApp(
+            child: BlocProvider<TableCounterBloc>(
+              create: (_) => TableCounterBloc(),
+              child: const TableCounterScreen(),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        final plusFinder = find.text('+1');
+        final gesture = await tester.startGesture(tester.getCenter(plusFinder));
+        await tester.pump();
+
+        final pressedScale = tester.widget<AnimatedScale>(
+          find.ancestor(of: plusFinder, matching: find.byType(AnimatedScale)),
+        );
+        expect(pressedScale.scale, 0.92);
+
+        await gesture.up();
+        await tester.pumpAndSettle();
+
+        final releasedScale = tester.widget<AnimatedScale>(
+          find.ancestor(of: plusFinder, matching: find.byType(AnimatedScale)),
+        );
+        expect(releasedScale.scale, 1.0);
+        expect(
+          find.descendant(
+            of: find.byType(CircularDrinkCounterWidget),
+            matching: find.text('1'),
+          ),
+          findsOneWidget,
+        );
+      },
+    );
+
+    testWidgets(
+      'CA-07: deve respeitar disableAnimations na tela do Contador de Mesa',
+      (tester) async {
+        tester.view.physicalSize = const Size(430, 932);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(tester.view.reset);
+
+        await tester.pumpWidget(
+          WidgetTestPump.buildTestableApp(
+            child: Builder(
+              builder: (context) => MediaQuery(
+                data: MediaQuery.of(context).copyWith(disableAnimations: true),
+                child: BlocProvider<TableCounterBloc>(
+                  create: (_) => TableCounterBloc(),
+                  child: const TableCounterScreen(),
+                ),
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('+1'));
+        await tester.pump();
+        expect(
+          find.descendant(
+            of: find.byType(CircularDrinkCounterWidget),
+            matching: find.text('1'),
+          ),
+          findsOneWidget,
+        );
+        expect(find.byIcon(Icons.info_outline_rounded), findsNothing);
       },
     );
   });

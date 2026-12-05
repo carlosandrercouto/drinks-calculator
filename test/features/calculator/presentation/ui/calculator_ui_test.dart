@@ -332,5 +332,146 @@ void main() {
         expect(capturedCaption, contains('Cerveja'));
       },
     );
+
+    testWidgets(
+      'CA-02 e CA-07: deve transicionar entre categorias SDUI respeitando disableAnimations',
+      (tester) async {
+        tester.view.physicalSize = const Size(430, 932);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(tester.view.reset);
+
+        when(
+          () => repositoryMock.getCategoriesIndex(forceRefresh: false),
+        ).thenAnswer((_) async => const Right(categoriesIndex));
+        when(
+          () => repositoryMock.getCategoryCatalog(
+            categoryId: 'beer',
+            forceRefresh: false,
+          ),
+        ).thenAnswer((_) async => const Right(beerCatalog));
+        when(
+          () => repositoryMock.getCategoryCatalog(
+            categoryId: 'soda',
+            forceRefresh: false,
+          ),
+        ).thenAnswer(
+          (_) async => const Right(
+            BeverageCategoryCatalogEntity(
+              categoryId: 'soda',
+              titleKey: 'category_soda',
+              order: 2,
+              allowCustomPackages: true,
+              defaultCustomSlots: 1,
+              packages: [
+                BeveragePackageEntity(
+                  id: 'soda_pet_2000',
+                  nameKey: 'pkg_soda_pet',
+                  volumeMl: 2000,
+                  iconKey: 'soda_pet_2000',
+                ),
+              ],
+            ),
+          ),
+        );
+
+        await tester.pumpWidget(
+          MediaQuery(
+            data: const MediaQueryData(disableAnimations: true),
+            child: WidgetTestPump.buildTestableApp(
+              child: BlocProvider<CalculatorBloc>(
+                create: (_) => CalculatorBloc(repository: repositoryMock),
+                child: const CalculatorScreen(),
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        expect(find.text('Litrão 1000 ml'), findsOneWidget);
+
+        await tester.tap(find.text('Refrigerante'));
+        await tester.pumpAndSettle();
+
+        expect(find.text('Pet 2000 ml'), findsOneWidget);
+        expect(find.text('Litrão 1000 ml'), findsNothing);
+      },
+    );
+
+    testWidgets(
+      'CA-04 e CA-07: ComparisonResultScreen deve capturar PNG mesmo durante a entrada escalonada e com disableAnimations',
+      (tester) async {
+        Uint8List? capturedBytes;
+
+        final args = ComparisonResultArgs(
+          categoryTitleKey: 'category_beer',
+          ranking: const [
+            ComparisonResultItemEntity(
+              id: 'beer_litrao_1000',
+              nameKey: 'pkg_beer_litrao',
+              iconKey: 'beer_litrao',
+              volumeMl: 1000,
+              multiplier: 1,
+              totalPrice: 8.0,
+              totalVolumeMl: 1000,
+              pricePerMl: 0.008,
+              pricePerLiter: 8.0,
+              percentageMore: 0.0,
+              isCheapest: true,
+              rankPosition: 1,
+              isCustom: false,
+            ),
+            ComparisonResultItemEntity(
+              id: 'beer_garrafa_600',
+              nameKey: 'pkg_beer_garrafa',
+              iconKey: 'beer_garrafa',
+              volumeMl: 600,
+              multiplier: 1,
+              totalPrice: 6.0,
+              totalVolumeMl: 600,
+              pricePerMl: 0.01,
+              pricePerLiter: 10.0,
+              percentageMore: 25.0,
+              isCheapest: false,
+              rankPosition: 2,
+              isCustom: false,
+            ),
+          ],
+          capturePngBytes: (key) async {
+            expect(key.currentContext, isNotNull);
+            return Uint8List.fromList(const [137, 80, 78, 71]);
+          },
+          onSharePngBytes: (bytes, caption) async {
+            capturedBytes = bytes;
+          },
+        );
+
+        // Dispara compartilhamento logo no início da animação de entrada (50ms < 380ms)
+        await tester.pumpWidget(
+          WidgetTestPump.buildTestableApp(
+            child: ComparisonResultScreen(args: args),
+          ),
+        );
+        await tester.pump(const Duration(milliseconds: 50));
+
+        await tester.tap(find.text('Compartilhar Resultado'));
+        await tester.pumpAndSettle();
+
+        expect(capturedBytes, isNotNull);
+        expect(capturedBytes!.isNotEmpty, isTrue);
+
+        // Valida abertura com disableAnimations: true
+        await tester.pumpWidget(
+          MediaQuery(
+            data: const MediaQueryData(disableAnimations: true),
+            child: WidgetTestPump.buildTestableApp(
+              child: ComparisonResultScreen(args: args),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(find.text('Mais barato'), findsOneWidget);
+        expect(find.text('+25,00%'), findsOneWidget);
+      },
+    );
   });
 }

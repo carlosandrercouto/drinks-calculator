@@ -34,6 +34,8 @@ Map<String, dynamic> routes = <String, dynamic>{
 List<String> routesRoutedByCupertino = [];
 List<String> animatedRoutes = [
   RoutesList.MainShellScreen.routeName,
+  RoutesList.ComparisonResultScreen.routeName,
+  RoutesList.SettingsScreen.routeName,
 ];
 
 Function router = (RouteSettings settings, Widget screen) {
@@ -101,14 +103,31 @@ PageRouteBuilder<dynamic> _buildAnimatedPageRoute(
   return PageRouteBuilder<dynamic>(
     settings: settings,
     pageBuilder: (context, animation, secondaryAnimation) => builder,
-    transitionDuration: const Duration(milliseconds: 350),
+    transitionDuration: const Duration(milliseconds: 280),
+    reverseTransitionDuration: const Duration(milliseconds: 220),
     transitionsBuilder: (context, animation, secondaryAnimation, child) {
-      final fadeAnimation = animation.drive(
-        Tween<double>(begin: 0.0, end: 1.0).chain(
-          CurveTween(curve: Curves.easeInOut),
+      if (MediaQuery.disableAnimationsOf(context)) {
+        return child;
+      }
+
+      final curvedAnimation = CurvedAnimation(
+        parent: animation,
+        curve: Curves.easeOutCubic,
+        reverseCurve: Curves.easeInCubic,
+      );
+      final fadeAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(curvedAnimation);
+      final slideAnimation = Tween<Offset>(
+        begin: const Offset(0.06, 0.0),
+        end: Offset.zero,
+      ).animate(curvedAnimation);
+
+      return FadeTransition(
+        opacity: fadeAnimation,
+        child: SlideTransition(
+          position: slideAnimation,
+          child: child,
         ),
       );
-      return FadeTransition(opacity: fadeAnimation, child: child);
     },
   );
 }

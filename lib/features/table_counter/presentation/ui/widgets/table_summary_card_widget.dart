@@ -23,6 +23,7 @@ class TableSummaryCardWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final textColors = Theme.of(context).extension<TextColors>();
     final drinksColors = Theme.of(context).extension<DrinksThemeColors>();
+    final disableAnimations = MediaQuery.disableAnimationsOf(context);
 
     return Container(
       width: double.infinity,
@@ -68,12 +69,41 @@ class TableSummaryCardWidget extends StatelessWidget {
               ],
             ),
           ),
-          if (table.count == 0) ...[
-            const SizedBox(height: 12),
-            const _ZeroCountHintBanner(),
-          ],
+          if (disableAnimations)
+            table.count == 0
+                ? const _ZeroCountHintSection(key: ValueKey<String>('zero_hint'))
+                : const SizedBox.shrink(key: ValueKey<String>('empty_hint'))
+          else
+            AnimatedSize(
+              duration: const Duration(milliseconds: 220),
+              curve: Curves.easeInOut,
+              alignment: Alignment.topCenter,
+              child: AnimatedSwitcher(
+                duration: const Duration(milliseconds: 180),
+                switchInCurve: Curves.easeOutCubic,
+                switchOutCurve: Curves.easeIn,
+                child: table.count == 0
+                    ? const _ZeroCountHintSection(key: ValueKey<String>('zero_hint'))
+                    : const SizedBox.shrink(key: ValueKey<String>('empty_hint')),
+              ),
+            ),
         ],
       ),
+    );
+  }
+}
+
+class _ZeroCountHintSection extends StatelessWidget {
+  const _ZeroCountHintSection({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return const Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        SizedBox(height: 12),
+        _ZeroCountHintBanner(),
+      ],
     );
   }
 }

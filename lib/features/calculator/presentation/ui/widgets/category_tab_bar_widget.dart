@@ -29,6 +29,7 @@ class CategoryTabBarWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final textColors = Theme.of(context).extension<TextColors>();
     final bgColors = Theme.of(context).extension<BackgroundExtensionColors>();
+    final disableAnimations = MediaQuery.disableAnimationsOf(context);
 
     return Container(
       decoration: BoxDecoration(
@@ -62,7 +63,8 @@ class CategoryTabBarWidget extends StatelessWidget {
                       ),
                       const SizedBox(height: 10),
                       AnimatedContainer(
-                        duration: const Duration(milliseconds: 180),
+                        duration: disableAnimations ? Duration.zero : const Duration(milliseconds: 200),
+                        curve: Curves.easeOutCubic,
                         height: 3,
                         width: isSelected ? 40 : 0,
                         decoration: BoxDecoration(

@@ -117,6 +117,8 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
                 );
               }
 
+              final disableAnimations = MediaQuery.disableAnimationsOf(context);
+
               return Column(
                 children: [
                   CategoryTabBarWidget(
@@ -128,9 +130,31 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
                     },
                   ),
                   Expanded(
-                    child: _CategoryBodyContent(
-                      viewData: viewData,
-                      bloc: _calculatorBloc,
+                    child: AnimatedSwitcher(
+                      duration: disableAnimations ? Duration.zero : const Duration(milliseconds: 220),
+                      reverseDuration: disableAnimations ? Duration.zero : const Duration(milliseconds: 160),
+                      switchInCurve: Curves.easeOutCubic,
+                      switchOutCurve: Curves.easeIn,
+                      transitionBuilder: (child, animation) {
+                        if (disableAnimations) {
+                          return child;
+                        }
+                        return FadeTransition(
+                          opacity: animation,
+                          child: SlideTransition(
+                            position: Tween<Offset>(
+                              begin: const Offset(0, 0.025),
+                              end: Offset.zero,
+                            ).animate(animation),
+                            child: child,
+                          ),
+                        );
+                      },
+                      child: _CategoryBodyContent(
+                        key: ValueKey<String>(viewData.selectedCategoryId),
+                        viewData: viewData,
+                        bloc: _calculatorBloc,
+                      ),
                     ),
                   ),
                   if (!viewData.isSelectedCategoryLoading && viewData.selectedCategoryError == null)
@@ -153,6 +177,7 @@ class _CategoryBodyContent extends StatelessWidget {
   final CalculatorBloc bloc;
 
   const _CategoryBodyContent({
+    super.key,
     required this.viewData,
     required this.bloc,
   });
@@ -216,7 +241,11 @@ class _CategoryBodyContent extends StatelessWidget {
               ),
             ),
           ),
-        ..._buildCustomCards(customSlots, categoryId),
+        _CustomPackageSlotsSection(
+          customSlots: customSlots,
+          categoryId: categoryId,
+          bloc: bloc,
+        ),
         const SizedBox(height: 6),
         AppGhostButton(
           label: context.translate('add_custom_package'),
@@ -226,55 +255,97 @@ class _CategoryBodyContent extends StatelessWidget {
       ],
     );
   }
+}
 
-  List<Widget> _buildCustomCards(
-    List<PackageInputEntity> customSlots,
-    String categoryId,
-  ) {
-    final widgets = <Widget>[];
-    for (var i = 0; i < customSlots.length; i++) {
-      final slot = customSlots[i];
-      widgets.add(
-        Padding(
+class _CustomPackageSlotsSection extends StatelessWidget {
+  final List<PackageInputEntity> customSlots;
+  final String categoryId;
+  final CalculatorBloc bloc;
+
+  const _CustomPackageSlotsSection({
+    required this.customSlots,
+    required this.categoryId,
+    required this.bloc,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: List<Widget>.generate(customSlots.length, (i) {
+        final slot = customSlots[i];
+        return Padding(
           padding: const EdgeInsets.only(bottom: 10),
-          child: CustomPackageCardWidget(
-            key: ValueKey(slot.id),
-            input: slot,
-            customIndex: i + 1,
-            onVolumeChanged: (volume) => bloc.add(
-              UpdateCustomPackageVolumeEvent(
-                categoryId: categoryId,
-                itemId: slot.id,
-                volumeMl: volume,
+          child: _AnimatedSlotEntry(
+            key: ValueKey<String>(slot.id),
+            child: CustomPackageCardWidget(
+              key: ValueKey(slot.id),
+              input: slot,
+              customIndex: i + 1,
+              onVolumeChanged: (volume) => bloc.add(
+                UpdateCustomPackageVolumeEvent(
+                  categoryId: categoryId,
+                  itemId: slot.id,
+                  volumeMl: volume,
+                ),
               ),
-            ),
-            onPriceChanged: (price) => bloc.add(
-              UpdatePackagePriceEvent(
-                categoryId: categoryId,
-                itemId: slot.id,
-                price: price,
+              onPriceChanged: (price) => bloc.add(
+                UpdatePackagePriceEvent(
+                  categoryId: categoryId,
+                  itemId: slot.id,
+                  price: price,
+                ),
               ),
-            ),
-            onMultiplierChanged: (multiplier) => bloc.add(
-              UpdatePackageMultiplierEvent(
-                categoryId: categoryId,
-                itemId: slot.id,
-                multiplier: multiplier,
+              onMultiplierChanged: (multiplier) => bloc.add(
+                UpdatePackageMultiplierEvent(
+                  categoryId: categoryId,
+                  itemId: slot.id,
+                  multiplier: multiplier,
+                ),
               ),
+              onRemove: slot.isRemovable
+                  ? () => bloc.add(
+                      RemoveCustomPackageSlotEvent(
+                        categoryId: categoryId,
+                        itemId: slot.id,
+                      ),
+                    )
+                  : null,
             ),
-            onRemove: slot.isRemovable
-                ? () => bloc.add(
-                    RemoveCustomPackageSlotEvent(
-                      categoryId: categoryId,
-                      itemId: slot.id,
-                    ),
-                  )
-                : null,
           ),
-        ),
-      );
-    }
-    return widgets;
+        );
+      }),
+    );
+  }
+}
+
+class _AnimatedSlotEntry extends StatelessWidget {
+  final Widget child;
+
+  const _AnimatedSlotEntry({
+    super.key,
+    required this.child,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final disableAnimations = MediaQuery.disableAnimationsOf(context);
+    final duration = disableAnimations ? Duration.zero : const Duration(milliseconds: 200);
+
+    return TweenAnimationBuilder<double>(
+      tween: Tween<double>(begin: 0.0, end: 1.0),
+      duration: duration,
+      curve: Curves.easeOutCubic,
+      builder: (context, value, child) {
+        return Opacity(
+          opacity: value,
+          child: Transform.translate(
+            offset: Offset(0, (1.0 - value) * 8.0),
+            child: child,
+          ),
+        );
+      },
+      child: child,
+    );
   }
 }
 

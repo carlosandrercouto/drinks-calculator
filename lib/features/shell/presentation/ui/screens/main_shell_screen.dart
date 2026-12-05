@@ -21,10 +21,20 @@ class _MainShellScreenState extends State<MainShellScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final disableAnimations = MediaQuery.disableAnimationsOf(context);
+    final duration = disableAnimations ? Duration.zero : const Duration(milliseconds: 200);
+
     return Scaffold(
-      body: IndexedStack(
-        index: _selectedIndex,
-        children: _tabs,
+      body: Stack(
+        fit: StackFit.expand,
+        children: List<Widget>.generate(
+          _tabs.length,
+          (index) => _AnimatedShellTab(
+            isSelected: index == _selectedIndex,
+            duration: duration,
+            child: _tabs[index],
+          ),
+        ),
       ),
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _selectedIndex,
@@ -44,6 +54,39 @@ class _MainShellScreenState extends State<MainShellScreen> {
             label: context.translate('nav_table_counter'),
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _AnimatedShellTab extends StatelessWidget {
+  final bool isSelected;
+  final Duration duration;
+  final Widget child;
+
+  const _AnimatedShellTab({
+    required this.isSelected,
+    required this.duration,
+    required this.child,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return IgnorePointer(
+      ignoring: !isSelected,
+      child: ExcludeSemantics(
+        excluding: !isSelected,
+        child: AnimatedOpacity(
+          opacity: isSelected ? 1.0 : 0.0,
+          duration: duration,
+          curve: Curves.easeOutCubic,
+          child: AnimatedSlide(
+            offset: isSelected ? Offset.zero : const Offset(0, 0.015),
+            duration: duration,
+            curve: Curves.easeOutCubic,
+            child: child,
+          ),
+        ),
       ),
     );
   }

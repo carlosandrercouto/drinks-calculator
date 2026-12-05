@@ -16,9 +16,9 @@ Estas regras aplicam-se ao repositório `flutter_template` (Flutter `3.41.6` via
   - **Presentation (`presentation/`):** `Bloc`/`Event`/`State` (base `State` com `identityHashCode(this)` em `props` para garantir unicidade) e `ui/{screens,widgets}` declarativas ("UI burra").
 - Quebre widgets grandes em classes privadas ou widgets reutilizáveis (`StatelessWidget` preferencialmente) em vez de métodos auxiliares `_build...` retornando `Widget`.
 - Use `const` sempre que possível para otimizar rebuilds.
-- Null-safety estrito: evite o operador `!` (bang) em dados externos ou assíncronos; no parsing `fromMap`, faça coerções seguras (ex.: `(map['campo'] as num?)?.toDouble() ?? 0.0`).
+- Null-safety estrito: evite o operador `!` (bang) em dados externos ou assíncronos. Nos `Models` (`fromMap`), **confie no response do contrato**: faça casts diretos para campos obrigatórios (ex.: `map['campo'] as String`, `(map['valor'] as num).toInt()`), usando fallback (`(map['opcional'] as bool?) ?? false`) apenas em campos explicitamente opcionais, e **nunca adicione `throw` manual** dentro de `fromMap` — qualquer erro de tipo/contrato deve subir naturalmente para o `try-catch` do `DataSource`.
 - Trate explicitamente erros de API via `ApiResponseStatus` (`success`, `errorTimeout`, `errorSessionExpired`, `errorGeneric`) mapeados para `TimeoutFailure`, `SessionExpiredFailure`, `ServerFailure` ou `Left(null)` com registro no `FirebaseCrashlytics` e `dart:developer` `log()`.
-- Quando existir contrato verificado em `docs/tasks/<TASK-ID>/01b-api-contract.md`, implemente `Models`/`fromMap` respeitando estritamente as chaves reais, anulabilidade e coerções numéricas, sem inventar campos, e use as fixtures sanitizadas nos testes unitários.
+- Quando existir contrato verificado em `docs/tasks/<TASK-ID>/01b-api-contract.md`, implemente `Models`/`fromMap` respeitando estritamente as chaves reais e a anulabilidade do contrato, sem inventar campos ou fallbacks defensivos desnecessários, e use as fixtures sanitizadas nos testes unitários.
 - Mantenha arquivos de export barrel (`entities_export.dart`, `models_export.dart`, `usecases_export.dart`, `widgets_export.dart`) apenas nas pastas padronizadas.
 
 ## 3. UI e Design System

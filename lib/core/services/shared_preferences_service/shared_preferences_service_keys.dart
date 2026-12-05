@@ -8,9 +8,6 @@ enum SharedPreferencesServiceKeys {
   /// O tema corrente selecionado na aplicação.
   currentTheme('currentTheme'),
 
-  /// Cache do índice de categorias SDUI.
-  sduiCategoriesIndex('sdui_categories_index'),
-
   /// Estado persistido do Contador de Mesa.
   tableCounterState('table_counter_state');
 

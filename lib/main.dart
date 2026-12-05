@@ -7,6 +7,7 @@ import 'package:drinks_calculator/core/providers/locale_provider.dart';
 import 'package:drinks_calculator/core/providers/theme_provider.dart';
 import 'package:drinks_calculator/core/routes/routes.dart';
 import 'package:drinks_calculator/core/routes/routes_list.dart';
+import 'package:drinks_calculator/core/services/hive_cache_service/hive_cache_service.dart';
 import 'package:drinks_calculator/core/services/secure_storage_service/secure_storage_service.dart';
 import 'package:drinks_calculator/core/services/shared_preferences_service/shared_preferences_service.dart';
 import 'package:drinks_calculator/core/ui/constants/app_themes.dart';
@@ -52,6 +53,12 @@ void main() async {
           return sharedPreferencesService;
         });
 
+        getIt.registerSingletonAsync<HiveCacheService>(() async {
+          final hiveCacheService = HiveCacheService();
+          await hiveCacheService.init();
+          return hiveCacheService;
+        });
+
         getIt.registerSingletonAsync<AppLocalizations>(
           () async {
             final localization = AppLocalizations();
@@ -88,6 +95,7 @@ void main() async {
 
       await Future.wait([
         getIt.isReady<EnvironmentHelper>(),
+        getIt.isReady<HiveCacheService>(),
         getIt.isReady<AppLocalizations>(),
         getIt.isReady<LocaleProvider>(),
         getIt.isReady<ThemeProvider>(),

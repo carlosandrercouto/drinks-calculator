@@ -1,4 +1,4 @@
-import 'package:flutter_template/core/errors/failure.dart';
+import 'package:drinks_calculator/core/errors/failure.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 class TestFailure extends Failure {

@@ -1,4 +1,4 @@
-import 'package:flutter_template/core/enums/app_theme_type_enum.dart';
+import 'package:drinks_calculator/core/enums/app_theme_type_enum.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

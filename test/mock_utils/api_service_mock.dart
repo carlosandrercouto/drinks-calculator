@@ -1,5 +1,5 @@
-import 'package:flutter_template/core/entities/api_response.dart';
-import 'package:flutter_template/core/services/api_service.dart';
+import 'package:drinks_calculator/core/entities/api_response.dart';
+import 'package:drinks_calculator/core/services/api_service.dart';
 import 'package:mocktail/mocktail.dart';
 
 class FakeApiRequest extends Fake implements ApiRequest {}

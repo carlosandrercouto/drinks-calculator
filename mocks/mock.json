@@ -1,0 +1,369 @@
+{
+  "uuid": "7e676fad-0959-59a9-884e-260670a949ed",
+  "lastMigration": 33,
+  "name": "Drinks Calculator SDUI API",
+  "endpointPrefix": "",
+  "latency": 0,
+  "port": 3000,
+  "hostname": "",
+  "folders": [],
+  "routes": [
+    {
+      "uuid": "e3de8030-bd1b-5d9f-94d3-e5a71a8aa0c4",
+      "type": "http",
+      "documentation": "List SDUI beverage categories",
+      "method": "get",
+      "endpoint": "v1/beverages/categories",
+      "responses": [
+        {
+          "uuid": "6053ed99-2dcc-5b05-82e8-34ba36e05464",
+          "body": "{\n  \"version\": 1,\n  \"cacheTtlHours\": 24,\n  \"categories\": [\n    {\n      \"categoryId\": \"beer\",\n      \"titleKey\": \"category_beer\",\n      \"endpoint\": \"/v1/beverages/categories/beer\",\n      \"order\": 1\n    },\n    {\n      \"categoryId\": \"soda\",\n      \"titleKey\": \"category_soda\",\n      \"endpoint\": \"/v1/beverages/categories/soda\",\n      \"order\": 2\n    },\n    {\n      \"categoryId\": \"energy_drink\",\n      \"titleKey\": \"category_energy_drink\",\n      \"endpoint\": \"/v1/beverages/categories/energy_drink\",\n      \"order\": 3\n    },\n    {\n      \"categoryId\": \"juice\",\n      \"titleKey\": \"category_juice\",\n      \"endpoint\": \"/v1/beverages/categories/juice\",\n      \"order\": 4\n    }\n  ]\n}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "200 OK - List SDUI beverage categories",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": true,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "f31f63c2-c732-5420-b544-7d066dfdb517",
+          "body": "{\n  \"error\": \"Simulated server error\",\n  \"code\": \"INTERNAL_ERROR\"\n}",
+          "latency": 0,
+          "statusCode": 500,
+          "label": "500 Error - Simulated failure (?simulateError=true)",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "query",
+              "modifier": "simulateError",
+              "value": "true",
+              "invert": false,
+              "operator": "equals"
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": true,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "083da14c-d4a5-5f83-a274-6400e1a6db55",
+      "type": "http",
+      "documentation": "SDUI packages for Beer (Cerveja)",
+      "method": "get",
+      "endpoint": "v1/beverages/categories/beer",
+      "responses": [
+        {
+          "uuid": "11348309-60a8-5186-8577-cd125e1bfb91",
+          "body": "{\n  \"categoryId\": \"beer\",\n  \"titleKey\": \"category_beer\",\n  \"order\": 1,\n  \"allowCustomPackages\": true,\n  \"defaultCustomSlots\": 1,\n  \"updatedAt\": \"2026-12-04T12:00:00Z\",\n  \"packages\": [\n    {\n      \"id\": \"beer_litrao_1000\",\n      \"nameKey\": \"pkg_beer_litrao\",\n      \"volumeMl\": 1000,\n      \"iconKey\": \"beer_litrao\",\n      \"defaultMultiplier\": 1,\n      \"order\": 1\n    },\n    {\n      \"id\": \"beer_garrafa_600\",\n      \"nameKey\": \"pkg_beer_garrafa\",\n      \"volumeMl\": 600,\n      \"iconKey\": \"beer_garrafa\",\n      \"defaultMultiplier\": 1,\n      \"order\": 2\n    },\n    {\n      \"id\": \"beer_latao_550\",\n      \"nameKey\": \"pkg_beer_latao\",\n      \"volumeMl\": 550,\n      \"iconKey\": \"beer_latao\",\n      \"defaultMultiplier\": 1,\n      \"order\": 3\n    },\n    {\n      \"id\": \"beer_latao_473\",\n      \"nameKey\": \"pkg_beer_latao\",\n      \"volumeMl\": 473,\n      \"iconKey\": \"beer_latao\",\n      \"defaultMultiplier\": 1,\n      \"order\": 4\n    },\n    {\n      \"id\": \"beer_long_neck_355\",\n      \"nameKey\": \"pkg_beer_long_neck\",\n      \"volumeMl\": 355,\n      \"iconKey\": \"beer_long_neck\",\n      \"defaultMultiplier\": 1,\n      \"order\": 5\n    },\n    {\n      \"id\": \"beer_lata_350\",\n      \"nameKey\": \"pkg_beer_lata\",\n      \"volumeMl\": 350,\n      \"iconKey\": \"beer_lata\",\n      \"defaultMultiplier\": 1,\n      \"order\": 6\n    },\n    {\n      \"id\": \"beer_garrafinha_300\",\n      \"nameKey\": \"pkg_beer_garrafinha\",\n      \"volumeMl\": 300,\n      \"iconKey\": \"beer_garrafa\",\n      \"defaultMultiplier\": 1,\n      \"order\": 7\n    },\n    {\n      \"id\": \"beer_latinha_269\",\n      \"nameKey\": \"pkg_beer_latinha\",\n      \"volumeMl\": 269,\n      \"iconKey\": \"beer_latinha\",\n      \"defaultMultiplier\": 1,\n      \"order\": 8\n    },\n    {\n      \"id\": \"beer_shot_250\",\n      \"nameKey\": \"pkg_beer_shot\",\n      \"volumeMl\": 250,\n      \"iconKey\": \"beer_latinha\",\n      \"defaultMultiplier\": 1,\n      \"order\": 9\n    }\n  ]\n}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "200 OK - SDUI packages for Beer (Cerveja)",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": true,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "a5e65652-e13a-59d4-8667-fbe6a9bae479",
+          "body": "{\n  \"error\": \"Simulated server error\",\n  \"code\": \"INTERNAL_ERROR\"\n}",
+          "latency": 0,
+          "statusCode": 500,
+          "label": "500 Error - Simulated failure (?simulateError=true)",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "query",
+              "modifier": "simulateError",
+              "value": "true",
+              "invert": false,
+              "operator": "equals"
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": true,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "3f4825cb-13fc-56f6-8a43-686d515642f0",
+      "type": "http",
+      "documentation": "SDUI packages for Soda (Refrigerante)",
+      "method": "get",
+      "endpoint": "v1/beverages/categories/soda",
+      "responses": [
+        {
+          "uuid": "c5c405db-123d-50e4-93f0-c41e09b6b9c6",
+          "body": "{\n  \"categoryId\": \"soda\",\n  \"titleKey\": \"category_soda\",\n  \"order\": 2,\n  \"allowCustomPackages\": true,\n  \"defaultCustomSlots\": 1,\n  \"updatedAt\": \"2026-12-04T12:00:00Z\",\n  \"packages\": [\n    {\n      \"id\": \"soda_pet_3000\",\n      \"nameKey\": \"pkg_soda_pet\",\n      \"volumeMl\": 3000,\n      \"iconKey\": \"soda_pet_3000\",\n      \"defaultMultiplier\": 1,\n      \"order\": 1\n    },\n    {\n      \"id\": \"soda_pet_2500\",\n      \"nameKey\": \"pkg_soda_pet\",\n      \"volumeMl\": 2500,\n      \"iconKey\": \"soda_pet_2000\",\n      \"defaultMultiplier\": 1,\n      \"order\": 2\n    },\n    {\n      \"id\": \"soda_pet_2000\",\n      \"nameKey\": \"pkg_soda_pet\",\n      \"volumeMl\": 2000,\n      \"iconKey\": \"soda_pet_2000\",\n      \"defaultMultiplier\": 1,\n      \"order\": 3\n    },\n    {\n      \"id\": \"soda_garrafa_pet_1500\",\n      \"nameKey\": \"pkg_soda_garrafa_pet\",\n      \"volumeMl\": 1500,\n      \"iconKey\": \"soda_pet_1500\",\n      \"defaultMultiplier\": 1,\n      \"order\": 4\n    },\n    {\n      \"id\": \"soda_pet_1000\",\n      \"nameKey\": \"pkg_soda_pet\",\n      \"volumeMl\": 1000,\n      \"iconKey\": \"soda_pet_1500\",\n      \"defaultMultiplier\": 1,\n      \"order\": 5\n    },\n    {\n      \"id\": \"soda_pet_600\",\n      \"nameKey\": \"pkg_soda_pet\",\n      \"volumeMl\": 600,\n      \"iconKey\": \"soda_pet_600\",\n      \"defaultMultiplier\": 1,\n      \"order\": 6\n    },\n    {\n      \"id\": \"soda_lata_350\",\n      \"nameKey\": \"pkg_soda_lata\",\n      \"volumeMl\": 350,\n      \"iconKey\": \"soda_lata_350\",\n      \"defaultMultiplier\": 1,\n      \"order\": 7\n    },\n    {\n      \"id\": \"soda_ks_290\",\n      \"nameKey\": \"pkg_soda_ks\",\n      \"volumeMl\": 290,\n      \"iconKey\": \"soda_ks_290\",\n      \"defaultMultiplier\": 1,\n      \"order\": 8\n    },\n    {\n      \"id\": \"soda_latinha_220\",\n      \"nameKey\": \"pkg_soda_latinha\",\n      \"volumeMl\": 220,\n      \"iconKey\": \"soda_lata_350\",\n      \"defaultMultiplier\": 1,\n      \"order\": 9\n    },\n    {\n      \"id\": \"soda_caculinha_200\",\n      \"nameKey\": \"pkg_soda_caculinha\",\n      \"volumeMl\": 200,\n      \"iconKey\": \"soda_caculinha_200\",\n      \"defaultMultiplier\": 1,\n      \"order\": 10\n    }\n  ]\n}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "200 OK - SDUI packages for Soda (Refrigerante)",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": true,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "f0227f89-27fe-5120-a902-ee0b5f72c6c6",
+          "body": "{\n  \"error\": \"Simulated server error\",\n  \"code\": \"INTERNAL_ERROR\"\n}",
+          "latency": 0,
+          "statusCode": 500,
+          "label": "500 Error - Simulated failure (?simulateError=true)",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "query",
+              "modifier": "simulateError",
+              "value": "true",
+              "invert": false,
+              "operator": "equals"
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": true,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "d5bc16c6-07e9-5144-bf24-ff411c196ec3",
+      "type": "http",
+      "documentation": "SDUI packages for Energy Drink (Energetico)",
+      "method": "get",
+      "endpoint": "v1/beverages/categories/energy_drink",
+      "responses": [
+        {
+          "uuid": "64a74fbc-e412-54a6-8922-3171ea76486d",
+          "body": "{\n  \"categoryId\": \"energy_drink\",\n  \"titleKey\": \"category_energy_drink\",\n  \"order\": 3,\n  \"allowCustomPackages\": true,\n  \"defaultCustomSlots\": 1,\n  \"updatedAt\": \"2026-12-04T12:00:00Z\",\n  \"packages\": [\n    {\n      \"id\": \"energy_garrafa_2000\",\n      \"nameKey\": \"pkg_energy_garrafa\",\n      \"volumeMl\": 2000,\n      \"iconKey\": \"energy_garrafa_2000\",\n      \"defaultMultiplier\": 1,\n      \"order\": 1\n    },\n    {\n      \"id\": \"energy_garrafa_1000\",\n      \"nameKey\": \"pkg_energy_garrafa\",\n      \"volumeMl\": 1000,\n      \"iconKey\": \"energy_garrafa_2000\",\n      \"defaultMultiplier\": 1,\n      \"order\": 2\n    },\n    {\n      \"id\": \"energy_latao_473\",\n      \"nameKey\": \"pkg_energy_latao\",\n      \"volumeMl\": 473,\n      \"iconKey\": \"energy_latao_473\",\n      \"defaultMultiplier\": 1,\n      \"order\": 3\n    },\n    {\n      \"id\": \"energy_lata_355\",\n      \"nameKey\": \"pkg_energy_lata\",\n      \"volumeMl\": 355,\n      \"iconKey\": \"energy_latao_473\",\n      \"defaultMultiplier\": 1,\n      \"order\": 4\n    },\n    {\n      \"id\": \"energy_lata_padrao_269\",\n      \"nameKey\": \"pkg_energy_lata_padrao\",\n      \"volumeMl\": 269,\n      \"iconKey\": \"energy_lata_slim\",\n      \"defaultMultiplier\": 1,\n      \"order\": 5\n    },\n    {\n      \"id\": \"energy_lata_slim_250\",\n      \"nameKey\": \"pkg_energy_lata_slim\",\n      \"volumeMl\": 250,\n      \"iconKey\": \"energy_lata_slim\",\n      \"defaultMultiplier\": 1,\n      \"order\": 6\n    }\n  ]\n}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "200 OK - SDUI packages for Energy Drink (Energetico)",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": true,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "0c6f097b-6751-5972-baeb-2a4d28ef06c6",
+          "body": "{\n  \"error\": \"Simulated server error\",\n  \"code\": \"INTERNAL_ERROR\"\n}",
+          "latency": 0,
+          "statusCode": 500,
+          "label": "500 Error - Simulated failure (?simulateError=true)",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "query",
+              "modifier": "simulateError",
+              "value": "true",
+              "invert": false,
+              "operator": "equals"
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": true,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "3957a212-273d-596d-9101-20c935e1c6d6",
+      "type": "http",
+      "documentation": "SDUI packages for Juice (Suco)",
+      "method": "get",
+      "endpoint": "v1/beverages/categories/juice",
+      "responses": [
+        {
+          "uuid": "f8e5f609-e7c1-5b62-a504-0f0fe122525e",
+          "body": "{\n  \"categoryId\": \"juice\",\n  \"titleKey\": \"category_juice\",\n  \"order\": 4,\n  \"allowCustomPackages\": true,\n  \"defaultCustomSlots\": 1,\n  \"updatedAt\": \"2026-12-04T12:00:00Z\",\n  \"packages\": [\n    {\n      \"id\": \"juice_caixa_garrafa_1500\",\n      \"nameKey\": \"pkg_juice_caixa_garrafa\",\n      \"volumeMl\": 1500,\n      \"iconKey\": \"juice_garrafa_1500\",\n      \"defaultMultiplier\": 1,\n      \"order\": 1\n    },\n    {\n      \"id\": \"juice_caixa_garrafa_1000\",\n      \"nameKey\": \"pkg_juice_caixa_garrafa\",\n      \"volumeMl\": 1000,\n      \"iconKey\": \"juice_caixa_1000\",\n      \"defaultMultiplier\": 1,\n      \"order\": 2\n    },\n    {\n      \"id\": \"juice_lata_garrafinha_330\",\n      \"nameKey\": \"pkg_juice_lata_garrafinha\",\n      \"volumeMl\": 330,\n      \"iconKey\": \"soda_lata_350\",\n      \"defaultMultiplier\": 1,\n      \"order\": 3\n    },\n    {\n      \"id\": \"juice_caixinha_200\",\n      \"nameKey\": \"pkg_juice_caixinha\",\n      \"volumeMl\": 200,\n      \"iconKey\": \"juice_caixinha_200\",\n      \"defaultMultiplier\": 1,\n      \"order\": 4\n    }\n  ]\n}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "200 OK - SDUI packages for Juice (Suco)",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": true,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "b1739c94-c5ad-58b1-9d05-844ca1d159e0",
+          "body": "{\n  \"error\": \"Simulated server error\",\n  \"code\": \"INTERNAL_ERROR\"\n}",
+          "latency": 0,
+          "statusCode": 500,
+          "label": "500 Error - Simulated failure (?simulateError=true)",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "query",
+              "modifier": "simulateError",
+              "value": "true",
+              "invert": false,
+              "operator": "equals"
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": true,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    }
+  ],
+  "rootChildren": [
+    {
+      "type": "route",
+      "uuid": "e3de8030-bd1b-5d9f-94d3-e5a71a8aa0c4"
+    },
+    {
+      "type": "route",
+      "uuid": "083da14c-d4a5-5f83-a274-6400e1a6db55"
+    },
+    {
+      "type": "route",
+      "uuid": "3f4825cb-13fc-56f6-8a43-686d515642f0"
+    },
+    {
+      "type": "route",
+      "uuid": "d5bc16c6-07e9-5144-bf24-ff411c196ec3"
+    },
+    {
+      "type": "route",
+      "uuid": "3957a212-273d-596d-9101-20c935e1c6d6"
+    }
+  ],
+  "proxyMode": false,
+  "proxyHost": "",
+  "proxyRemovePrefix": false,
+  "tlsOptions": {
+    "enabled": false,
+    "type": "CERT",
+    "pfxPath": "",
+    "certPath": "",
+    "keyPath": "",
+    "caPath": "",
+    "passphrase": ""
+  },
+  "cors": true,
+  "headers": [
+    {
+      "key": "Content-Type",
+      "value": "application/json"
+    },
+    {
+      "key": "Access-Control-Allow-Origin",
+      "value": "*"
+    },
+    {
+      "key": "Access-Control-Allow-Methods",
+      "value": "GET,POST,PUT,PATCH,DELETE,HEAD,OPTIONS"
+    },
+    {
+      "key": "Access-Control-Allow-Headers",
+      "value": "Content-Type, Origin, Accept, Authorization, Content-Length, X-Requested-With"
+    }
+  ],
+  "proxyReqHeaders": [
+    {
+      "key": "",
+      "value": ""
+    }
+  ],
+  "proxyResHeaders": [
+    {
+      "key": "",
+      "value": ""
+    }
+  ],
+  "data": [],
+  "callbacks": []
+}

@@ -31,15 +31,7 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      # Step 2: Instalação e configuração do Java Development Kit (JDK).
-      # Essencial caso queira habilitar a validação de builds Gradle para Android (APK).
-      - name: Set up Java
-        uses: actions/setup-java@v4
-        with:
-          distribution: 'zulu'
-          java-version: '17'
-
-      # Step 3: Configuração do SDK do Flutter.
+      # Step 2: Configuração do SDK do Flutter.
       # Nota: A versão '3.41.6' está perfeitamente alinhada com o arquivo .fvmrc do projeto.
       # O parâmetro 'cache: true' reduz significativamente o tempo das execuções seguintes.
       - name: Set up Flutter
@@ -89,19 +81,6 @@ jobs:
       - name: Verify Minimum Coverage (90%)
         run: python3 .agents/skills/escrever-testes/scripts/coverage_report.py --min 90
 
-      # Step 9: Decodificação segura do google-services.json via GitHub Secret.
-      - name: Decode Firebase Android Config
-        run: printf '%s' "${{ secrets.GOOGLE_SERVICES_JSON }}" | base64 --decode > android/app/google-services.json
-
-      # Step 10: Validação se o build nativo do Android está compilando sem erros.
-      - name: Build Debug APK
-        run: flutter build apk --debug
-
-      # Step 11: Remoção do arquivo temporário de configuração Firebase após o build.
-      - name: Clean up Firebase Android Config
-        if: always()
-        run: rm -f android/app/google-services.json
-
       # =========================================================================
       # PASSOS OPCIONAIS (Descomente conforme necessário para demonstração técnica)
       # =========================================================================
@@ -112,6 +91,40 @@ jobs:
       #   with:
       #     token: ${{ secrets.CODECOV_TOKEN }}
       #     fail_ci_if_error: false
+
+  android-build:
+    name: Android Build Check
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'zulu'
+          java-version: '17'
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.41.6'
+          channel: 'stable'
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Decode Firebase Android Config
+        run: printf '%s' "${{ secrets.GOOGLE_SERVICES_JSON }}" | base64 --decode > android/app/google-services.json
+
+      - name: Build Debug APK
+        run: flutter build apk --debug
+
+      - name: Clean up Firebase Android Config
+        if: always()
+        run: rm -f android/app/google-services.json
 
   ios-build:
     name: iOS Build Check

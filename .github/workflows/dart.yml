@@ -89,6 +89,19 @@ jobs:
       - name: Verify Minimum Coverage (90%)
         run: python3 .agents/skills/escrever-testes/scripts/coverage_report.py --min 90
 
+      # Step 9: Decodificação segura do google-services.json via GitHub Secret.
+      - name: Decode Firebase Android Config
+        run: printf '%s' "${{ secrets.GOOGLE_SERVICES_JSON }}" | base64 --decode > android/app/google-services.json
+
+      # Step 10: Validação se o build nativo do Android está compilando sem erros.
+      - name: Build Debug APK
+        run: flutter build apk --debug
+
+      # Step 11: Remoção do arquivo temporário de configuração Firebase após o build.
+      - name: Clean up Firebase Android Config
+        if: always()
+        run: rm -f android/app/google-services.json
+
       # =========================================================================
       # PASSOS OPCIONAIS (Descomente conforme necessário para demonstração técnica)
       # =========================================================================
@@ -100,6 +113,30 @@ jobs:
       #     token: ${{ secrets.CODECOV_TOKEN }}
       #     fail_ci_if_error: false
 
-      # Passo Opcional B: Validação se o build nativo do Android está compilando sem erros.
-      # - name: Build Debug APK
-      #   run: flutter build apk --debug
+  ios-build:
+    name: iOS Build Check
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.41.6'
+          channel: 'stable'
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Decode Firebase iOS Config
+        run: printf '%s' "${{ secrets.GOOGLE_SERVICE_INFO_PLIST }}" | base64 --decode > ios/Runner/GoogleService-Info.plist
+
+      - name: Build Debug iOS (no codesign)
+        run: flutter build ios --debug --no-codesign
+
+      - name: Clean up Firebase iOS Config
+        if: always()
+        run: rm -f ios/Runner/GoogleService-Info.plist

@@ -1,12 +1,15 @@
 part of 'shared_preferences_service.dart';
 
-/// Define as chaves de preferências para o [SharedPreferencesService].
+/// Define as chaves de preferências fixas para o [SharedPreferencesService].
 enum SharedPreferencesServiceKeys {
   /// O idioma corrente selecionado na aplicação.
   currentLanguage('currentLanguage'),
 
   /// O tema corrente selecionado na aplicação.
-  currentTheme('currentTheme');
+  currentTheme('currentTheme'),
+
+  /// Estado persistido do Contador de Mesa.
+  tableCounterState('table_counter_state');
 
   /// O nome real da chave física persistida.
   final String keyName;

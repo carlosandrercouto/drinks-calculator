@@ -1,7 +1,7 @@
-name: flutter_template
-description: "A Flutter template project with Clean Architecture, BLoC, and mocked datasources."
+name: drinks_calculator
+description: "Calculadora de Bebidas — Comparador de custo-benefício SDUI e Contador de Mesa."
 publish_to: 'none'
-version: 0.1.0+1
+version: 1.0.0+1
 
 environment:
   sdk: ">=3.8.0 <4.0.0"
@@ -17,7 +17,6 @@ dependencies:
 
   # Firebase
   firebase_core: ^3.12.1
-  firebase_auth: ^5.5.1
   firebase_crashlytics: ^4.3.1
   firebase_performance: ^0.10.0
 
@@ -31,17 +30,23 @@ dependencies:
   # HTTP
   http: ^1.4.0
 
-  # Image Cache
-  cached_network_image: ^3.4.1
-
-  # Internationalisation (date & currency formatting)
+  # Internationalisation & Formatting
   intl: ^0.20.2
-  sqflite: ^2.4.2
+
+  # Storage & DI
   shared_preferences: ^2.5.3
+  flutter_secure_storage: ^10.0.0
   get_it: ^9.2.1
   provider: ^6.1.2
-  flutter_secure_storage: ^10.0.0
+
+  # Sharing & Device Info
+  share_plus: ^10.1.4
+  path_provider: ^2.1.5
+  package_info_plus: ^8.3.0
+
+  # Testing utilities kept consistent with template
   mocktail: ^1.0.5
+  hive_ce: ^2.24.0
 
 dev_dependencies:
   flutter_test:
@@ -50,7 +55,6 @@ dev_dependencies:
   bloc_test: ^10.0.0
   flutter_launcher_icons: ^0.14.4
   firebase_core_platform_interface: ^6.0.3
-
 
 flutter:
   uses-material-design: true
@@ -74,3 +78,5 @@ flutter:
   assets:
     - .env
     - assets/lang/
+    - assets/icons/beverages/light/
+    - assets/icons/beverages/dark/

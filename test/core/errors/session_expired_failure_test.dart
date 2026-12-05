@@ -1,5 +1,5 @@
-import 'package:flutter_template/core/errors/failure.dart';
-import 'package:flutter_template/core/errors/session_expired_failure.dart';
+import 'package:drinks_calculator/core/errors/failure.dart';
+import 'package:drinks_calculator/core/errors/session_expired_failure.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

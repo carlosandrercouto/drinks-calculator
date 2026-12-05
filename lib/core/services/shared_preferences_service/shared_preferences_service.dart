@@ -2,16 +2,16 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 part 'shared_preferences_service_keys.dart';
 
-/// Serviço para gerenciar preferências locais simples do usuário.
+/// Serviço para gerenciar preferências e cache local simples do usuário.
 ///
-/// Encapsula a biblioteca [SharedPreferences] para ler e gravar dados chave-valor
-/// persistentes e simples.
+/// Encapsula [SharedPreferences] tanto para chaves tipadas em
+/// [SharedPreferencesServiceKeys] quanto para chaves dinâmicas de cache SDUI.
 class SharedPreferencesService {
   late final SharedPreferences _sharedPreferences;
 
   /// Inicializa o [SharedPreferencesService].
   ///
-  /// É possível injetar uma instância pré-existente de [SharedPreferences] para testes.
+  /// Permite injetar uma instância de [SharedPreferences] em testes unitários.
   Future<void> init({SharedPreferences? sharedPreferences}) async {
     _sharedPreferences = sharedPreferences ?? await SharedPreferences.getInstance();
   }
@@ -59,6 +59,14 @@ class SharedPreferencesService {
     return await _sharedPreferences.setString(key.keyName, value);
   }
 
+  /// Salva uma string em uma chave dinâmica (ex.: cache SDUI por categoria).
+  Future<bool> saveRawStringValue({
+    required String key,
+    required String value,
+  }) async {
+    return await _sharedPreferences.setString(key, value);
+  }
+
   // Métodos de Leitura (Get)
   // ===========================================================================
 
@@ -89,6 +97,11 @@ class SharedPreferencesService {
     return _sharedPreferences.getString(key.keyName);
   }
 
+  /// Obtém a string armazenada em uma chave dinâmica.
+  String? getRawStringValue({required String key}) {
+    return _sharedPreferences.getString(key);
+  }
+
   // Métodos de Remoção e Limpeza
   // ===========================================================================
 
@@ -97,6 +110,11 @@ class SharedPreferencesService {
     required SharedPreferencesServiceKeys key,
   }) async {
     return await _sharedPreferences.remove(key.keyName);
+  }
+
+  /// Remove o valor associado a uma chave dinâmica.
+  Future<bool> removeRawKey({required String key}) async {
+    return await _sharedPreferences.remove(key);
   }
 
   /// Remove todas as chaves e valores armazenados no SharedPreferences.

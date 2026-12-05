@@ -1,140 +1,150 @@
 import 'package:flutter/material.dart';
 
-/// Cores base do projeto.
-///
-/// Contém todas as cores utilizadas na aplicação organizadas por categoria.
+/// Paleta oficial de cores da Calculadora de Bebidas (Style Guide Dark e Light).
 class AppColors {
   AppColors._();
 
-  // region: Negras / Textos
-  // ===================================================================================================================
+  // region: Identidade & Ações (Style Guide)
+  // ===========================================================================
 
-  /// Cor preta para textos em geral em modo claro.
-  static const Color black = Color(0xFF000E32);
+  /// Cor principal navy escura do Style Guide (`#0A192F`).
+  static const Color navyPrimary = Color(0xFF0A192F);
 
-  /// Cor preta para textos em modo escuro.
+  /// Cor de destaque / CTA primário esmeralda (`#10B981`).
+  static const Color primary = Color(0xFF10B981);
+
+  /// Variação clara do destaque esmeralda.
+  static const Color primaryLight = Color(0xFF34D399);
+
+  /// Variação escura do destaque esmeralda.
+  static const Color primaryDark = Color(0xFF059669);
+
+  /// Cor secundária âmbar/ouro (`#F2A900`).
+  static const Color secondary = Color(0xFFF2A900);
+
+  /// Variação clara da cor secundária.
+  static const Color secondaryLight = Color(0xFFFBBF24);
+
+  /// Variação escura da cor secundária.
+  static const Color secondaryDark = Color(0xFFD97706);
+
+  /// Cor de acento esmeralda.
+  static const Color accent = Color(0xFF10B981);
+
+  /// Cor de apoio/alerta vermelha (`#F44336`).
+  static const Color alertRed = Color(0xFFF44336);
+
+  /// Cor de suporte marrom (`#5B3A29`).
+  static const Color supportBrown = Color(0xFF5B3A29);
+
+  /// Cor neutra off-white (`#FFFFF1`).
+  static const Color neutralOffWhite = Color(0xFFFFFFF1);
+
+  /// Branco puro.
   static const Color white = Color(0xFFFFFFFF);
 
-  // region: Primárias
-  // ===================================================================================================================
+  /// Preto profundo azulado para textos em modo claro.
+  static const Color black = Color(0xFF0A192F);
 
-  /// Cor primária principal (roxo/violeta).
-  static const Color primary = Color(0xFF7C3AED);
+  // region: Backgrounds & Superfícies
+  // ===========================================================================
 
-  /// Cor primária clara (hover states).
-  static const Color primaryLight = Color(0xFF9F67FF);
+  /// Fundo principal em modo claro.
+  static const Color backgroundLight = Color(0xFFF4F7FB);
 
-  /// Cor primária escura.
-  static const Color primaryDark = Color(0xFF5B21B6);
+  /// Fundo principal em modo escuro (`#0A192F`).
+  static const Color backgroundDark = Color(0xFF0A192F);
 
-  // region: Secundárias
-  // ===================================================================================================================
-
-  /// Cor secundária.
-  static const Color secondary = Color(0xFF6366F1);
-
-  /// Cor secundária clara.
-  static const Color secondaryLight = Color(0xFF818CF8);
-
-  /// Cor secundária escura.
-  static const Color secondaryDark = Color(0xFF4F46E5);
-
-  // region: Acentos
-  // ===================================================================================================================
-
-  /// Cor de acento (destaques).
-  static const Color accent = Color(0xFF22D3EE);
-
-  // region: Neutras / Backgrounds
-  // ===================================================================================================================
-
-  /// Cor de background em modo claro.
-  static const Color backgroundLight = Color(0xFFF8FAFC);
-
-  /// Cor de background em modo escuro.
-  static const Color backgroundDark = Color(0xFF0F172A);
-
-  /// Cor de surface em modo claro.
+  /// Superfície elevada em modo claro.
   static const Color surfaceLight = Color(0xFFFFFFFF);
 
-  /// Cor de surface em modo escuro.
-  static const Color surfaceDark = Color(0xFF1E293B);
+  /// Superfície elevada em modo escuro.
+  static const Color surfaceDark = Color(0xFF112240);
 
-  /// Cor de card em modo claro.
+  /// Fundo de cards em modo claro.
   static const Color cardLight = Color(0xFFFFFFFF);
 
-  /// Cor de card em modo escuro.
-  static const Color cardDark = Color(0xFF1E293B);
+  /// Fundo de cards em modo escuro.
+  static const Color cardDark = Color(0xFF13294B);
 
-  // region: Estados / Feedback
-  // ===================================================================================================================
+  /// Preenchimento interno de inputs em modo claro.
+  static const Color inputFillLight = Color(0xFFE8EEF5);
 
-  /// Cor de sucesso.
-  static const Color success = Color(0xFF22C55E);
+  /// Preenchimento interno de inputs em modo escuro.
+  static const Color inputFillDark = Color(0xFF0D213A);
 
-  /// Cor de warning / atenção.
-  static const Color warning = Color(0xFFF59E0B);
+  // region: Estados & Badges
+  // ===========================================================================
 
-  /// Cor de erro / danger.
-  static const Color error = Color(0xFFEF4444);
+  /// Sucesso / economia máxima.
+  static const Color success = Color(0xFF10B981);
 
-  /// Cor de informação.
-  static const Color info = Color(0xFF3B82F6);
+  /// Atenção / diferença intermediária.
+  static const Color warning = Color(0xFFFB923C);
 
-  // region: Borders / Divisores
-  // ===================================================================================================================
+  /// Erro / diferença alta.
+  static const Color error = Color(0xFFF44336);
 
-  /// Cor de borda em modo claro.
-  static const Color borderLight = Color(0xFFE2E8F0);
+  /// Badge coral de diferença percentual suave.
+  static const Color diffCoral = Color(0xFFF87171);
 
-  /// Cor de borda em modo escuro.
-  static const Color borderDark = Color(0xFF334155);
+  /// Badge âmbar de diferença percentual moderada.
+  static const Color diffAmber = Color(0xFFFBBF24);
 
-  /// Cor de divisor em modo claro.
+  /// Informação.
+  static const Color info = Color(0xFF38BDF8);
+
+  // region: Bordas & Divisores
+  // ===========================================================================
+
+  /// Borda neutra em modo claro.
+  static const Color borderLight = Color(0xFFCBD5E1);
+
+  /// Borda neutra em modo escuro.
+  static const Color borderDark = Color(0xFF233B5C);
+
+  /// Divisor em modo claro.
   static const Color dividerLight = Color(0xFFE2E8F0);
 
-  /// Cor de divisor em modo escuro.
-  static const Color dividerDark = Color(0xFF334155);
+  /// Divisor em modo escuro.
+  static const Color dividerDark = Color(0xFF1E3452);
 
-  // region: Texto / On
-  // ===================================================================================================================
+  // region: Textos & Ícones
+  // ===========================================================================
 
-  /// Cor de texto primario em modo claro.
-  static const Color textPrimaryLight = Color(0xFF0F172A);
+  /// Texto primário em modo claro.
+  static const Color textPrimaryLight = Color(0xFF0A192F);
 
-  /// Cor de texto secundario em modo claro.
+  /// Texto secundário em modo claro.
   static const Color textSecondaryLight = Color(0xFF475569);
 
-  /// Cor de texto terciario em modo claro.
+  /// Texto terciário em modo claro.
   static const Color textTertiaryLight = Color(0xFF64748B);
 
-  /// Cor de texto com maior destaque em modo claro.
-  static const Color textBlackedOutLight = Color(0xFF000E32);
+  /// Texto de máximo contraste em modo claro.
+  static const Color textBlackedOutLight = Color(0xFF0A192F);
 
-  /// Cor de texto primario em modo escuro.
-  static const Color textDark = Color(0xFFF8FAFC);
+  /// Texto primário em modo escuro.
+  static const Color textDark = Color(0xFFFFFFF1);
 
-  /// Cor de texto secundario em modo escuro.
-  static const Color textSecondaryDark = Color(0xFFCBD5E1);
+  /// Texto secundário em modo escuro.
+  static const Color textSecondaryDark = Color(0xFF94A3B8);
 
-  /// Cor de texto com maior destaque em modo escuro.
+  /// Texto de máximo contraste em modo escuro.
   static const Color textBlackedOutDark = Color(0xFFFFFFFF);
 
-  // region: Icones
-  // ===================================================================================================================
+  /// Ícones em modo claro.
+  static const Color iconLight = Color(0xFF334155);
 
-  /// Cor de ícones em modo claro.
-  static const Color iconLight = Color(0xFF475569);
-
-  /// Cor de ícones em modo escuro.
+  /// Ícones em modo escuro.
   static const Color iconDark = Color(0xFFCBD5E1);
 
-  // region:Overlay
-  // ===================================================================================================================
+  // region: Overlays
+  // ===========================================================================
 
-  /// Cor de overlay (scrims).
+  /// Scrim escuro padrão.
   static const Color overlay = Color(0x80000000);
 
-  /// Cor de overlay claro.
-  static const Color overlayLight = Color(0x33000000);
+  /// Scrim leve.
+  static const Color overlayLight = Color(0x1F10B981);
 }

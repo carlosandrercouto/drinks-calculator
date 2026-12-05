@@ -1,133 +1,65 @@
-# Flutter Template Base
+# Calculadora de Bebidas (`drinks_calculator`)
 
-Este repositório é um **Template de Arquitetura** para aceleração e padronização no desenvolvimento de novos aplicativos Flutter. Além de um template funcional, este projeto serve como portfólio onde aplico as melhores práticas de Engenharia de Software focadas no desenvolvimento Mobile, orientadas a escalabilidade, manutenibilidade e modularidade.
+Aplicativo Flutter para comparação rápida de custo-benefício (`R$/ml` e `R$/L`) de bebidas com catálogo dirigido por **Server-Driven UI (SDUI)**, cache offline-first de 24 horas e **Contador de Mesa & Racha Conta**.
 
-## Tecnologias e Padrões Principais
+## Funcionalidades do MVP
 
-- **Clean Architecture:** Separação estrita em camadas (Domain, Data, Presentation) com UseCases.
-- **BLoC (Business Logic Component):** Gerenciamento de estado reativo e previsível.
-- **Service Locator (get_it):** Injeção de dependência elegante e prática.
-- **Functional Programming (dartz):** Tratamento de erros via Either eOption.
-- **FVM (Flutter Version Manager):** Garantia de consistência da versão do Flutter.
-- **Environment Configuration (.env):** Gerenciamento de variáveis sensíveis e chaveamento Prod/Dev.
-- **Sistema Centralizado de Mocks:** Desenvolvimento offline sem dependência de APIs.
-- **Integração com IA (Antigravity):** Regras de arquitetura e Workflows acoplados ao projeto.
-- ** flutter_secure_storage:** Armazenamento seguro de dados sensíveis.
-- **sqflite:** Banco de dados local SQLite.
-- **Provider:** Auxilia o BLoC para provimento de estado global.
-- **cached_network_image:** Cache de imagens para performance.
+- **Calculadora de Custo-Benefício (SDUI):**
+  - Abas dinâmicas por categoria (**Cerveja**, **Refrigerante**, **Energético**, **Suco**) carregadas de forma independente via API REST (Mockoon).
+  - Máscara monetária BRL (`R$`), stepper livre `-` / `+` (padrão `1`) para cálculo de fardos fechados e suporte ilimitado a **Embalagem Livre** (`? ml`).
+  - Tela de ranking ordenada pelo menor preço por mililitro, destaque **"Mais barato"**, percentual a mais nas demais opções e compartilhamento em **imagem PNG**.
+- **Contador de Mesa & Racha Conta:**
+  - Contador circular com botões `-1` / `+1` e feedback háptico.
+  - Cálculo reativo de **Total Geral** e **Valor por Pessoa** com taxa de serviço configurável (padrão `10%`) e persistência local automática.
+- **Ajustes & Style Guide:**
+  - Acessado pelo menu `≡` no topo da Calculadora com troca de **Tema** (Claro/Escuro/Automático), **Idioma** (`pt_BR`/`en_US`), versão do app, contato do desenvolvedor e vitrine do **Style Guide**.
 
 ---
 
-## Design do Sistema & Arquitetura
+## Stack e Arquitetura
 
-O projeto adota Clean Architecture com UseCases e Repository Pattern isolando regras de negócio do UI e pacotes externos. Cada funcionalidade é um módulo em `lib/features/`:
-
-```text
-lib/
- ├─ core/                      # Infraestrutura
- │   ├─ entities/              # Entidades genéricas (ApiResponse)
- │   ├─ enums/                 # Enums globais
- │   ├─ errors/                # Failures (ServerFailure, TimeoutFailure, SessionExpiredFailure)
- │   ├─ helpers/               # EnvironmentHelper, SessionHelper, MockHelper, SecureStorageHelper
- │   ├─ localization/         # i18n com Flutter ARB
- │   ├─ providers/            # LocaleProvider, ThemeProvider
- │   ├─ routes/               # Sistema de rotas centralizado
- │   ├─ services/             # ApiService, ApiRequest
- │   ├─ ui/constants/         # AppColors, AppThemes, AppStyles, ThemeExtensions
- │   ├─ usecases/              # UseCase base abstrato
- │   ├─ widgets/              # Componentes reuseáveis (LocaleSelector)
- │   └─ utils/                # SnackbarUtils, LoadUtils
- └─ features/
-     └─ [feature]/
-         ├─ domain/            # UseCases, Entities, Repositories
-         ├─ data/             # Models, DataSources
-         └─ presentation/    # BLoC, Pages, Widgets
-```
-
-### Padrões Implementados
-
-- **Export Barrels (*_export.dart):** Organización de imports
-- **UseCase Pattern:** Abstracts com método call e Either
-- **Factory Constructors:**fromMap/fromJson nos Models
-- **Repository Pattern:**Interface no domain, implementação no data
-- **Error Handling:**Failure classes com Either
-- **Dependency Injection:**get_it com registering de factories e singletons
-- **Theme Engine Dinâmico:** Gerenciamento de temas (Light/Dark/System) utilizando `ThemeData`, `AppColors` e propriedades tipadas customizadas via `ThemeExtension` (`TextColors`, `BackgroundExtensionColors`) do Flutter.
+- **Flutter `3.41.6` (FVM)** / Dart `>=3.8.0 <4.0.0`
+- **Clean Architecture Feature-First:** `lib/features/{calculator,table_counter,settings,shell}/{data,domain,presentation}` + `lib/core/`
+- **Gerência de Estado:** `flutter_bloc` (`BLoC` + `Equatable`) e `provider` (`ThemeProvider`, `LocaleProvider`)
+- **Programação Funcional:** `dartz` (`Either<Failure?, T>`)
+- **Injeção de Dependência:** `get_it`
+- **Observabilidade:** `firebase_core`, `firebase_crashlytics`, `firebase_performance`
 
 ---
 
-## Configurações Iniciais e Instalação
+## Configuração Local & Mockoon
 
-### 1. Flutter Version Manager (FVM)
+1. Instale as dependências com FVM:
+   ```bash
+   fvm install
+   fvm flutter pub get
+   ```
+2. Configure `.env` na raiz:
+   ```text
+   API_BASE_URL=http://localhost:3000
+   ```
+   *(Para Emulador Android use `http://10.0.2.2:3000`.)*
+3. Abra `mocks/mock.json` no **Mockoon** (porta `3000`) para servir os endpoints SDUI independentes:
+   - `GET /v1/beverages/categories`
+   - `GET /v1/beverages/categories/beer`
+   - `GET /v1/beverages/categories/soda`
+   - `GET /v1/beverages/categories/energy_drink`
+   - `GET /v1/beverages/categories/juice`
 
-Este projeto utiliza FVM para travar a versão do SDK. Requer `fvm` instalado globalmente.
+---
+
+## Qualidade e Testes
 
 ```bash
-fvm install
-fvm flutter pub get
+fvm dart format --output=none --set-exit-if-changed .
+fvm flutter analyze --fatal-infos --fatal-warnings
+fvm flutter test --coverage
+python3 .agents/skills/escrever-testes/scripts/coverage_report.py --html
 ```
 
-### 2. Variáveis de Ambiente (.env)
-
-Copie `.env.example` ou crie `.env`:
-
-```text
-BASE_URL=https://api.exemplo.com.br/v1
-USE_MOCK=true
-```
-
-### 3. Firebase
-
-Este projeto utiliza **Firebase Auth** e **Crashlytics**. Arquivos de configuração **não são commitados**.
-
-Para configurar:
-1. Crie projeto no [Console Firebase](https://console.firebase.google.com/)
-2. Adicione apps Android/iOS com Package Names adequados
-3. Baixe e place os arquivos:
-   - **Android:** `android/app/google-services.json`
-   - **iOS:** `ios/Runner/GoogleService-Info.plist`
-4. Registre SHA-1 se usar Google Sign-In
-
 ---
 
-## Sistema de Mocks (Desenvolvimento Offline)
+## Licença
 
-O `MockHelper` intercepta requisições quando `USE_MOCK=true`:
+Este projeto está licenciado sob a **Apache License 2.0**. Consulte o arquivo [LICENSE](LICENSE) para mais detalhes.
 
-- **Ativação:** `USE_MOCK=true` no `.env`
-- **Como funciona:** DataSource checa `EnvironmentHelper.instance.useMock` e retorna dados do MockHelper
-- **Como adicionar:** Adicione JSON na classe MockHelper associada ao endpoint
-
----
-
-## 🧪 Estratégia de Testes Unitários Padronizada
-
-O projeto adota uma arquitetura de testes robusta e limpa baseada em **Mocktail** e no padrão **AAA (Arrange, Act, Assert)**, focando em testar a responsabilidade certa no lugar certo para evitar sobre-engenharia:
-
-- **DataSources (Integração & Tratamento):** Testam a integração com serviços e payloads de rede. Utilizam stubs centralizados (`ApiServiceMock.setupCall`, `FirebaseAuthHelperMock` e `FirebaseCrashlyticsMock`), validando o mapeamento exato e cobrindo rigorosamente **5 cenários obrigatórios** (Sucesso, Erro de Parser/JSON nulo, Timeout/Conexão, Sessão Expirada e Erros Genéricos).
-- **Models (Parsing & Conversão):** Validam a corretude do parse de dados externos (JSON/Map) para objetos Dart, certificando-se de herdar da Entidade e checando tipagem de atributos (`Check type and if not null`) e valores mapeados (`Check returned data`).
-- **Entities (Contratos de Dados):** Focadas puramente na validação de tipos de dados de negócio expostos (`Check type`) e na igualdade de valor estrutural (`Equatable`).
-- **UseCases (Regras de Fluxo):** Mocks diretos do `Repository` via Mocktail para verificar as decisões de fluxo de negócio básicas (Sucesso e Erro), sem duplicar a complexidade de rede e parser.
-
----
-
-## 🤖 Automação e IA (Agentes)
-
-Este projeto é pré-configurado de fábrica para agentes inteligentes baseados em LLMs (como o **DeepMind Antigravity**) e assistentes de código, fornecendo diretrizes explícitas para garantir consistência arquitetural:
-
-- **`.agents/rules/`:** Regras obrigatórias injetadas no contexto do agente cobrindo especificações de Design System, padrões de código, documentação de APIs e arquitetura de testes (`unittests.md`).
-- **`.agents/workflows/`:** Rotinas estruturadas automatizadas invocáveis no chat através de *slash commands*:
-  - `/check_dependencies` - Audita e lista versões do `pubspec.yaml`.
-  - `/flutter_clean_full` - Executa a limpeza profunda de caches locais, pods e resolve pacotes.
-  - `/prepare_build_release` - Guia interativo para bumps de versão e builds nativas.
-  - `/validate_requirements` - Reflete e previne a criação de código complexo redundante.
-  - `/generate_datasource_test` `[NOVO]` - Gera o teste unitário completo de DataSource cobrindo os 5 cenários padrão do Mocktail.
-  - `/generate_model_test` `[NOVO]` - Gera o teste unitário de Model com fixtures de JSON e validações de tipos/dados.
-  - `/generate_entity_test` `[NOVO]` - Gera o esqueleto de teste de tipo e integridade de Entity.
-  - `/generate_usecase_test` `[NOVO]` - Gera o teste do fluxo de negócio do UseCase mockando a interface do repositório.
-  - `/verify_ci` `[NOVO]` - Pipeline local que valida formatação (`dart format`), linter (`flutter analyze`) e testes (`flutter test`) antes do envio.
-
----
-
-Feito com extrema atenção aos detalhes para construção de projetos altamente profissionais, rápidos e escaláveis. Bom desenvolvimento!

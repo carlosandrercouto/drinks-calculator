@@ -1,4 +1,4 @@
-import 'package:flutter_template/core/enums/api_response_status_enum.dart';
+import 'package:drinks_calculator/core/enums/api_response_status_enum.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

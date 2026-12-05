@@ -1,67 +1,42 @@
 import 'dart:async';
 import 'dart:convert';
-import 'dart:isolate';
 import 'dart:developer' as dev;
 import 'dart:io';
+import 'dart:isolate';
 
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:firebase_performance/firebase_performance.dart';
 import 'package:get_it/get_it.dart';
 import 'package:http/http.dart' as http;
 
+import '../entities/api_response.dart';
 import '../enums/api_request_type_enum.dart';
 import '../enums/api_response_status_enum.dart';
 import '../helpers/environment_helper.dart';
-import '../helpers/mock_helper.dart';
-import '../helpers/session_helper.dart';
-import '../entities/api_response.dart';
 
 part 'api_request.dart';
 
-/// Serviço centralizado de HTTP.
+/// Serviço centralizado de HTTP com rastreamento de performance.
 ///
-/// - Recebe [ApiRequest] com o tipo de requisição, headers, params e body
-/// - Retorna [ApiResponse] com status padronizado
-///
-/// Centralizado em `core/services/`, endpoints centralizados em
-/// `core/services/apis/api_endpoints.dart`.
+/// Recebe [ApiRequest] com o método, headers, params e body e retorna
+/// [ApiResponse] com status padronizado em [ApiResponseStatus].
 class ApiService {
   final http.Client _httpClient;
   final EnvironmentHelper _envHelper;
-  final MockHelper _mockHelper;
-  final SessionHelper _sessionHelper;
   final FirebasePerformance _firebasePerformance;
 
   ApiService({
     EnvironmentHelper? envHelper,
     http.Client? httpClient,
-    MockHelper? mockHelper,
-    SessionHelper? sessionHelper,
     FirebasePerformance? firebasePerformance,
   }) : _envHelper = envHelper ?? GetIt.instance<EnvironmentHelper>(),
        _httpClient = httpClient ?? http.Client(),
-       _mockHelper = mockHelper ?? MockHelper.instance,
-       _sessionHelper = sessionHelper ?? GetIt.instance<SessionHelper>(),
        _firebasePerformance = firebasePerformance ?? FirebasePerformance.instance;
 
+  /// Instância utilitária com dependências padrão resolvidas via [GetIt].
   static ApiService get instance => ApiService();
 
-  /// Executa uma requisição HTTP.
-  ///
-  /// Exemplo de uso de requisição:
-  /// ```dart
-  /// final ApiResponse response = await _apiService(
-  ///   endpoint: endpoint.url,
-  ///   request: ApiRequest(requestType: endpoint.requestType, body: body),
-  ///   devLog: 'LoginDatasource: login',
-  ///   currentStackTrace: StackTrace.current,
-  /// );
-  /// ```
-  /// Executa uma requisição HTTP com rastreamento de performance via [FirebasePerformance].
-  ///
-  /// Cria um [Trace] nomeado com o [endpoint] da requisição.
-  /// Rastreia atributos de método HTTP, status code e tipo de erro,
-  /// além de métricas de tamanho de payload de request e response.
+  /// Executa uma requisição HTTP monitorada pelo [FirebasePerformance] contra `API_BASE_URL`.
   Future<ApiResponse> call({
     required String endpoint,
     required ApiRequest request,
@@ -70,23 +45,13 @@ class ApiService {
     int apiRequestTimeout = 30,
     bool useIsolateForDecode = false,
   }) async {
-    if (_envHelper.useMock && _mockHelper.shouldMockRoute(endpoint)) {
-      return _mockHelper.call(
-        endpoint: endpoint,
-        body: request.body is Map<String, dynamic> ? request.body as Map<String, dynamic> : {},
-      );
-    }
-
     final url = Uri.parse('${_envHelper.apiBaseUrl}$endpoint').replace(
       queryParameters: request.params?.isNotEmpty == true ? request.params : null,
     );
 
-    final String? sessionToken = _sessionHelper.isAuthenticated ? _sessionHelper.token : null;
-
     final Map<String, String> resolvedHeaders = {
       'Content-Type': 'application/json',
       'Accept': 'application/json',
-      if (sessionToken != null) 'Authorization': 'Bearer $sessionToken',
       ...?request.headers,
     };
 
@@ -146,7 +111,7 @@ class ApiService {
       trace.putAttribute('error_type', 'json_decode');
 
       FirebaseCrashlytics.instance.recordError(
-        "FormatException",
+        'FormatException',
         currentStackTrace,
       );
       return ApiResponse(status: ApiResponseStatus.errorJsonDecode);

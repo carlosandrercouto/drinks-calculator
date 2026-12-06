@@ -17,9 +17,8 @@ void main() {
   late ResetTableCounterUseCase resetUseCase;
 
   const validEntity = TableCounterEntity(
-    count: 6,
-    unitPrice: 10.0,
-    peopleCount: 2,
+    billTotal: 450.0,
+    peopleCount: 4,
     serviceFeePercent: 10.0,
   );
 

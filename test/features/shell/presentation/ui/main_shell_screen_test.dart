@@ -6,7 +6,7 @@ import 'package:drinks_calculator/features/calculator/domain/repositories/calcul
 import 'package:drinks_calculator/features/calculator/presentation/bloc/calculator_bloc.dart';
 import 'package:drinks_calculator/features/shell/presentation/ui/screens/main_shell_screen.dart';
 import 'package:drinks_calculator/features/table_counter/presentation/bloc/table_counter_bloc.dart';
-import 'package:drinks_calculator/features/table_counter/presentation/ui/widgets/circular_drink_counter_widget.dart';
+import 'package:drinks_calculator/features/table_counter/presentation/ui/widgets/people_counter_card_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -30,7 +30,7 @@ void main() {
 
   group('MainShellScreen & Routes Tests', () {
     testWidgets(
-      'deve exibir exatamente 2 abas na BottomNavigationBar e abrir Ajustes pelo ícone ≡',
+      'CA-01: deve exibir exatamente 2 abas na BottomNavigationBar (Rachar Conta com Icons.groups) e abrir Ajustes pelo ícone ≡',
       (tester) async {
         when(() => repositoryMock.getCategoriesIndex(forceRefresh: false)).thenAnswer(
           (_) async => const Right([
@@ -81,11 +81,12 @@ void main() {
           find.byType(BottomNavigationBar),
         );
         expect(bottomNav.items.length, 2);
+        expect(bottomNav.items[1].label, 'Rachar Conta');
 
-        // Alterna para a 2ª aba (Contador de Mesa)
-        await tester.tap(find.byIcon(Icons.table_bar_outlined));
+        // Alterna para a 2ª aba (Rachar Conta)
+        await tester.tap(find.byIcon(Icons.groups_outlined));
         await tester.pumpAndSettle();
-        expect(find.text('Resetar Mesa'), findsOneWidget);
+        expect(find.text('Limpar Conta'), findsOneWidget);
 
         // Volta para a 1ª aba (Calculadora) e abre Ajustes pelo menu ≡
         await tester.tap(find.byIcon(Icons.calculate_outlined));
@@ -116,7 +117,7 @@ void main() {
     });
 
     testWidgets(
-      'CA-01 e CA-07: deve preservar estado dos formulários ao alternar abas e respeitar disableAnimations',
+      'CA-01 e CA-09: deve preservar estado dos formulários ao alternar abas e respeitar disableAnimations',
       (tester) async {
         when(() => repositoryMock.getCategoriesIndex(forceRefresh: false)).thenAnswer(
           (_) async => const Right([
@@ -178,15 +179,15 @@ void main() {
         await tester.pump();
         expect(find.text('9,50'), findsOneWidget);
 
-        // Alterna para Contador de Mesa e incrementa +1
-        await tester.tap(find.byIcon(Icons.table_bar_outlined));
+        // Alterna para Rachar Conta e incrementa +1 pessoa (1 -> 2)
+        await tester.tap(find.byIcon(Icons.groups_outlined));
         await tester.pumpAndSettle();
         await tester.tap(find.text('+1'));
         await tester.pumpAndSettle();
         expect(
           find.descendant(
-            of: find.byType(CircularDrinkCounterWidget),
-            matching: find.text('1'),
+            of: find.byType(PeopleCounterCardWidget),
+            matching: find.text('2'),
           ),
           findsOneWidget,
         );
@@ -196,13 +197,13 @@ void main() {
         await tester.pumpAndSettle();
         expect(find.text('9,50'), findsOneWidget);
 
-        // Retorna para Contador de Mesa e confirma que a contagem foi preservada
-        await tester.tap(find.byIcon(Icons.table_bar_outlined));
+        // Retorna para Rachar Conta e confirma que a contagem de pessoas foi preservada
+        await tester.tap(find.byIcon(Icons.groups_outlined));
         await tester.pumpAndSettle();
         expect(
           find.descendant(
-            of: find.byType(CircularDrinkCounterWidget),
-            matching: find.text('1'),
+            of: find.byType(PeopleCounterCardWidget),
+            matching: find.text('2'),
           ),
           findsOneWidget,
         );

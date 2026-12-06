@@ -14,7 +14,7 @@ import '../../../domain/entities/table_counter_entity.dart';
 import '../../bloc/table_counter_bloc.dart';
 import '../widgets/widgets_export.dart';
 
-/// Tela do Contador de Mesa & Racha Conta (Aba 2 da BottomNavigationBar).
+/// Tela Rachar Conta (Aba 2 da BottomNavigationBar).
 class TableCounterScreen extends StatefulWidget {
   const TableCounterScreen({super.key});
 
@@ -24,14 +24,12 @@ class TableCounterScreen extends StatefulWidget {
 
 class _TableCounterScreenState extends State<TableCounterScreen> {
   late TableCounterBloc _bloc;
-  late final TextEditingController _peopleController;
   late final TextEditingController _feeController;
 
   @override
   void initState() {
     super.initState();
     _bloc = BlocProvider.of<TableCounterBloc>(context);
-    _peopleController = TextEditingController(text: '1');
     _feeController = TextEditingController(text: '10');
     if (_bloc.state is TableCounterInitialState) {
       _bloc.add(const InitializeTableCounterEvent());
@@ -40,7 +38,6 @@ class _TableCounterScreenState extends State<TableCounterScreen> {
 
   @override
   void dispose() {
-    _peopleController.dispose();
     _feeController.dispose();
     super.dispose();
   }
@@ -52,16 +49,7 @@ class _TableCounterScreenState extends State<TableCounterScreen> {
     return null;
   }
 
-  void _syncControllers(TableCounterEntity table) {
-    final currentPeople = int.tryParse(_peopleController.text);
-    if (currentPeople != table.peopleCount) {
-      final text = table.peopleCount.toString();
-      _peopleController.value = TextEditingValue(
-        text: text,
-        selection: TextSelection.collapsed(offset: text.length),
-      );
-    }
-
+  void _syncFeeController(TableCounterEntity table) {
     final currentFee = double.tryParse(_feeController.text.replaceAll(',', '.'));
     if (currentFee == null || (currentFee - table.serviceFeePercent).abs() > 0.01) {
       final isInt = (table.serviceFeePercent - table.serviceFeePercent.roundToDouble()).abs() < 0.01;
@@ -105,21 +93,20 @@ class _TableCounterScreenState extends State<TableCounterScreen> {
               }
 
               final table = _extractEntity(state) ?? const TableCounterEntity();
-              _syncControllers(table);
+              _syncFeeController(table);
 
               return SingleChildScrollView(
                 padding: const EdgeInsets.fromLTRB(16, 12, 16, 20),
                 child: Column(
                   children: [
-                    CircularDrinkCounterWidget(
-                      count: table.count,
-                      onIncrement: () => _bloc.add(const IncrementDrinkCountEvent()),
-                      onDecrement: () => _bloc.add(const DecrementDrinkCountEvent()),
+                    PeopleCounterCardWidget(
+                      peopleCount: table.peopleCount,
+                      onIncrement: () => _bloc.add(const IncrementPeopleCountEvent()),
+                      onDecrement: () => _bloc.add(const DecrementPeopleCountEvent()),
                     ),
-                    const SizedBox(height: 24),
-                    _TableInputsRow(
+                    const SizedBox(height: 16),
+                    _BillInputsSection(
                       table: table,
-                      peopleController: _peopleController,
                       feeController: _feeController,
                       bloc: _bloc,
                     ),
@@ -130,7 +117,7 @@ class _TableCounterScreenState extends State<TableCounterScreen> {
                         UpdateServiceFeePercentEvent(serviceFeePercent: fee),
                       ),
                     ),
-                    const SizedBox(height: 18),
+                    const SizedBox(height: 16),
                     TableSummaryCardWidget(table: table),
                     const SizedBox(height: 16),
                     AppGhostButton(
@@ -152,15 +139,13 @@ class _TableCounterScreenState extends State<TableCounterScreen> {
   }
 }
 
-class _TableInputsRow extends StatelessWidget {
+class _BillInputsSection extends StatelessWidget {
   final TableCounterEntity table;
-  final TextEditingController peopleController;
   final TextEditingController feeController;
   final TableCounterBloc bloc;
 
-  const _TableInputsRow({
+  const _BillInputsSection({
     required this.table,
-    required this.peopleController,
     required this.feeController,
     required this.bloc,
   });
@@ -173,41 +158,21 @@ class _TableInputsRow extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.end,
       children: [
         Expanded(
+          flex: 3,
           child: _LabeledInputColumn(
-            label: context.translate('unit_price_label'),
+            label: context.translate('bill_total_label'),
             child: AppCurrencyTextField(
-              value: table.unitPrice,
+              value: table.billTotal,
               currencyPrefix: context.translate('currency_symbol'),
               hintText: context.translate('price_hint'),
-              onChanged: (price) => bloc.add(UpdateUnitPriceEvent(unitPrice: price)),
-            ),
-          ),
-        ),
-        const SizedBox(width: 8),
-        Expanded(
-          child: _LabeledInputColumn(
-            label: context.translate('people_to_split_label'),
-            child: TextField(
-              controller: peopleController,
-              keyboardType: TextInputType.number,
-              textCapitalization: TextCapitalization.none,
               textInputAction: TextInputAction.next,
-              inputFormatters: [
-                FilteringTextInputFormatter.digitsOnly,
-                LengthLimitingTextInputFormatter(3),
-              ],
-              style: AppStyles.semiBold14().copyWith(color: textColors?.general),
-              onChanged: (raw) {
-                final parsed = int.tryParse(raw);
-                if (parsed != null && parsed >= 1) {
-                  bloc.add(UpdatePeopleCountEvent(peopleCount: parsed));
-                }
-              },
+              onChanged: (bill) => bloc.add(UpdateBillTotalEvent(billTotal: bill)),
             ),
           ),
         ),
-        const SizedBox(width: 8),
+        const SizedBox(width: 12),
         Expanded(
+          flex: 2,
           child: _LabeledInputColumn(
             label: context.translate('service_fee_label'),
             child: TextField(
@@ -279,15 +244,17 @@ class _QuickFeeChipsRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final bgColors = Theme.of(context).extension<BackgroundExtensionColors>();
     final textColors = Theme.of(context).extension<TextColors>();
-    const options = [0.0, 10.0];
+    const options = [0.0, 10.0, 12.0, 15.0];
 
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.end,
-      children: options.map((fee) {
-        final selected = (currentFee - fee).abs() < 0.01;
-        return Padding(
-          padding: const EdgeInsets.only(left: 8),
-          child: ChoiceChip(
+    return Align(
+      alignment: Alignment.centerRight,
+      child: Wrap(
+        alignment: WrapAlignment.end,
+        spacing: 8,
+        runSpacing: 8,
+        children: options.map((fee) {
+          final selected = (currentFee - fee).abs() < 0.01;
+          return ChoiceChip(
             label: Text('${fee.toInt()}%'),
             selected: selected,
             selectedColor: AppColors.primary.withValues(alpha: 0.22),
@@ -299,9 +266,9 @@ class _QuickFeeChipsRow extends StatelessWidget {
               color: selected ? AppColors.primary : (bgColors?.onSurface ?? Theme.of(context).dividerColor),
             ),
             onSelected: (_) => onSelectFee(fee),
-          ),
-        );
-      }).toList(),
+          );
+        }).toList(),
+      ),
     );
   }
 }

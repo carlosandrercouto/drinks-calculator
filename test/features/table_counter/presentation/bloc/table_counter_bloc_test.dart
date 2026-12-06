@@ -27,7 +27,7 @@ void main() {
 
   group('TableCounterBloc', () {
     blocTest<TableCounterBloc, TableCounterState>(
-      'deve carregar mesa, incrementar, decrementar com trava em 0, atualizar campos e resetar',
+      'deve carregar conta, incrementar e decrementar pessoas com trava em 1, atualizar campos e resetar',
       build: () {
         when(() => repositoryMock.loadTableCounter()).thenAnswer((_) async => const Right(TableCounterEntity()));
         when(
@@ -43,16 +43,14 @@ void main() {
       act: (bloc) async {
         bloc.add(const InitializeTableCounterEvent());
         await Future<void>.delayed(Duration.zero);
-        bloc.add(const DecrementDrinkCountEvent()); // ignora pois count == 0
-        bloc.add(const IncrementDrinkCountEvent());
+        bloc.add(const DecrementPeopleCountEvent()); // ignora pois peopleCount == 1
+        bloc.add(const IncrementPeopleCountEvent());
         await Future<void>.delayed(Duration.zero);
-        bloc.add(const IncrementDrinkCountEvent());
+        bloc.add(const IncrementPeopleCountEvent());
         await Future<void>.delayed(Duration.zero);
-        bloc.add(const DecrementDrinkCountEvent());
+        bloc.add(const DecrementPeopleCountEvent());
         await Future<void>.delayed(Duration.zero);
-        bloc.add(const UpdateUnitPriceEvent(unitPrice: 12.0));
-        await Future<void>.delayed(Duration.zero);
-        bloc.add(const UpdatePeopleCountEvent(peopleCount: 3));
+        bloc.add(const UpdateBillTotalEvent(billTotal: 450.0));
         await Future<void>.delayed(Duration.zero);
         bloc.add(const UpdateServiceFeePercentEvent(serviceFeePercent: 0.0));
         await Future<void>.delayed(Duration.zero);
@@ -66,16 +64,41 @@ void main() {
         isA<TableCounterLoadedState>(),
         isA<TableCounterLoadedState>(),
         isA<TableCounterLoadedState>(),
-        isA<TableCounterLoadedState>(),
         isA<TableCounterResetSuccessState>(),
         isA<TableCounterLoadedState>(),
       ],
       verify: (bloc) {
         final lastState = bloc.state as TableCounterLoadedState;
-        expect(lastState.table.count, 0);
+        expect(lastState.table.billTotal, 0.0);
+        expect(lastState.table.peopleCount, 1);
         expect(lastState.table.serviceFeePercent, 10.0);
         verify(() => repositoryMock.loadTableCounter()).called(1);
         verify(() => repositoryMock.resetTableCounter()).called(1);
+      },
+    );
+
+    blocTest<TableCounterBloc, TableCounterState>(
+      'deve respeitar trava máxima de 99 pessoas ao incrementar',
+      build: () {
+        when(
+          () => repositoryMock.loadTableCounter(),
+        ).thenAnswer((_) async => const Right(TableCounterEntity(peopleCount: 99)));
+        return TableCounterBloc(repository: repositoryMock);
+      },
+      act: (bloc) async {
+        bloc.add(const InitializeTableCounterEvent());
+        await Future<void>.delayed(Duration.zero);
+        bloc.add(const IncrementPeopleCountEvent());
+      },
+      expect: () => [
+        isA<TableCounterLoadingState>(),
+        isA<TableCounterLoadedState>(),
+      ],
+      verify: (bloc) {
+        final lastState = bloc.state as TableCounterLoadedState;
+        expect(lastState.table.peopleCount, 99);
+        verify(() => repositoryMock.loadTableCounter()).called(1);
+        verifyNoMoreInteractions(repositoryMock);
       },
     );
 
@@ -98,20 +121,16 @@ void main() {
       ],
       verify: (bloc) {
         final lastState = bloc.state as TableCounterErrorState;
-        expect(lastState.table.count, 0);
+        expect(lastState.table.billTotal, 0.0);
+        expect(lastState.table.peopleCount, 1);
       },
     );
 
     test('deve validar igualdade dos eventos do TableCounterBloc', () {
-      HelpersTestUtils.testObjectEquality<UpdateUnitPriceEvent>(
-        baseObject: const UpdateUnitPriceEvent(unitPrice: 7.5),
-        equalObject: const UpdateUnitPriceEvent(unitPrice: 7.5),
-        differentObject: const UpdateUnitPriceEvent(unitPrice: 10.0),
-      );
-      HelpersTestUtils.testObjectEquality<UpdatePeopleCountEvent>(
-        baseObject: const UpdatePeopleCountEvent(peopleCount: 4),
-        equalObject: const UpdatePeopleCountEvent(peopleCount: 4),
-        differentObject: const UpdatePeopleCountEvent(peopleCount: 2),
+      HelpersTestUtils.testObjectEquality<UpdateBillTotalEvent>(
+        baseObject: const UpdateBillTotalEvent(billTotal: 450.0),
+        equalObject: const UpdateBillTotalEvent(billTotal: 450.0),
+        differentObject: const UpdateBillTotalEvent(billTotal: 300.0),
       );
       HelpersTestUtils.testObjectEquality<UpdateServiceFeePercentEvent>(
         baseObject: const UpdateServiceFeePercentEvent(serviceFeePercent: 10),

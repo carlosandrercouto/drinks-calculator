@@ -3,7 +3,7 @@ import 'package:drinks_calculator/features/calculator/presentation/ui/screens/ca
 import 'package:drinks_calculator/features/table_counter/presentation/ui/screens/table_counter_screen.dart';
 import 'package:flutter/material.dart';
 
-/// Shell principal do aplicativo com `BottomNavigationBar` de 2 abas (`Calculadora` e `Contador de Mesa`).
+/// Shell principal do aplicativo com `BottomNavigationBar` de 2 abas (`Calculadora` e `Rachar Conta`).
 class MainShellScreen extends StatefulWidget {
   const MainShellScreen({super.key});
 
@@ -49,8 +49,8 @@ class _MainShellScreenState extends State<MainShellScreen> {
             label: context.translate('nav_calculator'),
           ),
           BottomNavigationBarItem(
-            icon: const Icon(Icons.table_bar_outlined),
-            activeIcon: const Icon(Icons.table_bar_rounded),
+            icon: const Icon(Icons.groups_outlined),
+            activeIcon: const Icon(Icons.groups_rounded),
             label: context.translate('nav_table_counter'),
           ),
         ],

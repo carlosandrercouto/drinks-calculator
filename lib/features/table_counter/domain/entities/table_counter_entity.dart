@@ -1,31 +1,30 @@
 import 'package:equatable/equatable.dart';
 
-/// Entidade de domínio do Contador de Mesa & Racha Conta.
+/// Entidade de domínio da feature Rachar Conta.
 class TableCounterEntity extends Equatable {
-  /// Quantidade de bebidas consumidas (`>= 0`).
-  final int count;
+  /// Valor total da conta em reais antes da taxa de serviço (`>= 0`).
+  final double billTotal;
 
-  /// Valor unitário da bebida em reais (`>= 0`).
-  final double unitPrice;
-
-  /// Quantidade de pessoas para dividir a conta (`>= 1`).
+  /// Quantidade de pessoas para dividir a conta (`>= 1` e `<= 99`).
   final int peopleCount;
 
   /// Percentual de taxa de serviço/garçom (`>= 0`, padrão `10.0`).
   final double serviceFeePercent;
 
   const TableCounterEntity({
-    this.count = 0,
-    this.unitPrice = 0.0,
+    this.billTotal = 0.0,
     this.peopleCount = 1,
     this.serviceFeePercent = 10.0,
   });
 
-  /// Subtotal sem taxa de serviço (`count * unitPrice`).
-  double get subtotal => count * unitPrice;
+  /// Subtotal da conta sem taxa de serviço (`billTotal`).
+  double get subtotal => billTotal;
 
-  /// Total geral acrescido da taxa de serviço (`subtotal * (1 + serviceFeePercent / 100)`).
-  double get totalAmount => subtotal * (1.0 + (serviceFeePercent / 100.0));
+  /// Valor calculado da taxa do garçom (`billTotal * serviceFeePercent / 100`).
+  double get serviceFeeAmount => billTotal * (serviceFeePercent / 100.0);
+
+  /// Total geral acrescido da taxa de serviço (`billTotal + serviceFeeAmount`).
+  double get totalAmount => billTotal + serviceFeeAmount;
 
   /// Valor individual dividido igualmente entre [peopleCount].
   double get amountPerPerson {
@@ -35,19 +34,17 @@ class TableCounterEntity extends Equatable {
 
   /// Cria uma cópia atualizada desta entidade.
   TableCounterEntity copyWith({
-    int? count,
-    double? unitPrice,
+    double? billTotal,
     int? peopleCount,
     double? serviceFeePercent,
   }) {
     return TableCounterEntity(
-      count: count ?? this.count,
-      unitPrice: unitPrice ?? this.unitPrice,
+      billTotal: billTotal ?? this.billTotal,
       peopleCount: peopleCount ?? this.peopleCount,
       serviceFeePercent: serviceFeePercent ?? this.serviceFeePercent,
     );
   }
 
   @override
-  List<Object?> get props => [count, unitPrice, peopleCount, serviceFeePercent];
+  List<Object?> get props => [billTotal, peopleCount, serviceFeePercent];
 }

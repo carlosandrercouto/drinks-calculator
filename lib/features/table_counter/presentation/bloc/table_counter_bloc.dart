@@ -10,7 +10,7 @@ import '../../domain/usecases/usecases_export.dart';
 part 'table_counter_event.dart';
 part 'table_counter_state.dart';
 
-/// BLoC que controla o Contador de Mesa & Racha Conta com persistência automática.
+/// BLoC que controla a feature Rachar Conta com persistência automática.
 class TableCounterBloc extends Bloc<TableCounterEvent, TableCounterState> {
   final TableCounterRepository _repository;
   TableCounterEntity _current = const TableCounterEntity();
@@ -19,10 +19,9 @@ class TableCounterBloc extends Bloc<TableCounterEvent, TableCounterState> {
     : _repository = repository ?? TableCounterDatasource(),
       super(TableCounterInitialState()) {
     on<InitializeTableCounterEvent>(_onInitialize);
-    on<IncrementDrinkCountEvent>(_onIncrement);
-    on<DecrementDrinkCountEvent>(_onDecrement);
-    on<UpdateUnitPriceEvent>(_onUpdateUnitPrice);
-    on<UpdatePeopleCountEvent>(_onUpdatePeopleCount);
+    on<IncrementPeopleCountEvent>(_onIncrementPeopleCount);
+    on<DecrementPeopleCountEvent>(_onDecrementPeopleCount);
+    on<UpdateBillTotalEvent>(_onUpdateBillTotal);
     on<UpdateServiceFeePercentEvent>(_onUpdateServiceFee);
     on<ResetTableCounterEvent>(_onReset);
   }
@@ -48,45 +47,35 @@ class TableCounterBloc extends Bloc<TableCounterEvent, TableCounterState> {
     );
   }
 
-  Future<void> _onIncrement(
-    IncrementDrinkCountEvent event,
+  Future<void> _onIncrementPeopleCount(
+    IncrementPeopleCountEvent event,
     Emitter<TableCounterState> emit,
   ) async {
+    if (_current.peopleCount >= 99) return;
     await _persistAndEmit(
-      next: _current.copyWith(count: _current.count + 1),
+      next: _current.copyWith(peopleCount: _current.peopleCount + 1),
       emit: emit,
     );
   }
 
-  Future<void> _onDecrement(
-    DecrementDrinkCountEvent event,
+  Future<void> _onDecrementPeopleCount(
+    DecrementPeopleCountEvent event,
     Emitter<TableCounterState> emit,
   ) async {
-    if (_current.count <= 0) return;
+    if (_current.peopleCount <= 1) return;
     await _persistAndEmit(
-      next: _current.copyWith(count: _current.count - 1),
+      next: _current.copyWith(peopleCount: _current.peopleCount - 1),
       emit: emit,
     );
   }
 
-  Future<void> _onUpdateUnitPrice(
-    UpdateUnitPriceEvent event,
+  Future<void> _onUpdateBillTotal(
+    UpdateBillTotalEvent event,
     Emitter<TableCounterState> emit,
   ) async {
-    final safePrice = event.unitPrice < 0 ? 0.0 : event.unitPrice;
+    final safeBillTotal = event.billTotal < 0 ? 0.0 : event.billTotal;
     await _persistAndEmit(
-      next: _current.copyWith(unitPrice: safePrice),
-      emit: emit,
-    );
-  }
-
-  Future<void> _onUpdatePeopleCount(
-    UpdatePeopleCountEvent event,
-    Emitter<TableCounterState> emit,
-  ) async {
-    final safePeople = event.peopleCount < 1 ? 1 : event.peopleCount;
-    await _persistAndEmit(
-      next: _current.copyWith(peopleCount: safePeople),
+      next: _current.copyWith(billTotal: safeBillTotal),
       emit: emit,
     );
   }

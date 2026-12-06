@@ -9,9 +9,9 @@ import 'package:flutter/material.dart';
 
 import '../../../domain/entities/table_counter_entity.dart';
 
-/// Card destacado exibindo o Total Geral e o Valor por Pessoa em tempo real.
+/// Card destacado exibindo o Valor por Pessoa em destaque, Subtotal, Taxa do Garçom e Total Geral.
 class TableSummaryCardWidget extends StatelessWidget {
-  /// Estado atual da mesa.
+  /// Estado atual da conta na mesa.
   final TableCounterEntity table;
 
   const TableSummaryCardWidget({
@@ -19,11 +19,17 @@ class TableSummaryCardWidget extends StatelessWidget {
     required this.table,
   });
 
+  String _formatPercent(double percent) {
+    final isInt = (percent - percent.roundToDouble()).abs() < 0.01;
+    return isInt ? percent.round().toString() : percent.toStringAsFixed(1).replaceAll('.', ',');
+  }
+
   @override
   Widget build(BuildContext context) {
     final textColors = Theme.of(context).extension<TextColors>();
     final drinksColors = Theme.of(context).extension<DrinksThemeColors>();
     final disableAnimations = MediaQuery.disableAnimationsOf(context);
+    final isZeroBill = table.billTotal <= 0;
 
     return Container(
       width: double.infinity,
@@ -38,40 +44,36 @@ class TableSummaryCardWidget extends StatelessWidget {
       ),
       child: Column(
         children: [
-          RichText(
+          Text(
+            context.translate('amount_per_person_label'),
             textAlign: TextAlign.center,
-            text: TextSpan(
-              children: [
-                TextSpan(
-                  text: '${context.translate('grand_total_label')} ',
-                  style: AppStyles.bold18().copyWith(color: textColors?.general),
-                ),
-                TextSpan(
-                  text: CurrencyFormatUtils.formatBrl(table.totalAmount),
-                  style: AppStyles.extraBold20().copyWith(color: AppColors.primary),
-                ),
-              ],
-            ),
+            style: AppStyles.semiBold14().copyWith(color: textColors?.secondary),
           ),
-          const SizedBox(height: 8),
-          RichText(
+          const SizedBox(height: 4),
+          Text(
+            CurrencyFormatUtils.formatBrl(table.amountPerPerson),
             textAlign: TextAlign.center,
-            text: TextSpan(
-              children: [
-                TextSpan(
-                  text: '${context.translate('amount_per_person_label')} ',
-                  style: AppStyles.semiBold16().copyWith(color: textColors?.general),
-                ),
-                TextSpan(
-                  text: CurrencyFormatUtils.formatBrl(table.amountPerPerson),
-                  style: AppStyles.bold18().copyWith(color: AppColors.primary),
-                ),
-              ],
-            ),
+            style: AppStyles.extraBold28().copyWith(color: AppColors.primary),
+          ),
+          const Divider(height: 24),
+          _SummaryBreakdownRow(
+            label: context.translate('subtotal_label'),
+            value: CurrencyFormatUtils.formatBrl(table.subtotal),
+          ),
+          const SizedBox(height: 6),
+          _SummaryBreakdownRow(
+            label: '${context.translate('service_fee_summary_label')} (${_formatPercent(table.serviceFeePercent)}%)',
+            value: CurrencyFormatUtils.formatBrl(table.serviceFeeAmount),
+          ),
+          const SizedBox(height: 6),
+          _SummaryBreakdownRow(
+            label: context.translate('grand_total_label'),
+            value: CurrencyFormatUtils.formatBrl(table.totalAmount),
+            isEmphasis: true,
           ),
           if (disableAnimations)
-            table.count == 0
-                ? const _ZeroCountHintSection(key: ValueKey<String>('zero_hint'))
+            isZeroBill
+                ? const _ZeroBillHintSection(key: ValueKey<String>('zero_hint'))
                 : const SizedBox.shrink(key: ValueKey<String>('empty_hint'))
           else
             AnimatedSize(
@@ -82,8 +84,8 @@ class TableSummaryCardWidget extends StatelessWidget {
                 duration: const Duration(milliseconds: 180),
                 switchInCurve: Curves.easeOutCubic,
                 switchOutCurve: Curves.easeIn,
-                child: table.count == 0
-                    ? const _ZeroCountHintSection(key: ValueKey<String>('zero_hint'))
+                child: isZeroBill
+                    ? const _ZeroBillHintSection(key: ValueKey<String>('zero_hint'))
                     : const SizedBox.shrink(key: ValueKey<String>('empty_hint')),
               ),
             ),
@@ -93,8 +95,45 @@ class TableSummaryCardWidget extends StatelessWidget {
   }
 }
 
-class _ZeroCountHintSection extends StatelessWidget {
-  const _ZeroCountHintSection({super.key});
+class _SummaryBreakdownRow extends StatelessWidget {
+  final String label;
+  final String value;
+  final bool isEmphasis;
+
+  const _SummaryBreakdownRow({
+    required this.label,
+    required this.value,
+    this.isEmphasis = false,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final textColors = Theme.of(context).extension<TextColors>();
+
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Expanded(
+          child: Text(
+            label,
+            style: (isEmphasis ? AppStyles.bold16() : AppStyles.regular14()).copyWith(
+              color: isEmphasis ? textColors?.general : textColors?.secondary,
+            ),
+          ),
+        ),
+        Text(
+          value,
+          style: (isEmphasis ? AppStyles.bold16() : AppStyles.semiBold14()).copyWith(
+            color: textColors?.general,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _ZeroBillHintSection extends StatelessWidget {
+  const _ZeroBillHintSection({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -102,14 +141,14 @@ class _ZeroCountHintSection extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         SizedBox(height: 12),
-        _ZeroCountHintBanner(),
+        _ZeroBillHintBanner(),
       ],
     );
   }
 }
 
-class _ZeroCountHintBanner extends StatelessWidget {
-  const _ZeroCountHintBanner();
+class _ZeroBillHintBanner extends StatelessWidget {
+  const _ZeroBillHintBanner();
 
   @override
   Widget build(BuildContext context) {
@@ -138,7 +177,7 @@ class _ZeroCountHintBanner extends StatelessWidget {
           const SizedBox(width: 8),
           Expanded(
             child: Text(
-              context.translate('table_counter_zero_hint'),
+              context.translate('split_bill_zero_hint'),
               textAlign: TextAlign.start,
               style: AppStyles.medium12().copyWith(color: textColors?.general),
             ),

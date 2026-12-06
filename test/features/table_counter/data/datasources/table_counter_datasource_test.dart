@@ -47,13 +47,37 @@ void main() {
       result.fold(
         (_) => fail('Esperava Right'),
         (entity) {
-          expect(entity.count, 0);
+          expect(entity.billTotal, 0.0);
+          expect(entity.peopleCount, 1);
           expect(entity.serviceFeePercent, 10.0);
         },
       );
     });
 
-    test('loadTableCounter deve restaurar JSON salvo com sucesso', () async {
+    test('loadTableCounter deve restaurar JSON salvo com sucesso e tratar JSON legado sem billTotal', () async {
+      when(
+        () => prefsMock.getStringValue(
+          key: SharedPreferencesServiceKeys.tableCounterState,
+        ),
+      ).thenReturn(
+        jsonEncode({
+          'billTotal': 450.0,
+          'peopleCount': 4,
+          'serviceFeePercent': 10.0,
+        }),
+      );
+
+      final result = await datasource.loadTableCounter();
+
+      result.fold(
+        (_) => fail('Esperava Right'),
+        (entity) {
+          expect(entity.billTotal, 450.0);
+          expect(entity.peopleCount, 4);
+          expect(entity.serviceFeePercent, 10.0);
+        },
+      );
+
       when(
         () => prefsMock.getStringValue(
           key: SharedPreferencesServiceKeys.tableCounterState,
@@ -67,13 +91,11 @@ void main() {
         }),
       );
 
-      final result = await datasource.loadTableCounter();
-
-      result.fold(
+      final legacyResult = await datasource.loadTableCounter();
+      legacyResult.fold(
         (_) => fail('Esperava Right'),
         (entity) {
-          expect(entity.count, 8);
-          expect(entity.unitPrice, 9.0);
+          expect(entity.billTotal, 0.0);
           expect(entity.peopleCount, 3);
         },
       );
@@ -105,7 +127,7 @@ void main() {
         ),
       ).thenAnswer((_) async => true);
 
-      const entity = TableCounterEntity(count: 4, unitPrice: 12.0, peopleCount: 2);
+      const entity = TableCounterEntity(billTotal: 450.0, peopleCount: 4);
       final saveResult = await datasource.saveTableCounter(entity: entity);
       expect(saveResult.isRight(), isTrue);
 
@@ -122,7 +144,7 @@ void main() {
       ).thenAnswer((_) async => false);
 
       final failedSave = await datasource.saveTableCounter(
-        entity: const TableCounterEntity(count: 1),
+        entity: const TableCounterEntity(billTotal: 100.0),
       );
       expect(failedSave.isLeft(), isTrue);
 

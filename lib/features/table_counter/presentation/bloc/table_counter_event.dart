@@ -1,6 +1,6 @@
 part of 'table_counter_bloc.dart';
 
-/// Evento base do Contador de Mesa.
+/// Evento base da feature Rachar Conta.
 abstract class TableCounterEvent extends Equatable {
   const TableCounterEvent();
 
@@ -13,34 +13,24 @@ class InitializeTableCounterEvent extends TableCounterEvent {
   const InitializeTableCounterEvent();
 }
 
-/// Incrementa o contador de consumo em `+1`.
-class IncrementDrinkCountEvent extends TableCounterEvent {
-  const IncrementDrinkCountEvent();
+/// Incrementa a quantidade de pessoas na mesa em `+1` (trava em `99`).
+class IncrementPeopleCountEvent extends TableCounterEvent {
+  const IncrementPeopleCountEvent();
 }
 
-/// Decrementa o contador de consumo em `-1` (trava em `0`).
-class DecrementDrinkCountEvent extends TableCounterEvent {
-  const DecrementDrinkCountEvent();
+/// Decrementa a quantidade de pessoas na mesa em `-1` (trava em `1`).
+class DecrementPeopleCountEvent extends TableCounterEvent {
+  const DecrementPeopleCountEvent();
 }
 
-/// Atualiza o valor unitário da bebida (`R$`).
-class UpdateUnitPriceEvent extends TableCounterEvent {
-  final double unitPrice;
+/// Atualiza o valor total da conta (`R$`).
+class UpdateBillTotalEvent extends TableCounterEvent {
+  final double billTotal;
 
-  const UpdateUnitPriceEvent({required this.unitPrice});
+  const UpdateBillTotalEvent({required this.billTotal});
 
   @override
-  List<Object?> get props => [unitPrice];
-}
-
-/// Atualiza a quantidade de pessoas na mesa (`>= 1`).
-class UpdatePeopleCountEvent extends TableCounterEvent {
-  final int peopleCount;
-
-  const UpdatePeopleCountEvent({required this.peopleCount});
-
-  @override
-  List<Object?> get props => [peopleCount];
+  List<Object?> get props => [billTotal];
 }
 
 /// Atualiza a taxa de serviço/garçom (`%`).
@@ -53,7 +43,7 @@ class UpdateServiceFeePercentEvent extends TableCounterEvent {
   List<Object?> get props => [serviceFeePercent];
 }
 
-/// Reseta a mesa para o estado padrão (`count: 0`, `people: 1`, `fee: 10%`).
+/// Reseta a conta para o estado padrão (`billTotal: 0.0`, `people: 1`, `fee: 10%`).
 class ResetTableCounterEvent extends TableCounterEvent {
   const ResetTableCounterEvent();
 }

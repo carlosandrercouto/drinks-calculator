@@ -8,36 +8,35 @@ void main() {
 
   setUpAll(() {
     entity = const TableCounterEntity(
-      count: 12,
-      unitPrice: 7.50,
+      billTotal: 450.0,
       peopleCount: 4,
       serviceFeePercent: 10.0,
     );
   });
 
   group('TableCounterEntity', () {
-    test('Check type e cálculo exato de subtotal, totalAmount e amountPerPerson', () {
+    test('Check type e cálculo exato de subtotal, serviceFeeAmount, totalAmount e amountPerPerson', () {
       expect(entity, allOf([isA<TableCounterEntity>()]));
-      expect(entity.count, isA<int>());
-      expect(entity.unitPrice, isA<double>());
+      expect(entity.billTotal, isA<double>());
       expect(entity.peopleCount, isA<int>());
       expect(entity.serviceFeePercent, isA<double>());
       expect(entity.props, isA<List>());
 
-      // 12 * 7.50 = 90.00 -> +10% = 99.00 -> / 4 = 24.75
-      expect(entity.subtotal, closeTo(90.0, 0.001));
-      expect(entity.totalAmount, closeTo(99.0, 0.001));
-      expect(entity.amountPerPerson, closeTo(24.75, 0.001));
+      // 450.00 + 10% (45.00) = 495.00 -> / 4 = 123.75
+      expect(entity.subtotal, closeTo(450.0, 0.001));
+      expect(entity.serviceFeeAmount, closeTo(45.0, 0.001));
+      expect(entity.totalAmount, closeTo(495.0, 0.001));
+      expect(entity.amountPerPerson, closeTo(123.75, 0.001));
     });
 
     test('deve proteger divisão quando peopleCount for menor que 1 e validar Equatable', () {
       final zeroPeople = entity.copyWith(peopleCount: 0);
-      expect(zeroPeople.amountPerPerson, closeTo(99.0, 0.001));
+      expect(zeroPeople.amountPerPerson, closeTo(495.0, 0.001));
 
       HelpersTestUtils.testObjectEquality<TableCounterEntity>(
         baseObject: entity,
         equalObject: entity.copyWith(),
-        differentObject: entity.copyWith(count: 5),
+        differentObject: entity.copyWith(billTotal: 300.0),
       );
     });
   });

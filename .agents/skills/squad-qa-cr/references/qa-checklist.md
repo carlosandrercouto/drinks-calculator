@@ -8,7 +8,7 @@
 - [ ] `fvm dart format --output=none --set-exit-if-changed .` retornou 0.
 - [ ] `fvm flutter analyze --fatal-infos --fatal-warnings` retornou `No issues found!`.
 - [ ] Aderência às `.agents/rules/` (`general.md`, `architecture-flutter.md`, `design-system.md`, `documentation.md`, `unittests.md`).
-- [ ] Fidelidade ao `01b-api-contract.md` (`Model.fromMap`, `MockHelper`, campos nulos, `ApiResponseStatus`) `<ou N/A>`.
+- [ ] Fidelidade ao `01b-api-contract.md` (`Model.fromMap`, `MockHelper`, Mockoon/infra backend quando aplicável, campos nulos, `ApiResponseStatus`) `<ou N/A>`.
 - [ ] Cobertura LCOV no escopo alterado `>= 90%` (`<X>%`, `<lh>/<lf>` linhas).
 
 ## Gate 2 — Validação Funcional (Critérios de Aceite)

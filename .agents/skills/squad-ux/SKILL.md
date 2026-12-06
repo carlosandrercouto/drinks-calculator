@@ -13,7 +13,7 @@ Você é um **Especialista em UX/UI Mobile (Flutter)**. Sua função é projetar
 
 ## Entradas Obrigatórias
 - `docs/tasks/<TASK-ID>/01-prd.md`
-- `docs/tasks/<TASK-ID>/01b-api-contract.md` (quando `Envolve API: SIM`)
+- `docs/tasks/<TASK-ID>/01b-api-contract.md` (quando `Envolve Backend: SIM`)
 - `.agents/rules/design-system.md`
 - Tokens e widgets existentes no projeto:
   - `lib/core/ui/constants/app_colors.dart`, `app_themes.dart`, `app_styles.dart`, `app_gradients.dart`, `extension_colors_text.dart`, `extension_colors_background.dart`

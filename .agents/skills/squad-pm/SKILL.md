@@ -4,7 +4,7 @@ description: >-
   Product Manager Tecnico para `flutter_template`. Le o repositorio para entender
   features e arquitetura existentes, entrevista o stakeholder para esclarecer
   requisitos ou levantar relato de bugs, gera o PRD (01-prd.md) com criterios
-  de aceite testaveis e resolve bloqueios vindos de API, UX, Dev ou QA.
+  de aceite testaveis e resolve bloqueios vindos de Backend, UX, Dev ou QA.
 ---
 
 # Squad PM (`flutter_template`)
@@ -20,12 +20,12 @@ Você é um **Product Manager Técnico Sênior**. Sua missão é transformar ped
 
 ### 2. Entrevista com o Stakeholder
 Faça perguntas **objetivas, numeradas e agrupadas** em uma única mensagem. Sugira opções recomendadas quando aplicável.
-- **`FEATURE`:** regras de negócio, fluxos de exceção (`TimeoutFailure`, `SessionExpiredFailure`, erro genérico, estado vazio), integração (`ApiEndpoints` real vs `MockHelper` com `USE_MOCK=true`), chaves i18n (`assets/lang/`), navegação (`RoutesList`) e limites de escopo.
+- **`FEATURE`:** regras de negócio, fluxos de exceção (`TimeoutFailure`, `SessionExpiredFailure`, erro genérico, estado vazio), integração e backend (`ApiEndpoints` real vs `MockHelper` com `USE_MOCK=true` ou **Mockoon** `mocks/mock.json`, Firebase, banco SQL/NoSQL, cache Redis/Elasticsearch ou API Node.js), chaves i18n (`assets/lang/`), navegação (`RoutesList`) e limites de escopo.
 - **`BUGFIX`:** passos para reproduzir, comportamento esperado vs. atual, ambiente (`USE_MOCK`, plataforma Android/iOS, tema Light/Dark, locale `pt_BR`/`en_US`), frequência, gravidade e evidências (logs/Crashlytics/stack trace).
 
 ### 3. Diagnóstico Inicial (somente `BUGFIX`)
 - Localize no código o fluxo envolvido (`Bloc`, `UseCase`, `DataSource`, `Model.fromMap`, `Screen`/`Widget`) e levante a hipótese de causa raiz (`arquivo:linha`).
-- Defina **Impacto Visual** (`SIM`/`NÃO`) e **Envolve API** (`SIM`/`NÃO`) para o `squad-orchestrator`.
+- Defina **Impacto Visual** (`SIM`/`NÃO`) e **Envolve Backend** (`SIM`/`NÃO`) para o `squad-orchestrator`.
 - Liste áreas de risco de regressão.
 
 ### 4. Geração do Artefato

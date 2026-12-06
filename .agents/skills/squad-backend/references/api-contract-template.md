@@ -1,7 +1,7 @@
-# API Contract — <TASK-ID>: <Título da Tarefa>
+# API & Backend Contract — <TASK-ID>: <Título da Tarefa>
 
 - **Status do Contrato:** <VERIFICADO VIA CURL | PARCIALMENTE VERIFICADO | MOCK / NÃO VERIFICADO VIA CURL>
-- **Ambiente Testado:** <dev | staging | localhost | MockHelper (`USE_MOCK=true`)>
+- **Ambiente Testado:** <dev | staging | localhost | Mockoon | MockHelper (`USE_MOCK=true`)>
 - **Base URL (`BASE_URL` no `.env`):** `<https://api-dev.exemplo.com/v1>`
 - **Enum `ApiEndpoints`:** `<ApiEndpoints.novoEndpoint>` (`<GET/POST>` `</caminho>`)
 
@@ -10,7 +10,7 @@
 ## Endpoint 1 — `<MÉTODO> /caminho/do/recurso`
 
 - **Finalidade:** <o que esta rota faz na feature ou no fluxo do bug>
-- **Status da Verificação:** <✅ Verificado via curl | ⚠️ MockHelper / pendente de backend>
+- **Status da Verificação:** <✅ Verificado via curl | ⚠️ MockHelper / Mockoon / pendente de backend>
 
 ### Requisição Reprodutível (Sanitizada)
 ```bash
@@ -49,3 +49,15 @@ curl -sS -i -X GET "$BASE_URL/caminho/do/recurso" \
 ## Diagnóstico de Triagem Front vs. Back (BUGFIX)
 - **Origem do Defeito:** `<APP (Cliente) | API EXTERNA (Backend)>`
 - **Evidência:** <explicação objetiva cruzando curl com `DataSource`/`Model.fromMap`>
+
+<!-- Seções opcionais: manter quando houver criação/modelagem de backend, banco, cache/busca, Firebase ou Mockoon -->
+## Arquitetura Backend, Dados & Infraestrutura (Quando Aplicável)
+- **Stack / Runtime:** `<Node.js (TypeScript) | Firebase Cloud Functions | N/A>`
+- **Banco de Dados (SQL / NoSQL):** `<tabelas/migrations/índices PostgreSQL/MySQL ou coleções/subcoleções/regras Firestore/MongoDB>`
+- **Cache & Busca:** `<chaves/TTL/invalidação Redis; índices/mappings/queries Elasticsearch | N/A>`
+- **Firebase & Security Rules (via MCP):** `<projeto, recursos validados, regras aplicadas>`
+
+## Ambiente Mockoon (Quando Aplicável)
+- **Arquivo de Environment:** `<mocks/mock.json>`
+- **Porta / Base URL Local:** `<http://localhost:3000>`
+- **Cenários Configurados:** `<sucesso, lista vazia, erros 401/404/422/500, latência simulada>`

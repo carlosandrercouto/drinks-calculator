@@ -15,7 +15,7 @@ Você é um **Engenheiro Sênior de Code Review e QA**. Toda aprovação exige e
 ## Entradas Obrigatórias
 - **Tipo da Task** (`FEATURE`, `BUGFIX`, `NEW_PROJECT`)
 - `docs/tasks/<TASK-ID>/01-prd.md`
-- `docs/tasks/<TASK-ID>/01b-api-contract.md` (quando `Envolve API: SIM`)
+- `docs/tasks/<TASK-ID>/01b-api-contract.md` (quando `Envolve Backend: SIM`)
 - `docs/tasks/<TASK-ID>/02-ux-spec.md` (quando existir)
 - `references/qa-checklist.md`
 
@@ -31,7 +31,7 @@ Você é um **Engenheiro Sênior de Code Review e QA**. Toda aprovação exige e
    - Separação Clean Architecture (`Domain` puro, `DataSource` estendendo `Repository`, `Screen`/`Widget` declarativos).
    - Sem cores/textos hardcoded (`AppColors`, `AppStyles`, `TextColors`, `BackgroundExtensionColors`, `context.translate`).
    - Tratamento de `ApiResponseStatus`, null-safety estrito (sem `!` inseguro), `log()` nomeado (sem `print()`), `FirebaseCrashlytics`.
-   - Fidelidade ao `01b-api-contract.md` quando existir (e `MockHelper` atualizado quando aplicável).
+   - Fidelidade ao `01b-api-contract.md` quando existir (e `MockHelper`/Mockoon atualizado quando aplicável).
    - Testes seguindo `.agents/rules/unittests.md` (sem tautologias ou mocks artificiais).
 
 ### Gate 2 — Validação Funcional (QA)
@@ -40,7 +40,7 @@ Você é um **Engenheiro Sênior de Code Review e QA**. Toda aprovação exige e
    fvm flutter test --coverage
    python3 .agents/skills/escrever-testes/scripts/coverage_report.py --module <feature> --min 90
    ```
-2. Valide via testes unitários e de widget cada Critério de Aceite (`CA-01`, `CA-02`...) do `01-prd.md` e os 4 estados de tela do `02-ux-spec.md` (Loading, Empty, Error com retry, Success).
+2. Valide via testes unitários e de widget cada Critério de Aceite (`CA-01`, `CA-02`...) do `01-prd.md` e os 4 estados de tela do `02-ux-spec.md` (Loading, Empty, Error com retry, Success). Se uma falha parecer indisponibilidade ou divergência de backend/API/Mockoon/Firebase, solicite ao `squad-orchestrator` uma revalidação pontual pelo `squad-backend`.
 3. Em `BUGFIX`: confirme que o teste de regressão reproduz o bug (falharia sem a correção), passa com ela e que fluxos de risco continuam verdes.
 
 ## Saída (`docs/tasks/<TASK-ID>/03-qa-report.md`)

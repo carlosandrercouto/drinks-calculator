@@ -2,12 +2,12 @@
 
 - **Tipo da Task:** <FEATURE | BUGFIX | NEW_PROJECT>
 - **Impacto Visual (BUGFIX):** <SIM | NÃO | N/A>
-- **Envolve API:** <SIM | NÃO>
+- **Envolve Backend:** <SIM | NÃO>
 
 ## 1. Contexto Técnico do Repositório
 - **Stack:** Flutter `3.41.6` (FVM), Clean Architecture (`lib/features/<feature>/{data,domain,presentation}`), `flutter_bloc`, `dartz` (`Either<Failure?, T>`), `get_it`, `Navigator` + `RoutesList`
 - **Módulos / Arquivos Relacionados:** <listar caminhos reais em `lib/` e `test/`>
-- **Dependências / Integrações:** <`ApiEndpoints`, `MockHelper`, Firebase Auth/Crashlytics, `SharedPreferencesService`, `SecureStorageService`, `assets/lang/`>
+- **Dependências / Integrações:** <`ApiEndpoints`, `MockHelper`, Mockoon (`mocks/mock.json`), APIs Node.js, Firebase (Auth/Firestore/Functions/Storage/Crashlytics), bancos SQL/NoSQL, Redis/Elasticsearch, `SharedPreferencesService`, `SecureStorageService`, `assets/lang/`>
 
 ## 2. Objetivo e Descrição
 <Descrição clara do problema a resolver e do valor entregue ao usuário>

@@ -48,3 +48,8 @@ Você é um **Desenvolvedor Sênior Especialista em Flutter e Dart**. Sua funç�
 3. **Teste que falha primeiro:** escreva o teste unitário ou de widget que reproduz o bug (com fixture sanitizada de `01b-api-contract.md` se houver API) e falha antes da correção.
 4. **Correção mínima:** corrija na causa raiz sem refatorar código fora do escopo.
 5. **Teste passando + Regressão:** confirme o novo teste e toda a suíte verdes.
+
+## Integração com Figma (MCP)
+- Antes de implementar a UI, verifique se o `02-ux-spec.md` possui link ou `node-id` do Figma.
+- Quando houver referência do Figma, consulte diretamente os nós via `figma-read` (ou `figma-bridge` se ativo no Figma Desktop) para extrair medidas, tokens, textos e assets exatos antes de escrever o código, cruzando com o `02-ux-spec.md` e as `.agents/rules/` do projeto (`AppColors`, `AppStyles`, `ThemeExtension`, `.agents/rules/design-system.md`).
+- Converta os valores obtidos do Figma para os tokens e componentes do projeto, evitando valores hardcoded.

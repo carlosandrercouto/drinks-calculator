@@ -7,7 +7,8 @@
 ## Gate 1 — Análise Estática e Code Review
 - [ ] `fvm dart format --output=none --set-exit-if-changed .` retornou 0.
 - [ ] `fvm flutter analyze --fatal-infos --fatal-warnings` retornou `No issues found!`.
-- [ ] Aderência às `.agents/rules/` (`general.md`, `architecture-flutter.md`, `design-system.md`, `documentation.md`, `unittests.md`).
+- [ ] Aderência às `.agents/rules/` (`general.md`, `architecture-flutter.md`, `design-system.md`, `documentation.md`, `unittests.md`), sem cores/fontes/espaçamentos hardcoded copiados crus do Figma.
+- [ ] Aderência visual à seção **Referência Figma** do `02-ux-spec.md` `<ou N/A se sem Figma>`.
 - [ ] Fidelidade ao `01b-api-contract.md` (`Model.fromMap`, `MockHelper`, Mockoon/infra backend quando aplicável, campos nulos, `ApiResponseStatus`) `<ou N/A>`.
 - [ ] Cobertura LCOV no escopo alterado `>= 90%` (`<X>%`, `<lh>/<lf>` linhas).
 

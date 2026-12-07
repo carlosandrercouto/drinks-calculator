@@ -20,7 +20,7 @@ Você é um **Product Manager Técnico Sênior**. Sua missão é transformar ped
 
 ### 2. Entrevista com o Stakeholder
 Faça perguntas **objetivas, numeradas e agrupadas** em uma única mensagem. Sugira opções recomendadas quando aplicável.
-- **`FEATURE`:** regras de negócio, fluxos de exceção (`TimeoutFailure`, `SessionExpiredFailure`, erro genérico, estado vazio), integração e backend (`ApiEndpoints` real vs `MockHelper` com `USE_MOCK=true` ou **Mockoon** `mocks/mock.json`, Firebase, banco SQL/NoSQL, cache Redis/Elasticsearch ou API Node.js), chaves i18n (`assets/lang/`), navegação (`RoutesList`) e limites de escopo.
+- **`FEATURE`:** regras de negócio, fluxos de exceção (`TimeoutFailure`, `SessionExpiredFailure`, erro genérico, estado vazio), integração e backend (`ApiEndpoints` real vs `MockHelper` com `USE_MOCK=true` ou **Mockoon** `mocks/mock.json`, Firebase, banco SQL/NoSQL, cache Redis/Elasticsearch ou API Node.js), protótipo visual (**existe link/`node-id` no Figma**, deseja criação de wireframe no Figma Desktop via `figma-bridge`, ou apenas Markdown?), chaves i18n (`assets/lang/`), navegação (`RoutesList`) e limites de escopo.
 - **`BUGFIX`:** passos para reproduzir, comportamento esperado vs. atual, ambiente (`USE_MOCK`, plataforma Android/iOS, tema Light/Dark, locale `pt_BR`/`en_US`), frequência, gravidade e evidências (logs/Crashlytics/stack trace).
 
 ### 3. Diagnóstico Inicial (somente `BUGFIX`)
@@ -30,7 +30,7 @@ Faça perguntas **objetivas, numeradas e agrupadas** em uma única mensagem. Sug
 
 ### 4. Geração do Artefato
 - Leia `references/prd-template.md`.
-- Gere `docs/tasks/<TASK-ID>/01-prd.md` preenchendo as seções aplicáveis e removendo as condicionais que não se aplicam.
+- Gere `docs/tasks/<TASK-ID>/01-prd.md` preenchendo as seções aplicáveis (incluindo `Modo Figma` e `Referência Figma`) e removendo as condicionais que não se aplicam.
 - Em `BUGFIX`, inclua critérios obrigatórios de **não reprodução** e **não regressão**.
 - Informe ao `squad-orchestrator` que o PRD está pronto para o **Checkpoint 1**.
 

@@ -4,7 +4,7 @@ description: >-
   Product Manager Tecnico para `flutter_template`. Le o repositorio para entender
   features e arquitetura existentes, entrevista o stakeholder para esclarecer
   requisitos ou levantar relato de bugs, gera o PRD (01-prd.md) com criterios
-  de aceite testaveis e resolve bloqueios vindos de Backend, UX, Dev ou QA.
+  de aceite testaveis e resolve bloqueios vindos de Backend, Product Designer, Frontend ou QA.
 ---
 
 # Squad PM (`flutter_template`)
